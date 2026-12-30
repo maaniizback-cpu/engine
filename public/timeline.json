@@ -1,0 +1,6228 @@
+{
+  "episode_id": "ep01-why-nobody-fights-america",
+  "title": "This Is Why Nobody Wants to Fight America",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "total_duration_ms": 1472627,
+  "rms_file": "episode/vo_rms.json",
+  "chapters": [
+    {
+      "title": "The Six-Layer Fortress",
+      "start_ms": 0
+    },
+    {
+      "title": "Ch 1: The Two-Ocean Moat & Supply-Line Killers (1776 & 1812)",
+      "start_ms": 87100
+    },
+    {
+      "title": "Ch 2: The Geography Cheat Code (Mississippi Basin & Mountains)",
+      "start_ms": 336680
+    },
+    {
+      "title": "Ch 3: Clearing the Continent (1803-1867)",
+      "start_ms": 551600
+    },
+    {
+      "title": "Ch 4: The Industrial Trap (WWII & Yamamoto's Warning)",
+      "start_ms": 810740
+    },
+    {
+      "title": "Ch 5: The Global Perimeter (5 Naval Chokepoints)",
+      "start_ms": 1043960
+    },
+    {
+      "title": "Ch 6: The Dollar Shield & The Only Historical Weakness",
+      "start_ms": 1239780
+    }
+  ],
+  "bgm_cues": [
+    {
+      "track": "hook_tension",
+      "start_ms": 0,
+      "end_ms": 87100,
+      "crossfade_s": 1.8
+    },
+    {
+      "track": "atlas_pulse",
+      "start_ms": 87100,
+      "end_ms": 201760,
+      "crossfade_s": 1.8
+    },
+    {
+      "track": "crisis_drone",
+      "start_ms": 201760,
+      "end_ms": 336680,
+      "crossfade_s": 1.8
+    },
+    {
+      "track": "atlas_pulse",
+      "start_ms": 336680,
+      "end_ms": 467780,
+      "crossfade_s": 1.8
+    },
+    {
+      "track": "crisis_drone",
+      "start_ms": 467780,
+      "end_ms": 551600,
+      "crossfade_s": 1.8
+    },
+    {
+      "track": "atlas_pulse",
+      "start_ms": 551600,
+      "end_ms": 679460,
+      "crossfade_s": 1.8
+    },
+    {
+      "track": "hook_tension",
+      "start_ms": 679460,
+      "end_ms": 810740,
+      "crossfade_s": 1.8
+    },
+    {
+      "track": "crisis_drone",
+      "start_ms": 810740,
+      "end_ms": 942020,
+      "crossfade_s": 1.8
+    },
+    {
+      "track": "crisis_drone",
+      "start_ms": 942020,
+      "end_ms": 1043960,
+      "crossfade_s": 1.8
+    },
+    {
+      "track": "atlas_pulse",
+      "start_ms": 1043960,
+      "end_ms": 1162380,
+      "crossfade_s": 1.8
+    },
+    {
+      "track": "hook_tension",
+      "start_ms": 1162380,
+      "end_ms": 1287240,
+      "crossfade_s": 1.8
+    },
+    {
+      "track": "atlas_pulse",
+      "start_ms": 1287240,
+      "end_ms": 1360240,
+      "crossfade_s": 1.8
+    },
+    {
+      "track": "resolution_warm",
+      "start_ms": 1360240,
+      "end_ms": 1472627,
+      "crossfade_s": 2.0
+    }
+  ],
+  "silence_drops": [
+    {
+      "start_ms": 242780,
+      "duration_ms": 1500,
+      "label": "Ch 1: left 26 hours later"
+    },
+    {
+      "start_ms": 996000,
+      "duration_ms": 1500,
+      "label": "Ch 4: Axis factories under bombardment"
+    },
+    {
+      "start_ms": 1363440,
+      "duration_ms": 1500,
+      "label": "Ch 6: Lincoln 1838 Lyceum Address"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "sfx": "pin_pop",
+      "timestamp_ms": 2760,
+      "gain_db": -17.5,
+      "label": "hook:washington_ping"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 23620,
+      "gain_db": -17.0,
+      "label": "board:s04_hook_baseline_board"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 87220,
+      "gain_db": -16.5,
+      "label": "chapter:bar_ch1_atlas"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 105380,
+      "gain_db": -17.0,
+      "label": "board:s09_ch1_supply_board"
+    },
+    {
+      "sfx": "paper_flip",
+      "timestamp_ms": 119900,
+      "gain_db": -16.0,
+      "label": "archival:s10_ch1_ny1776_map"
+    },
+    {
+      "sfx": "stamp_thud",
+      "timestamp_ms": 174540,
+      "gain_db": -15.0,
+      "label": "stamp:s12_ch1_yorktown_map"
+    },
+    {
+      "sfx": "paper_flip",
+      "timestamp_ms": 232620,
+      "gain_db": -16.0,
+      "label": "archival:s14b_ch1_ruins_map"
+    },
+    {
+      "sfx": "paper_flip",
+      "timestamp_ms": 274640,
+      "gain_db": -16.0,
+      "label": "archival:s17_ch1_wellington_map"
+    },
+    {
+      "sfx": "stamp_thud",
+      "timestamp_ms": 290160,
+      "gain_db": -15.0,
+      "label": "stamp:s18_ch1_lakes_map"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 307580,
+      "gain_db": -17.0,
+      "label": "board:s19_ch1_napoleon_board"
+    },
+    {
+      "sfx": "pin_pop",
+      "timestamp_ms": 332540,
+      "gain_db": -15.5,
+      "label": "pin:pin_ch1_anchor"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 336800,
+      "gain_db": -16.5,
+      "label": "chapter:bar_ch2_atlas"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 389260,
+      "gain_db": -17.0,
+      "label": "board:s22_ch2_walls_board"
+    },
+    {
+      "sfx": "paper_flip",
+      "timestamp_ms": 468180,
+      "gain_db": -16.0,
+      "label": "archival:s25b_ch2_quake_map"
+    },
+    {
+      "sfx": "pin_pop",
+      "timestamp_ms": 525420,
+      "gain_db": -15.5,
+      "label": "pin:pin_ch2_anchor"
+    },
+    {
+      "sfx": "crack_split",
+      "timestamp_ms": 529920,
+      "gain_db": -16.0,
+      "label": "split:s28_ch2_rivers_contrast"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 551720,
+      "gain_db": -16.5,
+      "label": "chapter:bar_ch3_atlas"
+    },
+    {
+      "sfx": "paper_flip",
+      "timestamp_ms": 600860,
+      "gain_db": -16.0,
+      "label": "archival:s30b_ch3_paris_map"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 679640,
+      "gain_db": -17.0,
+      "label": "board:s34_ch3_monroe_board"
+    },
+    {
+      "sfx": "paper_flip",
+      "timestamp_ms": 728680,
+      "gain_db": -16.0,
+      "label": "archival:s36_ch3_alaska_map"
+    },
+    {
+      "sfx": "pin_pop",
+      "timestamp_ms": 781280,
+      "gain_db": -15.5,
+      "label": "pin:pin_ch3_anchor"
+    },
+    {
+      "sfx": "crack_split",
+      "timestamp_ms": 785660,
+      "gain_db": -16.0,
+      "label": "split:s39_ch3_germany_split"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 810860,
+      "gain_db": -16.5,
+      "label": "chapter:bar_ch4_atlas"
+    },
+    {
+      "sfx": "paper_flip",
+      "timestamp_ms": 866310,
+      "gain_db": -16.0,
+      "label": "archival:s42b_ch4_yama_archival_map"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 919580,
+      "gain_db": -17.0,
+      "label": "board:s45_ch4_arsenal_board"
+    },
+    {
+      "sfx": "paper_flip",
+      "timestamp_ms": 952220,
+      "gain_db": -16.0,
+      "label": "archival:s46b_ch4_peary_map"
+    },
+    {
+      "sfx": "stamp_thud",
+      "timestamp_ms": 967100,
+      "gain_db": -15.0,
+      "label": "stamp:s47_ch4_ledger_map"
+    },
+    {
+      "sfx": "pin_pop",
+      "timestamp_ms": 993540,
+      "gain_db": -15.5,
+      "label": "pin:pin_ch4_anchor"
+    },
+    {
+      "sfx": "crack_split",
+      "timestamp_ms": 997640,
+      "gain_db": -16.0,
+      "label": "split:s48_ch4_axis_split"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 1044080,
+      "gain_db": -16.5,
+      "label": "chapter:bar_ch5_atlas"
+    },
+    {
+      "sfx": "paper_flip",
+      "timestamp_ms": 1090000,
+      "gain_db": -16.0,
+      "label": "archival:s51_ch5_panama_map"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 1209120,
+      "gain_db": -17.0,
+      "label": "board:s54_ch5_chokepoint_board"
+    },
+    {
+      "sfx": "pin_pop",
+      "timestamp_ms": 1235780,
+      "gain_db": -15.5,
+      "label": "pin:pin_ch5_anchor"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 1239900,
+      "gain_db": -16.5,
+      "label": "chapter:bar_ch6_atlas"
+    },
+    {
+      "sfx": "paper_flip",
+      "timestamp_ms": 1256640,
+      "gain_db": -16.0,
+      "label": "archival:s56b_ch6_hotel_map"
+    },
+    {
+      "sfx": "crack_split",
+      "timestamp_ms": 1260100,
+      "gain_db": -16.0,
+      "label": "split:s57_ch6_keynes_white_split"
+    },
+    {
+      "sfx": "ink_draw",
+      "timestamp_ms": 1287420,
+      "gain_db": -17.0,
+      "label": "board:s58_ch6_dollar_board"
+    },
+    {
+      "sfx": "paper_flip",
+      "timestamp_ms": 1375700,
+      "gain_db": -16.0,
+      "label": "archival:s61b_ch6_lincoln_archival_map"
+    },
+    {
+      "sfx": "crack_split",
+      "timestamp_ms": 1406710,
+      "gain_db": -15.5,
+      "label": "fracture:1861"
+    },
+    {
+      "sfx": "stamp_thud",
+      "timestamp_ms": 1410160,
+      "gain_db": -15.0,
+      "label": "stamp:s62_ch6_1861_fracture_map"
+    },
+    {
+      "sfx": "pin_pop",
+      "timestamp_ms": 1430860,
+      "gain_db": -15.5,
+      "label": "pin:pin_ch6_anchor"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01a_hook_usa_romania_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 0,
+      "end_ms": 5600,
+      "chapter": "The Six-Layer Fortress",
+      "year": "1939",
+      "headline": "THE UNCONQUERED MAP",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -36,
+          43
+        ],
+        "scale": 410,
+        "zoom_from": 1.0,
+        "zoom_to": 1.05,
+        "pan_to": [
+          3,
+          0
+        ],
+        "region_label": "NORTH ATLANTIC · SEPT 1939",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.68,
+            "label": "UNITED STATES",
+            "label_pos": [
+              -98,
+              39
+            ],
+            "label_angle": -4,
+            "reveal_mode": "radial",
+            "delay_ms": 2240,
+            "sync_phrase": "united states"
+          },
+          {
+            "name": "Romania",
+            "countries": [
+              "Romania"
+            ],
+            "color": "#1E8A5B",
+            "opacity": 0.72,
+            "label": "ROMANIA",
+            "label_pos": [
+              25.0,
+              45.9
+            ],
+            "label_angle": -4,
+            "reveal_mode": "radial",
+            "delay_ms": 4320,
+            "sync_phrase": "romanias"
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -77.04,
+            "lat": 38.9,
+            "label": "WASHINGTON",
+            "color": "#D99B1C",
+            "label_offset": [
+              36,
+              22
+            ],
+            "delay_ms": 2760,
+            "sync_phrase": "army"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s01b_hook_europe_war_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 5600,
+      "end_ms": 10180,
+      "sync_phrase": "on the exact morning",
+      "chapter": "The Six-Layer Fortress",
+      "year": "1939",
+      "headline": "SEPTEMBER 1939: EUROPE AT WAR",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          11,
+          50.5
+        ],
+        "scale": 880,
+        "zoom_from": 0.96,
+        "zoom_to": 1.12,
+        "pan_to": [
+          3,
+          0.5
+        ],
+        "region_label": "EUROPE · SEPT 1, 1939",
+        "empires": [
+          {
+            "name": "Germany",
+            "countries": [
+              "Germany"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.78,
+            "label": "GERMANY",
+            "label_pos": [
+              9.4,
+              51.0
+            ],
+            "label_angle": -4,
+            "reveal_mode": "radial",
+            "delay_ms": 980,
+            "sync_phrase": "german troops"
+          },
+          {
+            "name": "Poland",
+            "countries": [
+              "Poland"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.66,
+            "label": "POLAND",
+            "label_pos": [
+              20.2,
+              52.0
+            ],
+            "label_angle": -4,
+            "reveal_mode": "wipe_east",
+            "delay_ms": 1680,
+            "sync_phrase": "crossed into poland"
+          },
+          {
+            "name": "United Kingdom",
+            "countries": [
+              "United Kingdom"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.62,
+            "label": "BRITAIN",
+            "label_pos": [
+              -2.5,
+              54.0
+            ],
+            "label_angle": -4,
+            "reveal_mode": "radial",
+            "delay_ms": 3060,
+            "sync_phrase": "europe went to war"
+          },
+          {
+            "name": "France",
+            "countries": [
+              "France"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.62,
+            "label": "FRANCE",
+            "label_pos": [
+              2.2,
+              46.6
+            ],
+            "label_angle": -4,
+            "reveal_mode": "radial",
+            "delay_ms": 3060
+          },
+          {
+            "name": "Italy",
+            "countries": [
+              "Italy"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.58,
+            "label": "ITALY",
+            "label_pos": [
+              12.8,
+              42.8
+            ],
+            "label_angle": -5,
+            "reveal_mode": "radial",
+            "delay_ms": 3060
+          },
+          {
+            "name": "Romania",
+            "countries": [
+              "Romania"
+            ],
+            "color": "#1E8A5B",
+            "opacity": 0.7,
+            "label": "ROMANIA",
+            "label_pos": [
+              25.0,
+              45.9
+            ],
+            "label_angle": -4,
+            "reveal_mode": "fade",
+            "delay_ms": 0
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": 21.01,
+            "lat": 52.23,
+            "label": "WARSAW",
+            "color": "#C8322B",
+            "label_offset": [
+              18,
+              -26
+            ],
+            "delay_ms": 2360,
+            "sync_phrase": "poland"
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                13.4,
+                52.5
+              ],
+              [
+                17.0,
+                52.4
+              ],
+              [
+                21.01,
+                52.23
+              ]
+            ],
+            "color": "#C8322B",
+            "curve_bend": -0.18,
+            "delay_ms": 1680,
+            "sync_phrase": "crossed into poland"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02_hook_marshall_cutaway",
+      "type": "rob_cutaway",
+      "category": "rob_board",
+      "start_ms": 10180,
+      "end_ms": 17700,
+      "sync_phrase": "general george",
+      "chapter": "The Six-Layer Fortress",
+      "year": "1939",
+      "transition": "cross_dissolve",
+      "rob_cutaway": {
+        "backdrop_type": "map",
+        "backdrop_map": {
+          "center": [
+            -77.04,
+            38.9
+          ],
+          "scale": 1900,
+          "zoom_from": 1.0,
+          "zoom_to": 1.0,
+          "empires": [
+            {
+              "name": "United States",
+              "countries": [
+                "United States of America"
+              ],
+              "color": "#D99B1C",
+              "opacity": 0.62
+            }
+          ],
+          "radar_pings": [
+            {
+              "lon": -77.04,
+              "lat": 38.9,
+              "color": "#D99B1C"
+            }
+          ]
+        },
+        "side": "left",
+        "pose": "holding_scroll",
+        "props": [
+          {
+            "src": "props/fortress.png",
+            "size": 210,
+            "tilt_deg": -2,
+            "delay_ms": 220
+          }
+        ],
+        "kinetic_lines": [
+          {
+            "text": "GENERAL GEORGE MARSHALL",
+            "tier": "setup",
+            "delay_ms": 0,
+            "word_stagger_ms": 95,
+            "sync_phrase": "general george"
+          },
+          {
+            "text": "WASHINGTON, D.C.",
+            "tier": "highlight",
+            "highlight_color": "gold",
+            "delay_ms": 2760,
+            "word_stagger_ms": 110,
+            "sync_phrase": "washington"
+          },
+          {
+            "text": "TAKES COMMAND.",
+            "tier": "punchline",
+            "delay_ms": 4300,
+            "word_stagger_ms": 120,
+            "sync_phrase": "take command"
+          }
+        ],
+        "pose_cues": [
+          {
+            "pose": "holding_scroll",
+            "at_ms": 10180
+          },
+          {
+            "pose": "pointing_right",
+            "at_ms": 14480
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03_hook_200k_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 17700,
+      "end_ms": 23440,
+      "sync_phrase": "fewer than 200",
+      "chapter": "The Six-Layer Fortress",
+      "year": "1939",
+      "headline": "UNDER 200,000 ACTIVE TROOPS",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -96,
+          39
+        ],
+        "scale": 920,
+        "zoom_from": 0.96,
+        "zoom_to": 1.12,
+        "region_label": "UNITED STATES · 1939",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.62,
+            "label": "UNITED STATES",
+            "label_pos": [
+              -98,
+              41
+            ],
+            "label_angle": -2
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -73.96,
+            "lat": 41.39,
+            "label": "WEST POINT",
+            "color": "#C99A3B",
+            "label_offset": [
+              16,
+              -24
+            ],
+            "delay_ms": 300
+          },
+          {
+            "lon": -84.95,
+            "lat": 32.35,
+            "label": "FT. BENNING",
+            "color": "#C99A3B",
+            "label_offset": [
+              16,
+              24
+            ],
+            "delay_ms": 1200
+          },
+          {
+            "lon": -98.4,
+            "lat": 34.67,
+            "label": "FT. SILL",
+            "color": "#C99A3B",
+            "label_offset": [
+              -18,
+              26
+            ],
+            "delay_ms": 2100
+          },
+          {
+            "lon": -96.81,
+            "lat": 39.11,
+            "label": "FT. RILEY",
+            "color": "#C99A3B",
+            "label_offset": [
+              16,
+              -24
+            ],
+            "delay_ms": 3000
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04_hook_baseline_board",
+      "type": "parchment_board",
+      "category": "rob_board",
+      "start_ms": 23440,
+      "end_ms": 33900,
+      "sync_phrase": "ranked somewhere",
+      "chapter": "The Six-Layer Fortress",
+      "year": "1939",
+      "transition": "cross_dissolve",
+      "parchment_board": {
+        "variant": "slate",
+        "title": "THE 1939 BASELINE",
+        "subtitle": "BEFORE SUPERPOWER SCALE",
+        "rob_side": "right",
+        "rob_pose": "pointing_left",
+        "rob_pose_cues": [
+          {
+            "pose": "pointing_left",
+            "at_ms": 23440
+          },
+          {
+            "pose": "smirk",
+            "at_ms": 29300
+          }
+        ],
+        "items": [
+          {
+            "prop": "props/brass_scales.png",
+            "size": 200,
+            "title": "Ranked 17th-19th",
+            "subtitle": "Behind Romania worldwide",
+            "flourish": "arrow_next",
+            "trigger_ms": 23440,
+            "sync_phrase": "ranked somewhere"
+          },
+          {
+            "prop": "props/antique_globe.png",
+            "size": 200,
+            "title": "Size of Portugal",
+            "subtitle": "Small peacetime army",
+            "flourish": "arrow_next",
+            "trigger_ms": 27520,
+            "sync_phrase": "roughly the size"
+          },
+          {
+            "prop": "props/crossed_swords.png",
+            "size": 200,
+            "title": "Horse Cavalry",
+            "subtitle": "Short on modern tanks",
+            "flourish": "underline",
+            "trigger_ms": 29300,
+            "sync_phrase": "short on modern tanks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04_hook_163yrs_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 33900,
+      "end_ms": 52540,
+      "chapter": "The Six-Layer Fortress",
+      "year": "1783-1939",
+      "headline": "163 YEARS UNCONQUERED",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -45,
+          42
+        ],
+        "scale": 540,
+        "zoom_from": 1.0,
+        "zoom_to": 1.12,
+        "pan_to": [
+          -8,
+          -2
+        ],
+        "region_label": "ATLANTIC BASIN · 1783-1939",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.72,
+            "label": "UNITED STATES",
+            "label_pos": [
+              -98,
+              39
+            ],
+            "reveal_mode": "fade"
+          },
+          {
+            "name": "Britain",
+            "countries": [
+              "United Kingdom"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.7,
+            "label": "BRITAIN",
+            "label_pos": [
+              -4,
+              55
+            ],
+            "delay_ms": 600,
+            "reveal_mode": "radial"
+          },
+          {
+            "name": "France",
+            "countries": [
+              "France"
+            ],
+            "color": "#234FB5",
+            "opacity": 0.68,
+            "label": "FRANCE",
+            "label_pos": [
+              2,
+              47
+            ],
+            "delay_ms": 1800,
+            "reveal_mode": "radial"
+          },
+          {
+            "name": "Spain",
+            "countries": [
+              "Spain"
+            ],
+            "color": "#B86E24",
+            "opacity": 0.65,
+            "label": "SPAIN",
+            "label_pos": [
+              -4,
+              40
+            ],
+            "delay_ms": 2900,
+            "reveal_mode": "radial"
+          },
+          {
+            "name": "Russia",
+            "countries": [
+              "Russia"
+            ],
+            "color": "#1E8A5B",
+            "opacity": 0.6,
+            "delay_ms": 3800,
+            "reveal_mode": "wipe_west"
+          }
+        ],
+        "cancel_stamps": [
+          {
+            "lon": -48,
+            "lat": 44,
+            "delay_ms": 2200,
+            "size": 46
+          },
+          {
+            "lon": -54,
+            "lat": 37,
+            "delay_ms": 3500,
+            "size": 42
+          }
+        ]
+      },
+      "sync_phrase": "now step back"
+    },
+    {
+      "id": "s05_hook_six_layers_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 52540,
+      "end_ms": 72240,
+      "chapter": "The Six-Layer Fortress",
+      "year": "1776-1945",
+      "headline": "BUILT ACROSS TWO CENTURIES",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -96,
+          39
+        ],
+        "scale": 820,
+        "zoom_from": 1.0,
+        "zoom_to": 1.12,
+        "pan_to": [
+          4,
+          1
+        ],
+        "region_label": "UNITED STATES · TWO OCEANS",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.72,
+            "reveal_mode": "radial"
+          }
+        ],
+        "spheres": [
+          {
+            "lon": -132,
+            "lat": 36,
+            "radius_px": 170,
+            "color": "#58A7E0",
+            "opacity": 0.34,
+            "delay_ms": 500,
+            "label": "PACIFIC"
+          },
+          {
+            "lon": -58,
+            "lat": 36,
+            "radius_px": 170,
+            "color": "#58A7E0",
+            "opacity": 0.34,
+            "delay_ms": 900,
+            "label": "ATLANTIC"
+          }
+        ],
+        "rivers": [
+          {
+            "points": [
+              [
+                -95,
+                47
+              ],
+              [
+                -91,
+                41
+              ],
+              [
+                -90,
+                35
+              ],
+              [
+                -89.5,
+                29.5
+              ]
+            ],
+            "delay_ms": 1400,
+            "width": 4.8
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -71.4,
+            "lat": 44.3,
+            "label": "BRETTON WOODS",
+            "color": "#C99A3B",
+            "label_offset": [
+              10,
+              -28
+            ],
+            "delay_ms": 3500
+          }
+        ]
+      },
+      "sync_phrase": "aircraft carriers nuclear"
+    },
+    {
+      "id": "s06_hook_springfield_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 72240,
+      "end_ms": 84480,
+      "chapter": "The Six-Layer Fortress",
+      "year": "1838",
+      "headline": "SPRINGFIELD, ILLINOIS, 1838",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -89.65,
+          39.8
+        ],
+        "scale": 1650,
+        "zoom_from": 0.96,
+        "zoom_to": 1.16,
+        "region_label": "SPRINGFIELD, ILLINOIS · 1838",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.62
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -89.65,
+            "lat": 39.8,
+            "label": "SPRINGFIELD",
+            "color": "#C99A3B",
+            "label_offset": [
+              0,
+              -28
+            ],
+            "delay_ms": 350
+          }
+        ],
+        "spheres": [
+          {
+            "lon": -89.65,
+            "lat": 39.8,
+            "radius_px": 150,
+            "color": "#C99A3B",
+            "opacity": 0.36,
+            "delay_ms": 500
+          }
+        ]
+      },
+      "sync_phrase": "yet back in"
+    },
+    {
+      "id": "s07_hook_scroll_cutaway",
+      "type": "rob_cutaway",
+      "category": "rob_board",
+      "start_ms": 84480,
+      "end_ms": 87100,
+      "chapter": "The Six-Layer Fortress",
+      "year": "1838",
+      "transition": "cross_dissolve",
+      "rob_cutaway": {
+        "backdrop_type": "map",
+        "backdrop_map": {
+          "center": [
+            -89.65,
+            39.8
+          ],
+          "scale": 1650,
+          "zoom_from": 1.12,
+          "zoom_to": 1.12,
+          "empires": [
+            {
+              "name": "United States",
+              "countries": [
+                "United States of America"
+              ],
+              "color": "#D99B1C",
+              "opacity": 0.55
+            }
+          ]
+        },
+        "side": "left",
+        "pose": "holding_scroll",
+        "props": [
+          {
+            "src": "props/compass_rose.png",
+            "size": 195,
+            "tilt_deg": -2,
+            "delay_ms": 300
+          }
+        ],
+        "kinetic_lines": [
+          {
+            "text": "THE OLDEST PROBLEM IN WAR",
+            "tier": "setup",
+            "delay_ms": 200,
+            "word_stagger_ms": 110
+          },
+          {
+            "text": "CROSSING THE WATER.",
+            "tier": "punchline",
+            "delay_ms": 1200,
+            "word_stagger_ms": 130
+          }
+        ]
+      },
+      "sync_phrase": "we will come"
+    },
+    {
+      "id": "bar_ch1_atlas",
+      "type": "chapter_atlas_bar",
+      "category": "chapter_bar",
+      "start_ms": 87100,
+      "end_ms": 89100,
+      "chapter": "Ch 1: The Two-Ocean Moat & Supply-Line Killers (1776 & 1812)",
+      "transition": "cross_dissolve",
+      "chapter_atlas_bar": {
+        "chapter_index": 2,
+        "chapter_label": "CHAPTER 1 OF 6",
+        "title": "The Two-Ocean Moat",
+        "year_range": "1776 – 1814",
+        "chapters": [
+          {
+            "title": "The Six-Layer Fortress",
+            "start_ms": 0
+          },
+          {
+            "title": "Ch 1: The Two-Ocean Moat & Supply-Line Killers (1776 & 1812)",
+            "start_ms": 87100
+          },
+          {
+            "title": "Ch 2: The Geography Cheat Code (Mississippi Basin & Mountains)",
+            "start_ms": 336680
+          },
+          {
+            "title": "Ch 3: Clearing the Continent (1803-1867)",
+            "start_ms": 551600
+          },
+          {
+            "title": "Ch 4: The Industrial Trap (WWII & Yamamoto's Warning)",
+            "start_ms": 810740
+          },
+          {
+            "title": "Ch 5: The Global Perimeter (5 Naval Chokepoints)",
+            "start_ms": 1043960
+          },
+          {
+            "title": "Ch 6: The Dollar Shield & The Only Historical Weakness",
+            "start_ms": 1239780
+          }
+        ]
+      }
+    },
+    {
+      "id": "s08_ch1_ocean_moat_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 89100,
+      "end_ms": 105200,
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1776",
+      "headline": "THE TWO-OCEAN MOAT",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -95,
+          36
+        ],
+        "scale": 380,
+        "zoom_from": 1.0,
+        "zoom_to": 1.14,
+        "region_label": "ATLANTIC & PACIFIC · 1776",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.72
+          },
+          {
+            "name": "United Kingdom",
+            "countries": [
+              "United Kingdom"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.7
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                -5,
+                51
+              ],
+              [
+                -40,
+                46
+              ],
+              [
+                -74,
+                40.7
+              ]
+            ],
+            "color": "#C8322B",
+            "label": "3,000 MI",
+            "curve_bend": -0.22,
+            "label_offset": [
+              0,
+              -28
+            ],
+            "delay_ms": 0
+          },
+          {
+            "points": [
+              [
+                139,
+                36
+              ],
+              [
+                -160,
+                38
+              ],
+              [
+                -122,
+                37.8
+              ]
+            ],
+            "color": "#C8322B",
+            "label": "5,000 MI",
+            "curve_bend": -0.18,
+            "label_offset": [
+              0,
+              -28
+            ],
+            "delay_ms": 0
+          }
+        ]
+      },
+      "sync_phrase": "in war getting"
+    },
+    {
+      "id": "s09_ch1_supply_board",
+      "type": "parchment_board",
+      "category": "rob_board",
+      "start_ms": 105200,
+      "end_ms": 116100,
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1776",
+      "transition": "cross_dissolve",
+      "parchment_board": {
+        "variant": "parchment",
+        "title": "THE TRANSOCEANIC TAX",
+        "subtitle": "WOODEN SHIPS & LOGISTICS",
+        "rob_side": "right",
+        "rob_pose": "pointing_left",
+        "items": [
+          {
+            "prop": "props/antique_globe.png",
+            "size": 195,
+            "title": "Two Oceans",
+            "subtitle": "3,000 and 5,000 miles wide",
+            "flourish": "arrow_next",
+            "trigger_ms": 105500
+          },
+          {
+            "prop": "props/gunboat.png",
+            "size": 195,
+            "title": "Wooden Hulls",
+            "subtitle": "Six-week storms rot rations",
+            "flourish": "arrow_next",
+            "trigger_ms": 107400
+          },
+          {
+            "prop": "props/compass_rose.png",
+            "size": 195,
+            "title": "Broken Empires",
+            "subtitle": "Distance defeats invasion math",
+            "flourish": "underline",
+            "trigger_ms": 109600
+          }
+        ]
+      },
+      "sync_phrase": "overland that burden"
+    },
+    {
+      "id": "s10_ch1_ny1776_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 116100,
+      "end_ms": 139140,
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1776",
+      "headline": "NEW YORK ARMADA, 1776",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -42,
+          46
+        ],
+        "scale": 680,
+        "zoom_from": 1.0,
+        "zoom_to": 1.24,
+        "pan_to": [
+          -14,
+          -3
+        ],
+        "region_label": "NORTH ATLANTIC · 1776",
+        "empires": [
+          {
+            "name": "United Kingdom",
+            "countries": [
+              "United Kingdom"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.72,
+            "label": "BRITAIN",
+            "label_pos": [
+              -4,
+              54
+            ]
+          },
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.65
+          }
+        ],
+        "ships": [
+          {
+            "points": [
+              [
+                -1.1,
+                50.8
+              ],
+              [
+                -35,
+                47
+              ],
+              [
+                -74.0,
+                40.6
+              ]
+            ],
+            "sprite": "props/gunboat.png",
+            "size": 98,
+            "delay_ms": 400
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -74.0,
+            "lat": 40.7,
+            "label": "NEW YORK",
+            "color": "#C8322B",
+            "label_offset": [
+              12,
+              32
+            ],
+            "delay_ms": 1500
+          }
+        ]
+      },
+      "archival_inset": {
+        "src": "episode/media/archival/british_fleet_ny_1776.jpg",
+        "source_caption": "LIBRARY OF CONGRESS, 1776",
+        "side": "left",
+        "tilt_deg": -1.4,
+        "delay_ms": 3800
+      },
+      "sync_phrase": "the british learned"
+    },
+    {
+      "id": "s11_ch1_victualling_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 139140,
+      "end_ms": 170040,
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1776",
+      "headline": "SUPPLY LINES TO STATEN ISLAND",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -38,
+          46
+        ],
+        "scale": 640,
+        "zoom_from": 1.05,
+        "zoom_to": 1.18,
+        "pan_to": [
+          -8,
+          -2
+        ],
+        "region_label": "SUPPLY CONVOYS · 1776",
+        "empires": [
+          {
+            "name": "United Kingdom",
+            "countries": [
+              "United Kingdom",
+              "Ireland"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.72
+          },
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.62
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                -8.5,
+                51.9
+              ],
+              [
+                -40,
+                49
+              ],
+              [
+                -74.1,
+                40.6
+              ]
+            ],
+            "color": "#C8322B",
+            "label": "CORK CONVOY",
+            "curve_bend": -0.24,
+            "delay_ms": 400
+          },
+          {
+            "points": [
+              [
+                -1.1,
+                50.8
+              ],
+              [
+                -38,
+                42
+              ],
+              [
+                -74.1,
+                40.6
+              ]
+            ],
+            "color": "#C99A3B",
+            "label": "PORTSMOUTH",
+            "curve_bend": 0.24,
+            "delay_ms": 1800
+          }
+        ],
+        "ships": [
+          {
+            "points": [
+              [
+                -8.5,
+                51.9
+              ],
+              [
+                -36,
+                48.5
+              ],
+              [
+                -68,
+                41.5
+              ]
+            ],
+            "sprite": "props/gunboat.png",
+            "size": 92,
+            "delay_ms": 600
+          }
+        ]
+      },
+      "sync_phrase": "what they did"
+    },
+    {
+      "id": "s12_ch1_yorktown_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 170040,
+      "end_ms": 201760,
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1781",
+      "headline": "FRANCE SEALS THE CHESAPEAKE",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -72,
+          37.5
+        ],
+        "scale": 1450,
+        "zoom_from": 0.9,
+        "zoom_to": 1.15,
+        "pan_to": [
+          -3,
+          -0.5
+        ],
+        "region_label": "CHESAPEAKE BAY · 1781",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.68
+          },
+          {
+            "name": "France",
+            "countries": [
+              "France"
+            ],
+            "color": "#234FB5",
+            "opacity": 0.7
+          }
+        ],
+        "blockades": [
+          {
+            "points": [
+              [
+                -75.5,
+                38.2
+              ],
+              [
+                -74.8,
+                36.9
+              ],
+              [
+                -76.0,
+                36.4
+              ]
+            ],
+            "color": "#234FB5",
+            "delay_ms": 900
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -76.51,
+            "lat": 37.23,
+            "label": "YORKTOWN",
+            "color": "#C8322B",
+            "label_offset": [
+              -24,
+              -26
+            ],
+            "delay_ms": 1800
+          }
+        ],
+        "cancel_stamps": [
+          {
+            "lon": -75.2,
+            "lat": 37.2,
+            "delay_ms": 4800,
+            "size": 44
+          }
+        ]
+      },
+      "rule_stamp": {
+        "text": "1781 BLOCKADE",
+        "subtext": "FRANCE CUTS LIFELINE",
+        "position": "top_right",
+        "delay_ms": 4500
+      },
+      "sync_phrase": "of course distance"
+    },
+    {
+      "id": "s13_ch1_1814_approach_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 201760,
+      "end_ms": 222420,
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1814",
+      "headline": "RETURN TO THE CHESAPEAKE",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -76.4,
+          38.8
+        ],
+        "scale": 3400,
+        "zoom_from": 0.9,
+        "zoom_to": 1.15,
+        "pan_to": [
+          -0.4,
+          0.1
+        ],
+        "region_label": "PATUXENT RIVER · 1814",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.62
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                -76.1,
+                38.3
+              ],
+              [
+                -76.7,
+                38.75
+              ],
+              [
+                -77.04,
+                38.9
+              ]
+            ],
+            "color": "#C8322B",
+            "label": "ROSS & COCKBURN",
+            "curve_bend": 0.18,
+            "label_offset": [
+              42,
+              -26
+            ],
+            "delay_ms": 700
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -77.04,
+            "lat": 38.9,
+            "label": "WASHINGTON",
+            "color": "#C8322B",
+            "label_offset": [
+              -20,
+              -28
+            ],
+            "delay_ms": 2200
+          }
+        ]
+      },
+      "sync_phrase": "years later britain"
+    },
+    {
+      "id": "s14_recon_white_house_1814",
+      "type": "reconstruction",
+      "category": "reconstruction",
+      "start_ms": 222420,
+      "end_ms": 232220,
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1814",
+      "headline": "WHITE HOUSE, AUGUST 1814",
+      "transition": "zoom_blur",
+      "reconstruction": {
+        "src": "episode/media/scenes/recon_01_white_house_1814.jpg",
+        "media_type": "image",
+        "zoom_from": 1.0,
+        "zoom_to": 1.06,
+        "pan_x": 18,
+        "label": "AI RECONSTRUCTION · AUG 1814",
+        "sepia_grade": true
+      },
+      "sync_phrase": "president james madison"
+    },
+    {
+      "id": "s14b_ch1_ruins_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 232220,
+      "end_ms": 241660,
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1814",
+      "headline": "THE CAPITAL IN FLAMES",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -77.04,
+          38.9
+        ],
+        "scale": 3800,
+        "zoom_from": 1.0,
+        "zoom_to": 1.12,
+        "region_label": "WASHINGTON, D.C. · 1814",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.6
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -77.04,
+            "lat": 38.9,
+            "label": "CAPITAL BURNED",
+            "color": "#C8322B",
+            "label_offset": [
+              0,
+              -28
+            ]
+          }
+        ]
+      },
+      "archival_inset": {
+        "src": "episode/media/archival/washington_ruins_1814.jpg",
+        "source_caption": "LIBRARY OF CONGRESS, 1814",
+        "side": "right",
+        "tilt_deg": 1.4,
+        "delay_ms": 400
+      },
+      "sync_phrase": "the table toasted"
+    },
+    {
+      "id": "s15_ch1_shock_cutaway",
+      "type": "rob_cutaway",
+      "category": "rob_board",
+      "start_ms": 241660,
+      "end_ms": 247080,
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1814",
+      "transition": "cross_dissolve",
+      "rob_cutaway": {
+        "backdrop_type": "map",
+        "backdrop_map": {
+          "center": [
+            -77.04,
+            38.9
+          ],
+          "scale": 3600,
+          "zoom_from": 1.08,
+          "zoom_to": 1.08,
+          "empires": [
+            {
+              "name": "United States",
+              "countries": [
+                "United States of America"
+              ],
+              "color": "#D99B1C",
+              "opacity": 0.52
+            }
+          ]
+        },
+        "side": "left",
+        "pose": "shocked_o",
+        "props": [
+          {
+            "src": "props/fortress.png",
+            "size": 195,
+            "tilt_deg": -2,
+            "delay_ms": 200
+          }
+        ],
+        "kinetic_lines": [
+          {
+            "text": "CAPTURED THE CAPITAL",
+            "tier": "setup",
+            "delay_ms": 200,
+            "word_stagger_ms": 110
+          },
+          {
+            "text": "LEFT IN 26 HOURS.",
+            "tier": "punchline",
+            "delay_ms": 1800,
+            "word_stagger_ms": 120
+          }
+        ]
+      },
+      "sync_phrase": "britain had taken"
+    },
+    {
+      "id": "s16_ch1_retreat_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 247080,
+      "end_ms": 273440,
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1814",
+      "headline": "PLATTSBURGH & BALTIMORE HOLD",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -75,
+          42
+        ],
+        "scale": 1650,
+        "zoom_from": 1.0,
+        "zoom_to": 1.15,
+        "pan_to": [
+          1,
+          1.5
+        ],
+        "region_label": "LAKE CHAMPLAIN · 1814",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.68
+          },
+          {
+            "name": "Canada",
+            "countries": [
+              "Canada"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.66,
+            "label": "BRITISH CANADA",
+            "label_pos": [
+              -75,
+              48
+            ]
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                -77.0,
+                38.9
+              ],
+              [
+                -76.1,
+                38.3
+              ]
+            ],
+            "color": "#C8322B",
+            "label": "RETREAT",
+            "delay_ms": 400
+          },
+          {
+            "points": [
+              [
+                -73.5,
+                45.5
+              ],
+              [
+                -73.4,
+                44.7
+              ]
+            ],
+            "color": "#C8322B",
+            "label": "HALTED",
+            "delay_ms": 2600
+          }
+        ],
+        "cancel_stamps": [
+          {
+            "lon": -73.4,
+            "lat": 44.7,
+            "delay_ms": 4200,
+            "size": 42
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -76.58,
+            "lat": 39.26,
+            "label": "FT. MCHENRY",
+            "color": "#C99A3B",
+            "label_offset": [
+              45,
+              22
+            ],
+            "delay_ms": 1800
+          }
+        ]
+      },
+      "sync_phrase": "a violent summer"
+    },
+    {
+      "id": "s17_ch1_wellington_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 273440,
+      "end_ms": 284160,
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1814",
+      "headline": "WELLINGTON LOOKS AT THE LAKES",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -35,
+          48
+        ],
+        "scale": 560,
+        "zoom_from": 1.0,
+        "zoom_to": 1.12,
+        "region_label": "LONDON · PARIS · GREAT LAKES",
+        "empires": [
+          {
+            "name": "United Kingdom",
+            "countries": [
+              "United Kingdom"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.72
+          },
+          {
+            "name": "France",
+            "countries": [
+              "France"
+            ],
+            "color": "#234FB5",
+            "opacity": 0.65
+          },
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.65
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                2.35,
+                48.85
+              ],
+              [
+                -0.1,
+                51.5
+              ],
+              [
+                -78,
+                44
+              ]
+            ],
+            "color": "#C99A3B",
+            "label": "DISPATCH",
+            "curve_bend": -0.2,
+            "delay_ms": 600
+          }
+        ]
+      },
+      "archival_inset": {
+        "src": "episode/media/archival/duke_of_wellington_1814.jpg",
+        "source_caption": "WIKIMEDIA COMMONS, C. 1814",
+        "side": "left",
+        "tilt_deg": -1.3,
+        "delay_ms": 1200
+      },
+      "sync_phrase": "that november prime"
+    },
+    {
+      "id": "s18_ch1_lakes_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 284160,
+      "end_ms": 307400,
+      "sync_phrase": "wellington wrote back twice",
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1814",
+      "headline": "CONTROL OF THE GREAT LAKES",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -81,
+          44.5
+        ],
+        "scale": 1320,
+        "zoom_from": 0.96,
+        "zoom_to": 1.14,
+        "region_label": "GREAT LAKES & GHENT · 1814",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.65,
+            "label": "UNITED STATES",
+            "label_pos": [
+              -83,
+              41
+            ]
+          },
+          {
+            "name": "Canada",
+            "countries": [
+              "Canada"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.66,
+            "label": "CANADA",
+            "label_pos": [
+              -80,
+              49
+            ]
+          }
+        ],
+        "spheres": [
+          {
+            "lon": -78.5,
+            "lat": 43.7,
+            "radius_px": 140,
+            "color": "#4AC6FF",
+            "opacity": 0.34,
+            "delay_ms": 600,
+            "label": "LAKE ONTARIO"
+          }
+        ],
+        "cancel_stamps": [
+          {
+            "lon": -81.5,
+            "lat": 42.3,
+            "delay_ms": 2800,
+            "size": 42
+          }
+        ]
+      },
+      "rule_stamp": {
+        "text": "TREATY OF GHENT",
+        "subtext": "STATUS QUO ANTE",
+        "position": "top_right",
+        "delay_ms": 6000
+      }
+    },
+    {
+      "id": "s19_ch1_napoleon_board",
+      "type": "parchment_board",
+      "category": "rob_board",
+      "start_ms": 307400,
+      "end_ms": 332400,
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1814",
+      "transition": "cross_dissolve",
+      "parchment_board": {
+        "variant": "slate",
+        "title": "RAIDS VS. OCCUPATION",
+        "subtitle": "CONTINENTAL VS. OCEAN LOGISTICS",
+        "rob_side": "left",
+        "rob_pose": "arms_open_shrug",
+        "items": [
+          {
+            "prop": "props/crossed_swords.png",
+            "size": 190,
+            "title": "Europe",
+            "subtitle": "March off local farms",
+            "flourish": "underline",
+            "trigger_ms": 307750
+          },
+          {
+            "prop": "props/treaty_scroll.png",
+            "size": 190,
+            "title": "Treaty of Ghent",
+            "subtitle": "Distance forced peace terms",
+            "flourish": "underline",
+            "trigger_ms": 310400
+          },
+          {
+            "prop": "props/fortress.png",
+            "size": 190,
+            "title": "Oceans Stop",
+            "subtitle": "Raids never equal occupation",
+            "flourish": "underline",
+            "trigger_ms": 319040
+          }
+        ],
+        "rob_pose_cues": [
+          {
+            "pose": "arms_open_shrug",
+            "at_ms": 307400
+          },
+          {
+            "pose": "pointing_right",
+            "at_ms": 321000
+          }
+        ]
+      },
+      "sync_phrase": "in europe napoleon"
+    },
+    {
+      "id": "pin_ch1_anchor",
+      "type": "map_pin_anchor",
+      "category": "map_pin",
+      "start_ms": 332400,
+      "end_ms": 336680,
+      "sync_phrase": "something inside the",
+      "chapter": "Ch 1: The Two-Ocean Moat",
+      "year": "1776–1814",
+      "transition": "cross_dissolve",
+      "map_pin_anchor": {
+        "eyebrow": "PIN TO THE MAP",
+        "year": "1776–1814",
+        "takeaway": "TWO OCEANS TURN INVASIONS INTO LOGISTICS TRAPS",
+        "callback": "Britain could raid Washington — it could not feed an occupation across 3,000 miles of salt water.",
+        "sync_phrase": "something inside the",
+        "backdrop_map": {
+          "center": [
+            -62,
+            39
+          ],
+          "scale": 380,
+          "zoom_from": 1.0,
+          "zoom_to": 1.0,
+          "empires": [
+            {
+              "name": "United States",
+              "countries": [
+                "United States of America"
+              ],
+              "color": "#D99B1C",
+              "opacity": 0.62
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bar_ch2_atlas",
+      "type": "chapter_atlas_bar",
+      "category": "chapter_bar",
+      "start_ms": 336680,
+      "end_ms": 338340,
+      "chapter": "Ch 2: The Geography Cheat Code (Mississippi Basin & Mountains)",
+      "transition": "cross_dissolve",
+      "chapter_atlas_bar": {
+        "chapter_index": 3,
+        "chapter_label": "CHAPTER 2 OF 6",
+        "title": "The Geography Cheat Code",
+        "year_range": "1811 – 1830",
+        "chapters": [
+          {
+            "title": "The Six-Layer Fortress",
+            "start_ms": 0
+          },
+          {
+            "title": "Ch 1: The Two-Ocean Moat & Supply-Line Killers (1776 & 1812)",
+            "start_ms": 87100
+          },
+          {
+            "title": "Ch 2: The Geography Cheat Code (Mississippi Basin & Mountains)",
+            "start_ms": 336680
+          },
+          {
+            "title": "Ch 3: Clearing the Continent (1803-1867)",
+            "start_ms": 551600
+          },
+          {
+            "title": "Ch 4: The Industrial Trap (WWII & Yamamoto's Warning)",
+            "start_ms": 810740
+          },
+          {
+            "title": "Ch 5: The Global Perimeter (5 Naval Chokepoints)",
+            "start_ms": 1043960
+          },
+          {
+            "title": "Ch 6: The Dollar Shield & The Only Historical Weakness",
+            "start_ms": 1239780
+          }
+        ]
+      }
+    },
+    {
+      "id": "s20_ch2_rivers_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 338340,
+      "end_ms": 374900,
+      "chapter": "Ch 2: The Geography Cheat Code",
+      "year": "1811",
+      "headline": "12,000 MILES OF RIVER HIGHWAY",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -92,
+          38
+        ],
+        "scale": 1050,
+        "zoom_from": 0.96,
+        "zoom_to": 1.18,
+        "pan_to": [
+          1,
+          -1.5
+        ],
+        "region_label": "MISSISSIPPI BASIN",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.36
+          }
+        ],
+        "rivers": [
+          {
+            "points": [
+              [
+                -95.2,
+                47.2
+              ],
+              [
+                -93.2,
+                44.9
+              ],
+              [
+                -90.2,
+                38.6
+              ],
+              [
+                -90.0,
+                35.1
+              ],
+              [
+                -91.2,
+                32.3
+              ],
+              [
+                -90.0,
+                29.95
+              ]
+            ],
+            "width": 5.5,
+            "delay_ms": 0
+          },
+          {
+            "points": [
+              [
+                -109.5,
+                47.0
+              ],
+              [
+                -100.8,
+                46.8
+              ],
+              [
+                -95.9,
+                41.2
+              ],
+              [
+                -90.2,
+                38.6
+              ]
+            ],
+            "width": 4.2,
+            "delay_ms": 0
+          },
+          {
+            "points": [
+              [
+                -79.9,
+                40.4
+              ],
+              [
+                -84.5,
+                39.1
+              ],
+              [
+                -89.1,
+                37.0
+              ]
+            ],
+            "width": 4.2,
+            "delay_ms": 0
+          },
+          {
+            "points": [
+              [
+                -104.5,
+                38.2
+              ],
+              [
+                -97.3,
+                37.7
+              ],
+              [
+                -91.2,
+                34.0
+              ]
+            ],
+            "width": 3.5,
+            "delay_ms": 300
+          },
+          {
+            "points": [
+              [
+                -83.9,
+                35.9
+              ],
+              [
+                -87.6,
+                34.8
+              ],
+              [
+                -88.6,
+                37.1
+              ]
+            ],
+            "width": 3.4,
+            "delay_ms": 800
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -90.07,
+            "lat": 29.95,
+            "label": "NEW ORLEANS",
+            "color": "#4AC6FF",
+            "label_offset": [
+              65,
+              22
+            ],
+            "delay_ms": 1400
+          }
+        ],
+        "spheres": [
+          {
+            "lon": -92.0,
+            "lat": 37.5,
+            "radius_px": 220,
+            "color": "#4AC6FF",
+            "opacity": 0.24,
+            "delay_ms": 200,
+            "label": "12,000 MI"
+          }
+        ]
+      },
+      "sync_phrase": "airports and the"
+    },
+    {
+      "id": "s21_ch2_farmland_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 374900,
+      "end_ms": 389080,
+      "chapter": "Ch 2: The Geography Cheat Code",
+      "year": "1811",
+      "headline": "THE RAIN-FED HEARTLAND",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -93,
+          39.5
+        ],
+        "scale": 1180,
+        "zoom_from": 1.0,
+        "zoom_to": 1.12,
+        "region_label": "GREAT PLAINS & MIDWEST",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#1E8A5B",
+            "opacity": 0.35
+          }
+        ],
+        "spheres": [
+          {
+            "lon": -93,
+            "lat": 40.5,
+            "radius_px": 280,
+            "color": "#1E8A5B",
+            "opacity": 0.36,
+            "delay_ms": 300,
+            "label": "ARABLE BASIN"
+          }
+        ],
+        "rivers": [
+          {
+            "points": [
+              [
+                -95.2,
+                47.2
+              ],
+              [
+                -90.2,
+                38.6
+              ],
+              [
+                -90.0,
+                29.95
+              ]
+            ],
+            "width": 4.8,
+            "delay_ms": 200
+          }
+        ]
+      },
+      "sync_phrase": "and flanking those"
+    },
+    {
+      "id": "s22_ch2_walls_board",
+      "type": "parchment_board",
+      "category": "rob_board",
+      "start_ms": 389080,
+      "end_ms": 413940,
+      "chapter": "Ch 2: The Geography Cheat Code",
+      "year": "1811",
+      "transition": "cross_dissolve",
+      "parchment_board": {
+        "variant": "parchment",
+        "title": "WALLS AROUND THE YARD",
+        "subtitle": "NATURAL DEFENSIVE PERIMETER",
+        "rob_side": "left",
+        "rob_pose": "pointing_right",
+        "items": [
+          {
+            "prop": "props/snow_mountain.png",
+            "size": 190,
+            "title": "Mountain Ranges",
+            "subtitle": "Appalachians and Rockies walls",
+            "flourish": "arrow_next",
+            "trigger_ms": 389480
+          },
+          {
+            "prop": "props/steam_train.png",
+            "size": 190,
+            "title": "Interior Links",
+            "subtitle": "Canals and iron rails",
+            "flourish": "arrow_next",
+            "trigger_ms": 391880
+          },
+          {
+            "prop": "props/river_steamboat.png",
+            "size": 195,
+            "title": "Two-Way Rivers",
+            "subtitle": "Steam defeats the current",
+            "flourish": "underline",
+            "trigger_ms": 394280
+          }
+        ]
+      },
+      "sync_phrase": "then look at"
+    },
+    {
+      "id": "s23_ch2_flatboat_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 413940,
+      "end_ms": 436640,
+      "chapter": "Ch 2: The Geography Cheat Code",
+      "year": "1811",
+      "headline": "ONE-WAY RIVER TRAFFIC",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -88,
+          36
+        ],
+        "scale": 1350,
+        "zoom_from": 1.0,
+        "zoom_to": 1.15,
+        "region_label": "OHIO & MISSISSIPPI · 1811",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.45
+          }
+        ],
+        "rivers": [
+          {
+            "points": [
+              [
+                -79.9,
+                40.4
+              ],
+              [
+                -84.5,
+                39.1
+              ],
+              [
+                -89.1,
+                37.0
+              ],
+              [
+                -90.0,
+                29.95
+              ]
+            ],
+            "width": 5.0,
+            "delay_ms": 200
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                -80.0,
+                40.4
+              ],
+              [
+                -88.5,
+                36.8
+              ],
+              [
+                -90.0,
+                30.2
+              ]
+            ],
+            "color": "#D99B1C",
+            "label": "DOWNSTREAM",
+            "curve_bend": -0.15,
+            "delay_ms": 700
+          },
+          {
+            "points": [
+              [
+                -90.2,
+                30.5
+              ],
+              [
+                -92.0,
+                35.5
+              ],
+              [
+                -86.5,
+                39.5
+              ]
+            ],
+            "color": "#C8322B",
+            "label": "NO RETURN",
+            "curve_bend": 0.25,
+            "delay_ms": 2400
+          }
+        ],
+        "cancel_stamps": [
+          {
+            "lon": -89.8,
+            "lat": 34.8,
+            "delay_ms": 3800,
+            "size": 40
+          }
+        ]
+      },
+      "sync_phrase": "still for decades"
+    },
+    {
+      "id": "s24_ch2_voyage_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 436640,
+      "end_ms": 457980,
+      "chapter": "Ch 2: The Geography Cheat Code",
+      "year": "1811",
+      "headline": "VOYAGE OF THE NEW ORLEANS",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -86,
+          36.5
+        ],
+        "scale": 1450,
+        "zoom_from": 1.0,
+        "zoom_to": 1.18,
+        "pan_to": [
+          -3.5,
+          -2.0
+        ],
+        "region_label": "PITTSBURGH TO NEW ORLEANS · 1811",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.45
+          }
+        ],
+        "rivers": [
+          {
+            "points": [
+              [
+                -79.99,
+                40.44
+              ],
+              [
+                -84.51,
+                39.1
+              ],
+              [
+                -85.75,
+                38.25
+              ],
+              [
+                -89.53,
+                36.58
+              ],
+              [
+                -90.07,
+                29.95
+              ]
+            ],
+            "width": 5.0,
+            "delay_ms": 200
+          }
+        ],
+        "ships": [
+          {
+            "points": [
+              [
+                -79.99,
+                40.44
+              ],
+              [
+                -84.51,
+                39.1
+              ],
+              [
+                -89.53,
+                36.58
+              ]
+            ],
+            "sprite": "props/river_steamboat.png",
+            "size": 106,
+            "delay_ms": 400
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -79.99,
+            "lat": 40.44,
+            "label": "PITTSBURGH",
+            "color": "#C99A3B",
+            "label_offset": [
+              10,
+              -26
+            ],
+            "delay_ms": 250
+          },
+          {
+            "lon": -89.53,
+            "lat": 36.58,
+            "label": "NEW MADRID",
+            "color": "#C8322B",
+            "label_offset": [
+              -40,
+              26
+            ],
+            "delay_ms": 3000
+          }
+        ]
+      },
+      "sync_phrase": "in october 1811"
+    },
+    {
+      "id": "s25_recon_new_madrid_1811",
+      "type": "reconstruction",
+      "category": "reconstruction",
+      "start_ms": 457980,
+      "end_ms": 467780,
+      "chapter": "Ch 2: The Geography Cheat Code",
+      "year": "1811",
+      "headline": "NEW MADRID EARTHQUAKE, 1811",
+      "transition": "zoom_blur",
+      "reconstruction": {
+        "src": "episode/media/scenes/recon_02_new_madrid_1811.jpg",
+        "media_type": "image",
+        "zoom_from": 1.0,
+        "zoom_to": 1.06,
+        "pan_x": -14,
+        "label": "AI RECONSTRUCTION · DEC 1811",
+        "sepia_grade": true
+      },
+      "sync_phrase": "then at two"
+    },
+    {
+      "id": "s25b_ch2_quake_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 467780,
+      "end_ms": 486180,
+      "chapter": "Ch 2: The Geography Cheat Code",
+      "year": "1811",
+      "headline": "THE RIVER SURGES BACKWARD",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -89.53,
+          36.58
+        ],
+        "scale": 1950,
+        "zoom_from": 1.0,
+        "zoom_to": 1.14,
+        "region_label": "NEW MADRID ZONE · 1811",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.48
+          }
+        ],
+        "rivers": [
+          {
+            "points": [
+              [
+                -89.1,
+                37.0
+              ],
+              [
+                -89.53,
+                36.58
+              ],
+              [
+                -90.05,
+                35.15
+              ]
+            ],
+            "width": 5.2
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -89.53,
+            "lat": 36.58,
+            "label": "EPICENTER",
+            "color": "#C8322B",
+            "label_offset": [
+              0,
+              -28
+            ]
+          }
+        ]
+      },
+      "archival_inset": {
+        "src": "episode/media/archival/new_madrid_1811.jpg",
+        "source_caption": "LIBRARY OF CONGRESS, 1811",
+        "side": "left",
+        "tilt_deg": -1.3,
+        "delay_ms": 400
+      },
+      "sync_phrase": "recorded in north"
+    },
+    {
+      "id": "s26_ch2_dock_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 486180,
+      "end_ms": 500640,
+      "chapter": "Ch 2: The Geography Cheat Code",
+      "year": "1812",
+      "headline": "STEAM CONQUERS THE CURRENT",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -90.0,
+          32.5
+        ],
+        "scale": 1600,
+        "zoom_from": 1.0,
+        "zoom_to": 1.16,
+        "pan_to": [
+          0,
+          -1.5
+        ],
+        "region_label": "NEW ORLEANS · JAN 1812",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.5
+          }
+        ],
+        "rivers": [
+          {
+            "points": [
+              [
+                -89.53,
+                36.58
+              ],
+              [
+                -90.05,
+                35.15
+              ],
+              [
+                -91.15,
+                30.45
+              ],
+              [
+                -90.07,
+                29.95
+              ]
+            ],
+            "width": 5.2
+          }
+        ],
+        "ships": [
+          {
+            "points": [
+              [
+                -90.05,
+                35.15
+              ],
+              [
+                -91.15,
+                32.3
+              ],
+              [
+                -90.07,
+                29.95
+              ]
+            ],
+            "sprite": "props/river_steamboat.png",
+            "size": 108,
+            "delay_ms": 300
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -90.07,
+            "lat": 29.95,
+            "label": "JAN 10, 1812",
+            "color": "#1E8A5B",
+            "label_offset": [
+              62,
+              -24
+            ],
+            "delay_ms": 2200
+          }
+        ]
+      },
+      "sync_phrase": "roosevelt kept the"
+    },
+    {
+      "id": "s27_ch2_erie_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 500640,
+      "end_ms": 525280,
+      "chapter": "Ch 2: The Geography Cheat Code",
+      "year": "1825",
+      "headline": "UNION, CANALS & DISPOSSESSION",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -84,
+          41
+        ],
+        "scale": 1150,
+        "zoom_from": 1.0,
+        "zoom_to": 1.15,
+        "region_label": "ERIE CANAL & RAIL · 1825",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.5
+          }
+        ],
+        "rivers": [
+          {
+            "points": [
+              [
+                -78.87,
+                42.88
+              ],
+              [
+                -76.15,
+                43.05
+              ],
+              [
+                -73.75,
+                42.65
+              ],
+              [
+                -74.0,
+                40.7
+              ]
+            ],
+            "width": 5.0,
+            "color": "#4AC6FF",
+            "delay_ms": 500
+          },
+          {
+            "points": [
+              [
+                -90.2,
+                38.6
+              ],
+              [
+                -84.5,
+                39.1
+              ],
+              [
+                -79.9,
+                40.4
+              ]
+            ],
+            "width": 3.8,
+            "delay_ms": 1400
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -76.15,
+            "lat": 43.05,
+            "label": "ERIE CANAL",
+            "color": "#C99A3B",
+            "label_offset": [
+              0,
+              -28
+            ],
+            "delay_ms": 1200
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                -87.6,
+                41.88
+              ],
+              [
+                -83.0,
+                42.33
+              ],
+              [
+                -78.87,
+                42.88
+              ],
+              [
+                -74.0,
+                40.7
+              ]
+            ],
+            "color": "#C99A3B",
+            "label": "EASTERN LINK",
+            "curve_bend": -0.15,
+            "delay_ms": 2400
+          }
+        ]
+      },
+      "sync_phrase": "rivers alone never"
+    },
+    {
+      "id": "pin_ch2_anchor",
+      "type": "map_pin_anchor",
+      "category": "map_pin",
+      "start_ms": 525280,
+      "end_ms": 529780,
+      "sync_phrase": "of the indigenous",
+      "chapter": "Ch 2: The Geography Cheat Code",
+      "year": "1811",
+      "transition": "cross_dissolve",
+      "map_pin_anchor": {
+        "eyebrow": "PIN TO THE MAP",
+        "year": "1811",
+        "takeaway": "THE MISSISSIPPI BASIN IS A SELF-FUNDING HIGHWAY",
+        "callback": "Steam turned one-way barges into a two-way continental engine bounded by mountains.",
+        "sync_phrase": "of the indigenous",
+        "backdrop_map": {
+          "center": [
+            -91,
+            37
+          ],
+          "scale": 920,
+          "zoom_from": 1.0,
+          "zoom_to": 1.0,
+          "empires": [
+            {
+              "name": "United States",
+              "countries": [
+                "United States of America"
+              ],
+              "color": "#D99B1C",
+              "opacity": 0.62
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s28_ch2_rivers_contrast",
+      "type": "split_contrast",
+      "category": "mini_skit",
+      "start_ms": 529780,
+      "end_ms": 551600,
+      "chapter": "Ch 2: The Geography Cheat Code",
+      "year": "1800",
+      "transition": "cross_dissolve",
+      "split_contrast": {
+        "vs_label": "VS",
+        "left": {
+          "subheader": "RUSSIA & EUROPE",
+          "header": "BROKEN EXITS",
+          "accent": "#A62C22",
+          "bullets": [
+            "Siberia freezes into Arctic ice",
+            "Danube crosses ten rival borders",
+            "Tariffs and chokepoints slice trade"
+          ]
+        },
+        "right": {
+          "subheader": "MISSISSIPPI BASIN",
+          "header": "ONE WARM PORT",
+          "accent": "#D99B1C",
+          "bullets": [
+            "12,000 miles of linked waterways",
+            "Single drainage to New Orleans",
+            "In 1800: owned by a foreign power"
+          ]
+        }
+      },
+      "sync_phrase": "compare the maps"
+    },
+    {
+      "id": "bar_ch3_atlas",
+      "type": "chapter_atlas_bar",
+      "category": "chapter_bar",
+      "start_ms": 551600,
+      "end_ms": 553280,
+      "chapter": "Ch 3: Clearing the Continent (1803-1867)",
+      "transition": "cross_dissolve",
+      "chapter_atlas_bar": {
+        "chapter_index": 4,
+        "chapter_label": "CHAPTER 3 OF 6",
+        "title": "Clearing the Continent",
+        "year_range": "1803 – 1867",
+        "chapters": [
+          {
+            "title": "The Six-Layer Fortress",
+            "start_ms": 0
+          },
+          {
+            "title": "Ch 1: The Two-Ocean Moat & Supply-Line Killers (1776 & 1812)",
+            "start_ms": 87100
+          },
+          {
+            "title": "Ch 2: The Geography Cheat Code (Mississippi Basin & Mountains)",
+            "start_ms": 336680
+          },
+          {
+            "title": "Ch 3: Clearing the Continent (1803-1867)",
+            "start_ms": 551600
+          },
+          {
+            "title": "Ch 4: The Industrial Trap (WWII & Yamamoto's Warning)",
+            "start_ms": 810740
+          },
+          {
+            "title": "Ch 5: The Global Perimeter (5 Naval Chokepoints)",
+            "start_ms": 1043960
+          },
+          {
+            "title": "Ch 6: The Dollar Shield & The Only Historical Weakness",
+            "start_ms": 1239780
+          }
+        ]
+      }
+    },
+    {
+      "id": "s29_ch3_1800_encircled_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 553280,
+      "end_ms": 590460,
+      "chapter": "Ch 3: Clearing the Continent",
+      "year": "1800",
+      "headline": "BOXED IN BY FOUR EMPIRES",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -98,
+          44
+        ],
+        "scale": 540,
+        "zoom_from": 1.0,
+        "zoom_to": 1.12,
+        "region_label": "NORTH AMERICA · 1800",
+        "empires": [
+          {
+            "name": "United Kingdom",
+            "countries": [
+              "Canada"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.68,
+            "label": "BRITAIN",
+            "label_pos": [
+              -98,
+              56
+            ],
+            "reveal_mode": "wipe_south",
+            "delay_ms": 0
+          },
+          {
+            "name": "Spain",
+            "countries": [
+              "Mexico"
+            ],
+            "color": "#B86E24",
+            "opacity": 0.68,
+            "label": "SPAIN",
+            "label_pos": [
+              -102,
+              24
+            ],
+            "reveal_mode": "wipe_north",
+            "delay_ms": 0
+          },
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.42
+          },
+          {
+            "name": "Russia",
+            "countries": [
+              "Russia"
+            ],
+            "color": "#1E8A5B",
+            "opacity": 0.62,
+            "delay_ms": 0
+          }
+        ],
+        "buffer_zones": [
+          {
+            "polygon": [
+              [
+                -90,
+                29.5
+              ],
+              [
+                -92,
+                33
+              ],
+              [
+                -95,
+                39
+              ],
+              [
+                -104,
+                49
+              ],
+              [
+                -112,
+                48
+              ],
+              [
+                -109,
+                41
+              ],
+              [
+                -102,
+                35
+              ],
+              [
+                -94,
+                30
+              ]
+            ],
+            "color": "#234FB5",
+            "opacity": 0.58,
+            "delay_ms": 1500
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -90.07,
+            "lat": 29.95,
+            "label": "NEW ORLEANS",
+            "color": "#C8322B",
+            "label_offset": [
+              58,
+              22
+            ],
+            "delay_ms": 600
+          }
+        ]
+      },
+      "sync_phrase": "and the modern"
+    },
+    {
+      "id": "s30_recon_louisiana_1803",
+      "type": "reconstruction",
+      "category": "reconstruction",
+      "start_ms": 590460,
+      "end_ms": 600260,
+      "chapter": "Ch 3: Clearing the Continent",
+      "year": "1803",
+      "headline": "PARIS MINISTRY, APRIL 1803",
+      "transition": "zoom_blur",
+      "reconstruction": {
+        "src": "episode/media/scenes/recon_03_louisiana_1803.jpg",
+        "media_type": "image",
+        "zoom_from": 1.0,
+        "zoom_to": 1.06,
+        "pan_x": 16,
+        "label": "AI RECONSTRUCTION · APR 1803",
+        "sepia_grade": true
+      },
+      "sync_phrase": "the turning point"
+    },
+    {
+      "id": "s30b_ch3_paris_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 600260,
+      "end_ms": 618940,
+      "chapter": "Ch 3: Clearing the Continent",
+      "year": "1803",
+      "headline": "JEFFERSON ASKS FOR ONE PORT",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -35,
+          36
+        ],
+        "scale": 540,
+        "zoom_from": 1.0,
+        "zoom_to": 1.12,
+        "region_label": "NEW ORLEANS TO PARIS · 1803",
+        "empires": [
+          {
+            "name": "France",
+            "countries": [
+              "France"
+            ],
+            "color": "#234FB5",
+            "opacity": 0.72
+          },
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.65
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                -77.0,
+                38.9
+              ],
+              [
+                -36,
+                46
+              ],
+              [
+                2.35,
+                48.85
+              ]
+            ],
+            "color": "#C99A3B",
+            "label": "$10M OFFER",
+            "curve_bend": -0.2,
+            "delay_ms": 400
+          }
+        ]
+      },
+      "archival_inset": {
+        "src": "episode/media/archival/louisiana_purchase_1803.jpg",
+        "source_caption": "NATIONAL ARCHIVES, 1803",
+        "side": "right",
+        "tilt_deg": 1.4,
+        "delay_ms": 600
+      },
+      "sync_phrase": "and james monroe"
+    },
+    {
+      "id": "s31_ch3_haiti_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 618940,
+      "end_ms": 644080,
+      "chapter": "Ch 3: Clearing the Continent",
+      "year": "1803",
+      "headline": "HAITI BREAKS NAPOLEON'S PLAN",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -44,
+          30
+        ],
+        "scale": 620,
+        "zoom_from": 1.0,
+        "zoom_to": 1.2,
+        "pan_to": [
+          -8,
+          -2
+        ],
+        "region_label": "SAINT-DOMINGUE · 1803",
+        "empires": [
+          {
+            "name": "Haiti",
+            "countries": [
+              "Haiti"
+            ],
+            "color": "#C8322B",
+            "opacity": 0.8,
+            "label": "HAITI",
+            "label_pos": [
+              -72.5,
+              19.0
+            ],
+            "reveal_mode": "radial",
+            "delay_ms": 400
+          },
+          {
+            "name": "France",
+            "countries": [
+              "France"
+            ],
+            "color": "#234FB5",
+            "opacity": 0.72
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                2.35,
+                48.85
+              ],
+              [
+                -38,
+                35
+              ],
+              [
+                -72.5,
+                19.0
+              ]
+            ],
+            "color": "#234FB5",
+            "label": "FRENCH FLEET",
+            "curve_bend": -0.2,
+            "delay_ms": 600
+          }
+        ],
+        "cancel_stamps": [
+          {
+            "lon": -72.5,
+            "lat": 19.0,
+            "delay_ms": 4200,
+            "size": 44
+          }
+        ]
+      },
+      "sync_phrase": "napoleon had lost"
+    },
+    {
+      "id": "s32_ch3_louisiana_wipe_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 644080,
+      "end_ms": 658160,
+      "chapter": "Ch 3: Clearing the Continent",
+      "year": "1803",
+      "headline": "DOUBLING THE UNITED STATES",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -96,
+          39
+        ],
+        "scale": 920,
+        "zoom_from": 0.96,
+        "zoom_to": 1.12,
+        "region_label": "LOUISIANA PURCHASE · 1803",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.72,
+            "reveal_mode": "wipe_west",
+            "reveal_duration_ms": 1800,
+            "delay_ms": 200
+          }
+        ],
+        "buffer_zones": [
+          {
+            "polygon": [
+              [
+                -90,
+                29.5
+              ],
+              [
+                -92,
+                33
+              ],
+              [
+                -95,
+                39
+              ],
+              [
+                -104,
+                49
+              ],
+              [
+                -112,
+                48
+              ],
+              [
+                -109,
+                41
+              ],
+              [
+                -102,
+                35
+              ],
+              [
+                -94,
+                30
+              ]
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.62,
+            "delay_ms": 600
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -90.07,
+            "lat": 29.95,
+            "label": "$15 MILLION",
+            "color": "#C99A3B",
+            "label_offset": [
+              62,
+              22
+            ],
+            "delay_ms": 1800
+          }
+        ]
+      },
+      "sync_phrase": "on april 30th"
+    },
+    {
+      "id": "s33_ch3_florida_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 658160,
+      "end_ms": 679460,
+      "chapter": "Ch 3: Clearing the Continent",
+      "year": "1819",
+      "headline": "ADAMS-ONIS TREATY, 1819",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -84,
+          30
+        ],
+        "scale": 1650,
+        "zoom_from": 0.96,
+        "zoom_to": 1.14,
+        "region_label": "FLORIDA · 1819",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.68
+          }
+        ],
+        "buffer_zones": [
+          {
+            "polygon": [
+              [
+                -87.5,
+                30.8
+              ],
+              [
+                -81.5,
+                30.8
+              ],
+              [
+                -80.0,
+                25.0
+              ],
+              [
+                -81.8,
+                25.0
+              ],
+              [
+                -82.8,
+                27.5
+              ],
+              [
+                -85.0,
+                29.7
+              ]
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.72,
+            "delay_ms": 600
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -84.28,
+            "lat": 30.44,
+            "label": "$5M CLAIMS",
+            "color": "#C99A3B",
+            "label_offset": [
+              -20,
+              -28
+            ],
+            "delay_ms": 2200
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                -84.4,
+                33.7
+              ],
+              [
+                -84.28,
+                30.44
+              ],
+              [
+                -81.38,
+                28.54
+              ]
+            ],
+            "color": "#D99B1C",
+            "label": "FLORIDA",
+            "curve_bend": 0.14,
+            "delay_ms": 1400
+          }
+        ]
+      },
+      "sync_phrase": "years later washington"
+    },
+    {
+      "id": "s34_ch3_monroe_board",
+      "type": "parchment_board",
+      "category": "rob_board",
+      "start_ms": 679460,
+      "end_ms": 707420,
+      "chapter": "Ch 3: Clearing the Continent",
+      "year": "1823",
+      "transition": "cross_dissolve",
+      "parchment_board": {
+        "variant": "parchment",
+        "title": "THE MONROE DOCTRINE",
+        "subtitle": "AMERICAN WARNING, BRITISH GUNS",
+        "rob_side": "right",
+        "rob_pose": "smirk",
+        "items": [
+          {
+            "prop": "props/treaty_scroll.png",
+            "size": 190,
+            "title": "1823 Warning",
+            "subtitle": "Hands off the hemisphere",
+            "flourish": "arrow_next",
+            "trigger_ms": 679860
+          },
+          {
+            "prop": "props/gunboat.png",
+            "size": 190,
+            "title": "Royal Navy",
+            "subtitle": "Enforced by British ships",
+            "flourish": "arrow_next",
+            "trigger_ms": 683260
+          },
+          {
+            "prop": "props/money_pouch.png",
+            "size": 190,
+            "title": "Shared Trade",
+            "subtitle": "Open Latin American markets",
+            "flourish": "underline",
+            "trigger_ms": 686260
+          }
+        ]
+      },
+      "sync_phrase": "years after that"
+    },
+    {
+      "id": "s35_ch3_pacific_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 707420,
+      "end_ms": 727280,
+      "chapter": "Ch 3: Clearing the Continent",
+      "year": "1846-1848",
+      "headline": "SWEEPING TO THE PACIFIC",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -106,
+          37
+        ],
+        "scale": 820,
+        "zoom_from": 0.96,
+        "zoom_to": 1.14,
+        "pan_to": [
+          -4,
+          -1
+        ],
+        "region_label": "TEXAS, OREGON & MEXICO · 1848",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.72,
+            "reveal_mode": "wipe_west",
+            "reveal_duration_ms": 1800
+          },
+          {
+            "name": "Mexico",
+            "countries": [
+              "Mexico"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.58,
+            "label": "MEXICO",
+            "label_pos": [
+              -102,
+              23
+            ]
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                -96,
+                32
+              ],
+              [
+                -108,
+                34
+              ],
+              [
+                -117.16,
+                32.7
+              ]
+            ],
+            "color": "#D99B1C",
+            "label": "TO SAN DIEGO",
+            "delay_ms": 1200
+          },
+          {
+            "points": [
+              [
+                -98,
+                41
+              ],
+              [
+                -112,
+                42
+              ],
+              [
+                -122.4,
+                37.77
+              ]
+            ],
+            "color": "#C99A3B",
+            "label": "SAN FRANCISCO",
+            "delay_ms": 2200
+          }
+        ]
+      },
+      "sync_phrase": "by the late"
+    },
+    {
+      "id": "s36_ch3_alaska_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 727280,
+      "end_ms": 748520,
+      "chapter": "Ch 3: Clearing the Continent",
+      "year": "1867",
+      "headline": "ALASKA FOR TWO CENTS AN ACRE",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -150,
+          62
+        ],
+        "scale": 600,
+        "zoom_from": 0.92,
+        "zoom_to": 1.16,
+        "region_label": "ALASKA PURCHASE · 1867",
+        "empires": [
+          {
+            "name": "Russia",
+            "countries": [
+              "Russia"
+            ],
+            "color": "#1E8A5B",
+            "opacity": 0.65,
+            "label": "RUSSIA",
+            "label_pos": [
+              155,
+              62
+            ]
+          },
+          {
+            "name": "Canada",
+            "countries": [
+              "Canada"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.6
+          }
+        ],
+        "buffer_zones": [
+          {
+            "polygon": [
+              [
+                -168,
+                66
+              ],
+              [
+                -141,
+                69.5
+              ],
+              [
+                -141,
+                60.5
+              ],
+              [
+                -131,
+                55.0
+              ],
+              [
+                -152,
+                57
+              ],
+              [
+                -164,
+                54.5
+              ]
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.72,
+            "delay_ms": 700
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -149.9,
+            "lat": 61.2,
+            "label": "$7.2 MILLION",
+            "color": "#C99A3B",
+            "label_offset": [
+              0,
+              -28
+            ],
+            "delay_ms": 2200
+          }
+        ]
+      },
+      "archival_inset": {
+        "src": "episode/media/archival/alaska_treaty_1867.jpg",
+        "source_caption": "EMANUEL LEUTZE, 1867",
+        "side": "left",
+        "tilt_deg": -1.4,
+        "delay_ms": 1400
+      },
+      "sync_phrase": "and finally in"
+    },
+    {
+      "id": "s37_ch3_folly_cutaway",
+      "type": "rob_cutaway",
+      "category": "rob_board",
+      "start_ms": 748520,
+      "end_ms": 765920,
+      "chapter": "Ch 3: Clearing the Continent",
+      "year": "1867",
+      "transition": "cross_dissolve",
+      "rob_cutaway": {
+        "backdrop_type": "map",
+        "backdrop_map": {
+          "center": [
+            -148,
+            62
+          ],
+          "scale": 720,
+          "zoom_from": 1.05,
+          "zoom_to": 1.05,
+          "empires": [
+            {
+              "name": "United States",
+              "countries": [
+                "United States of America"
+              ],
+              "color": "#D99B1C",
+              "opacity": 0.6
+            }
+          ]
+        },
+        "side": "left",
+        "pose": "thinking",
+        "props": [
+          {
+            "src": "props/snow_mountain.png",
+            "size": 195,
+            "tilt_deg": -2,
+            "delay_ms": 220
+          }
+        ],
+        "kinetic_lines": [
+          {
+            "text": "CALLED SEWARD'S FOLLY",
+            "tier": "setup",
+            "delay_ms": 250,
+            "word_stagger_ms": 110
+          },
+          {
+            "text": "SENATE VOTED 37 TO 2",
+            "tier": "highlight",
+            "highlight_color": "mint",
+            "delay_ms": 1800,
+            "word_stagger_ms": 110
+          },
+          {
+            "text": "NOT A JOKE.",
+            "tier": "punchline",
+            "delay_ms": 3400,
+            "word_stagger_ms": 120
+          }
+        ]
+      },
+      "sync_phrase": "later stories turned"
+    },
+    {
+      "id": "s38_ch3_indigenous_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 765920,
+      "end_ms": 781140,
+      "chapter": "Ch 3: Clearing the Continent",
+      "year": "1867",
+      "headline": "NEVER EMPTY LAND",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -98,
+          39
+        ],
+        "scale": 920,
+        "zoom_from": 1.0,
+        "zoom_to": 1.12,
+        "region_label": "INDIGENOUS HOMELANDS · 1867",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#6E5A3E",
+            "opacity": 0.58
+          }
+        ],
+        "buffer_zones": [
+          {
+            "polygon": [
+              [
+                -105,
+                45
+              ],
+              [
+                -94,
+                45
+              ],
+              [
+                -94,
+                34
+              ],
+              [
+                -105,
+                34
+              ]
+            ],
+            "color": "#C8322B",
+            "opacity": 0.42,
+            "delay_ms": 800
+          }
+        ],
+        "spheres": [
+          {
+            "lon": -99.5,
+            "lat": 39.5,
+            "radius_px": 240,
+            "color": "#C8322B",
+            "opacity": 0.25,
+            "delay_ms": 1800,
+            "label": "SOVEREIGN NATIONS"
+          }
+        ]
+      },
+      "sync_phrase": "still none of"
+    },
+    {
+      "id": "pin_ch3_anchor",
+      "type": "map_pin_anchor",
+      "category": "map_pin",
+      "start_ms": 781140,
+      "end_ms": 785520,
+      "sync_phrase": "decades of broken",
+      "chapter": "Ch 3: Clearing the Continent",
+      "year": "1803–1867",
+      "transition": "cross_dissolve",
+      "map_pin_anchor": {
+        "eyebrow": "PIN TO THE MAP",
+        "year": "1803–1867",
+        "takeaway": "CLEARING THE CONTINENT ENDED LAND-BORDER WARS",
+        "callback": "Every rival empire left — though the map was never empty before the treaties.",
+        "sync_phrase": "decades of broken",
+        "backdrop_map": {
+          "center": [
+            -98,
+            40
+          ],
+          "scale": 680,
+          "zoom_from": 1.0,
+          "zoom_to": 1.0,
+          "empires": [
+            {
+              "name": "United States",
+              "countries": [
+                "United States of America"
+              ],
+              "color": "#D99B1C",
+              "opacity": 0.62
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s39_ch3_germany_split",
+      "type": "split_contrast",
+      "category": "mini_skit",
+      "start_ms": 785520,
+      "end_ms": 810740,
+      "chapter": "Ch 3: Clearing the Continent",
+      "year": "1870",
+      "transition": "cross_dissolve",
+      "split_contrast": {
+        "vs_label": "VS",
+        "left": {
+          "subheader": "IMPERIAL GERMANY · 1870",
+          "header": "TWO-FRONT VISE",
+          "accent": "#A62C22",
+          "bullets": [
+            "France pressing from the west",
+            "Russia pressing from the east",
+            "Flat, open invasion corridors"
+          ]
+        },
+        "right": {
+          "subheader": "UNITED STATES · 1870",
+          "header": "ZERO RIVAL BORDERS",
+          "accent": "#D99B1C",
+          "bullets": [
+            "Flanked by two deep oceans",
+            "No great power on its frontier",
+            "Now an unreachable factory floor"
+          ]
+        }
+      },
+      "sync_phrase": "by 1867 look"
+    },
+    {
+      "id": "bar_ch4_atlas",
+      "type": "chapter_atlas_bar",
+      "category": "chapter_bar",
+      "start_ms": 810740,
+      "end_ms": 812280,
+      "chapter": "Ch 4: The Industrial Trap (WWII & Yamamoto's Warning)",
+      "transition": "cross_dissolve",
+      "chapter_atlas_bar": {
+        "chapter_index": 5,
+        "chapter_label": "CHAPTER 4 OF 6",
+        "title": "The Industrial Trap",
+        "year_range": "1939 – 1945",
+        "chapters": [
+          {
+            "title": "The Six-Layer Fortress",
+            "start_ms": 0
+          },
+          {
+            "title": "Ch 1: The Two-Ocean Moat & Supply-Line Killers (1776 & 1812)",
+            "start_ms": 87100
+          },
+          {
+            "title": "Ch 2: The Geography Cheat Code (Mississippi Basin & Mountains)",
+            "start_ms": 336680
+          },
+          {
+            "title": "Ch 3: Clearing the Continent (1803-1867)",
+            "start_ms": 551600
+          },
+          {
+            "title": "Ch 4: The Industrial Trap (WWII & Yamamoto's Warning)",
+            "start_ms": 810740
+          },
+          {
+            "title": "Ch 5: The Global Perimeter (5 Naval Chokepoints)",
+            "start_ms": 1043960
+          },
+          {
+            "title": "Ch 6: The Dollar Shield & The Only Historical Weakness",
+            "start_ms": 1239780
+          }
+        ]
+      }
+    },
+    {
+      "id": "s40_ch4_1939_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 812280,
+      "end_ms": 830580,
+      "chapter": "Ch 4: The Industrial Trap",
+      "year": "1939",
+      "headline": "SEPT 1939: QUIET GIANT",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -15,
+          38
+        ],
+        "scale": 420,
+        "zoom_from": 1.0,
+        "zoom_to": 1.12,
+        "region_label": "WORLD MAP · 1939",
+        "empires": [
+          {
+            "name": "Germany",
+            "countries": [
+              "Germany",
+              "Poland"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.72,
+            "delay_ms": 0
+          },
+          {
+            "name": "Japan",
+            "countries": [
+              "Japan"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.72,
+            "delay_ms": 0
+          },
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.7,
+            "delay_ms": 0
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -83.05,
+            "lat": 42.33,
+            "label": "DETROIT",
+            "color": "#C99A3B",
+            "label_offset": [
+              0,
+              -24
+            ],
+            "delay_ms": 0
+          },
+          {
+            "lon": -122.35,
+            "lat": 37.94,
+            "label": "RICHMOND",
+            "color": "#C99A3B",
+            "label_offset": [
+              -20,
+              26
+            ],
+            "delay_ms": 500
+          }
+        ]
+      },
+      "sync_phrase": "1939 on paper"
+    },
+    {
+      "id": "s41_ch4_interior_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 830580,
+      "end_ms": 856060,
+      "chapter": "Ch 4: The Industrial Trap",
+      "year": "1939",
+      "headline": "HIDDEN INDUSTRIAL DEPTH",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -96,
+          38
+        ],
+        "scale": 950,
+        "zoom_from": 0.96,
+        "zoom_to": 1.14,
+        "region_label": "STEEL, OIL & AUTO PLANTS",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.56
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -83.05,
+            "lat": 42.33,
+            "label": "DETROIT",
+            "color": "#C99A3B",
+            "label_offset": [
+              0,
+              -26
+            ],
+            "delay_ms": 400
+          },
+          {
+            "lon": -79.99,
+            "lat": 40.44,
+            "label": "PITTSBURGH",
+            "color": "#C99A3B",
+            "label_offset": [
+              42,
+              24
+            ],
+            "delay_ms": 1000
+          },
+          {
+            "lon": -95.36,
+            "lat": 29.76,
+            "label": "TEXAS OIL",
+            "color": "#C8322B",
+            "label_offset": [
+              0,
+              26
+            ],
+            "delay_ms": 1600
+          },
+          {
+            "lon": -118.24,
+            "lat": 34.05,
+            "label": "CALIFORNIA",
+            "color": "#1E8A5B",
+            "label_offset": [
+              -32,
+              26
+            ],
+            "delay_ms": 2200
+          }
+        ],
+        "spheres": [
+          {
+            "lon": -83.05,
+            "lat": 42.33,
+            "radius_px": 140,
+            "color": "#C99A3B",
+            "opacity": 0.34,
+            "delay_ms": 600
+          },
+          {
+            "lon": -97.0,
+            "lat": 31.0,
+            "radius_px": 140,
+            "color": "#C8322B",
+            "opacity": 0.28,
+            "delay_ms": 1700
+          }
+        ]
+      },
+      "sync_phrase": "what never showed"
+    },
+    {
+      "id": "s42_recon_yamamoto_1940",
+      "type": "reconstruction",
+      "category": "reconstruction",
+      "start_ms": 856060,
+      "end_ms": 865860,
+      "chapter": "Ch 4: The Industrial Trap",
+      "year": "1940",
+      "headline": "TOKYO BRIEFING, AUTUMN 1940",
+      "transition": "zoom_blur",
+      "reconstruction": {
+        "src": "episode/media/scenes/recon_04_yamamoto_1940.jpg",
+        "media_type": "image",
+        "zoom_from": 1.0,
+        "zoom_to": 1.06,
+        "pan_x": 14,
+        "label": "AI RECONSTRUCTION · AUTUMN 1940",
+        "sepia_grade": true
+      },
+      "sync_phrase": "admiral isoroku yamamoto"
+    },
+    {
+      "id": "s42b_ch4_yama_archival_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 865860,
+      "end_ms": 888880,
+      "chapter": "Ch 4: The Industrial Trap",
+      "year": "1940",
+      "headline": "SIX TO TWELVE MONTHS",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          155,
+          32
+        ],
+        "scale": 480,
+        "zoom_from": 0.96,
+        "zoom_to": 1.14,
+        "region_label": "TOKYO TO DETROIT · 1940",
+        "empires": [
+          {
+            "name": "Japan",
+            "countries": [
+              "Japan"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.75
+          },
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.65
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                139.7,
+                35.7
+              ],
+              [
+                178,
+                30
+              ],
+              [
+                -157.8,
+                21.3
+              ]
+            ],
+            "color": "#C8322B",
+            "label": "6-12 MONTHS",
+            "curve_bend": -0.22,
+            "delay_ms": 500
+          }
+        ]
+      },
+      "archival_inset": {
+        "src": "episode/media/archival/admiral_yamamoto_1940.jpg",
+        "source_caption": "NHHC / WIKIMEDIA, C. 1940",
+        "side": "left",
+        "tilt_deg": -1.3,
+        "delay_ms": 450
+      },
+      "sync_phrase": "auto plants and"
+    },
+    {
+      "id": "s43_ch4_giant_cutaway",
+      "type": "rob_cutaway",
+      "category": "rob_board",
+      "start_ms": 888880,
+      "end_ms": 911100,
+      "chapter": "Ch 4: The Industrial Trap",
+      "year": "1941",
+      "transition": "cross_dissolve",
+      "rob_cutaway": {
+        "backdrop_type": "map",
+        "backdrop_map": {
+          "center": [
+            -157.8,
+            21.3
+          ],
+          "scale": 1000,
+          "zoom_from": 1.0,
+          "zoom_to": 1.0,
+          "empires": [
+            {
+              "name": "United States",
+              "countries": [
+                "United States of America"
+              ],
+              "color": "#D99B1C",
+              "opacity": 0.55
+            }
+          ]
+        },
+        "side": "right",
+        "pose": "smirk",
+        "props": [
+          {
+            "src": "props/treaty_scroll.png",
+            "size": 185,
+            "tilt_deg": 2,
+            "delay_ms": 220
+          }
+        ],
+        "kinetic_lines": [
+          {
+            "text": "SLEEPING GIANT QUOTE",
+            "tier": "setup",
+            "delay_ms": 200,
+            "word_stagger_ms": 110
+          },
+          {
+            "text": "WRITTEN FOR A 1970 FILM",
+            "tier": "highlight",
+            "highlight_color": "gold",
+            "delay_ms": 1800,
+            "word_stagger_ms": 110
+          },
+          {
+            "text": "REAL WARNING: 1940.",
+            "tier": "punchline",
+            "delay_ms": 3800,
+            "word_stagger_ms": 120
+          }
+        ]
+      },
+      "sync_phrase": "later generations pinned"
+    },
+    {
+      "id": "s44_ch4_production_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 911100,
+      "end_ms": 919400,
+      "chapter": "Ch 4: The Industrial Trap",
+      "year": "1941",
+      "headline": "PEARL HARBOR TRIGGERS RETOOL",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -115,
+          34
+        ],
+        "scale": 560,
+        "zoom_from": 0.96,
+        "zoom_to": 1.15,
+        "pan_to": [
+          10,
+          2
+        ],
+        "region_label": "DEC 7, 1941 · MOBILIZATION",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.72
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -157.95,
+            "lat": 21.36,
+            "label": "PEARL HARBOR",
+            "color": "#C8322B",
+            "label_offset": [
+              45,
+              -24
+            ],
+            "delay_ms": 300
+          },
+          {
+            "lon": -83.55,
+            "lat": 42.24,
+            "label": "WILLOW RUN",
+            "color": "#C99A3B",
+            "label_offset": [
+              0,
+              -28
+            ],
+            "delay_ms": 1600
+          },
+          {
+            "lon": -122.35,
+            "lat": 37.94,
+            "label": "RICHMOND",
+            "color": "#C99A3B",
+            "label_offset": [
+              -22,
+              26
+            ],
+            "delay_ms": 2200
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                139.7,
+                35.7
+              ],
+              [
+                178,
+                30
+              ],
+              [
+                -157.95,
+                21.36
+              ]
+            ],
+            "color": "#C8322B",
+            "label": "DEC 7, 1941",
+            "curve_bend": -0.2,
+            "delay_ms": 400
+          }
+        ]
+      },
+      "sync_phrase": "when japanese planes"
+    },
+    {
+      "id": "s45_ch4_arsenal_board",
+      "type": "parchment_board",
+      "category": "rob_board",
+      "start_ms": 919400,
+      "end_ms": 942020,
+      "chapter": "Ch 4: The Industrial Trap",
+      "year": "1942",
+      "transition": "cross_dissolve",
+      "parchment_board": {
+        "variant": "slate",
+        "title": "THE ASSEMBLY-LINE ARSENAL",
+        "subtitle": "DETROIT TO RICHMOND, 1942",
+        "rob_side": "left",
+        "rob_pose": "pointing_right",
+        "items": [
+          {
+            "prop": "props/factory_gear.png",
+            "size": 195,
+            "title": "Willow Run",
+            "subtitle": "Auto lines build bombers",
+            "flourish": "arrow_next",
+            "trigger_ms": 919800
+          },
+          {
+            "prop": "props/cargo_ship.png",
+            "size": 195,
+            "title": "Liberty Ships",
+            "subtitle": "2,710 welded steel hulls",
+            "flourish": "arrow_next",
+            "trigger_ms": 923000
+          },
+          {
+            "prop": "props/aircraft_carrier.png",
+            "size": 195,
+            "title": "Fleet Carriers",
+            "subtitle": "140+ across all classes",
+            "flourish": "underline",
+            "trigger_ms": 926200
+          }
+        ]
+      },
+      "sync_phrase": "detroit stopped turning"
+    },
+    {
+      "id": "s46_recon_peary_1942",
+      "type": "reconstruction",
+      "category": "reconstruction",
+      "start_ms": 942020,
+      "end_ms": 951820,
+      "chapter": "Ch 4: The Industrial Trap",
+      "year": "1942",
+      "headline": "SS ROBERT E. PEARY, 1942",
+      "transition": "zoom_blur",
+      "reconstruction": {
+        "src": "episode/media/scenes/recon_05_peary_1942.jpg",
+        "media_type": "image",
+        "zoom_from": 1.0,
+        "zoom_to": 1.06,
+        "pan_y": -14,
+        "label": "AI RECONSTRUCTION · NOV 1942",
+        "sepia_grade": true
+      },
+      "sync_phrase": "just past midnight"
+    },
+    {
+      "id": "s46b_ch4_peary_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 951820,
+      "end_ms": 960600,
+      "chapter": "Ch 4: The Industrial Trap",
+      "year": "1942",
+      "headline": "FOUR DAYS, FIFTEEN HOURS",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -122.35,
+          37.94
+        ],
+        "scale": 1950,
+        "zoom_from": 1.0,
+        "zoom_to": 1.15,
+        "region_label": "RICHMOND, CA · NOV 1942",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.56
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -122.35,
+            "lat": 37.94,
+            "label": "YARD NO. 2",
+            "color": "#C99A3B",
+            "label_offset": [
+              20,
+              -28
+            ]
+          }
+        ]
+      },
+      "archival_inset": {
+        "src": "episode/media/archival/ss_robert_e_peary_1942.jpg",
+        "source_caption": "NATIONAL ARCHIVES, 1942",
+        "side": "right",
+        "tilt_deg": 1.4,
+        "delay_ms": 400
+      },
+      "sync_phrase": "together from more"
+    },
+    {
+      "id": "s47_ch4_ledger_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 960600,
+      "end_ms": 993400,
+      "chapter": "Ch 4: The Industrial Trap",
+      "year": "1945",
+      "headline": "OCEAN OF STEEL, 1945",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -55,
+          36
+        ],
+        "scale": 430,
+        "zoom_from": 0.96,
+        "zoom_to": 1.14,
+        "region_label": "GLOBAL CONVOY OUTPUT · 1945",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.72
+          },
+          {
+            "name": "United Kingdom",
+            "countries": [
+              "United Kingdom"
+            ],
+            "color": "#234FB5",
+            "opacity": 0.65
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                -76,
+                37
+              ],
+              [
+                -38,
+                44
+              ],
+              [
+                -5,
+                51
+              ]
+            ],
+            "color": "#C99A3B",
+            "label": "2,710 LIBERTY SHIPS",
+            "curve_bend": -0.2,
+            "delay_ms": 600
+          },
+          {
+            "points": [
+              [
+                -122,
+                37.9
+              ],
+              [
+                -160,
+                29
+              ],
+              [
+                148,
+                22
+              ]
+            ],
+            "color": "#4AC6FF",
+            "label": "140+ CARRIERS",
+            "curve_bend": 0.16,
+            "delay_ms": 1800
+          }
+        ],
+        "spheres": [
+          {
+            "lon": -96,
+            "lat": 39,
+            "radius_px": 220,
+            "color": "#D99B1C",
+            "opacity": 0.34,
+            "delay_ms": 1000,
+            "label": "300K AIRCRAFT"
+          }
+        ]
+      },
+      "rule_stamp": {
+        "text": "UNREACHABLE",
+        "subtext": "ZERO BOMBERS IN RANGE",
+        "position": "top_right",
+        "delay_ms": 6500
+      },
+      "sync_phrase": "part of that"
+    },
+    {
+      "id": "pin_ch4_anchor",
+      "type": "map_pin_anchor",
+      "category": "map_pin",
+      "start_ms": 993400,
+      "end_ms": 997500,
+      "sync_phrase": "and more than",
+      "chapter": "Ch 4: The Industrial Trap",
+      "year": "1945",
+      "transition": "cross_dissolve",
+      "map_pin_anchor": {
+        "eyebrow": "PIN TO THE MAP",
+        "year": "1945",
+        "takeaway": "SAFE FACTORIES OUTBUILT TWO EMPIRES AT ONCE",
+        "callback": "While rival yards burned, untouched American plants shipped an ocean of steel.",
+        "sync_phrase": "and more than",
+        "backdrop_map": {
+          "center": [
+            -62,
+            36
+          ],
+          "scale": 420,
+          "zoom_from": 1.0,
+          "zoom_to": 1.0,
+          "empires": [
+            {
+              "name": "United States",
+              "countries": [
+                "United States of America"
+              ],
+              "color": "#D99B1C",
+              "opacity": 0.62
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s48_ch4_axis_split",
+      "type": "split_contrast",
+      "category": "mini_skit",
+      "start_ms": 997500,
+      "end_ms": 1006840,
+      "chapter": "Ch 4: The Industrial Trap",
+      "year": "1945",
+      "transition": "cross_dissolve",
+      "split_contrast": {
+        "vs_label": "VS",
+        "left": {
+          "subheader": "AXIS FACTORIES",
+          "header": "UNDER BOMBARDMENT",
+          "accent": "#A62C22",
+          "bullets": [
+            "Skilled engineering under fire",
+            "Fuel and rail lines shattered",
+            "Cities burning day and night"
+          ]
+        },
+        "right": {
+          "subheader": "AMERICAN INTERIOR",
+          "header": "OCEAN OF STEEL",
+          "accent": "#D99B1C",
+          "bullets": [
+            "Zero enemy bombers overhead",
+            "~300,000 planes, ~90,000 tanks",
+            "Outbuilt U-boat sinkings fast"
+          ]
+        }
+      },
+      "sync_phrase": "the axis built"
+    },
+    {
+      "id": "s49_ch4_eastern_front_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 1006840,
+      "end_ms": 1043960,
+      "chapter": "Ch 4: The Industrial Trap",
+      "year": "1945",
+      "headline": "EASTERN FRONT & LEND-LEASE",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          30,
+          50
+        ],
+        "scale": 850,
+        "zoom_from": 0.96,
+        "zoom_to": 1.15,
+        "region_label": "EASTERN FRONT · 1945",
+        "empires": [
+          {
+            "name": "Russia",
+            "countries": [
+              "Russia",
+              "Ukraine"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.65,
+            "label": "SOVIET UNION",
+            "label_pos": [
+              38,
+              52
+            ]
+          },
+          {
+            "name": "Germany",
+            "countries": [
+              "Germany",
+              "Poland"
+            ],
+            "color": "#4A4F5A",
+            "opacity": 0.72
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                44.5,
+                48.7
+              ],
+              [
+                30.5,
+                50.4
+              ],
+              [
+                13.4,
+                52.5
+              ]
+            ],
+            "color": "#D99B1C",
+            "label": "STALINGRAD TO BERLIN",
+            "curve_bend": -0.15,
+            "delay_ms": 600
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": 13.4,
+            "lat": 52.5,
+            "label": "BERLIN",
+            "color": "#C8322B",
+            "label_offset": [
+              0,
+              -28
+            ],
+            "delay_ms": 2600
+          }
+        ]
+      },
+      "sync_phrase": "even then factories"
+    },
+    {
+      "id": "bar_ch5_atlas",
+      "type": "chapter_atlas_bar",
+      "category": "chapter_bar",
+      "start_ms": 1043960,
+      "end_ms": 1045960,
+      "chapter": "Ch 5: The Global Perimeter (5 Naval Chokepoints)",
+      "transition": "cross_dissolve",
+      "chapter_atlas_bar": {
+        "chapter_index": 6,
+        "chapter_label": "CHAPTER 5 OF 6",
+        "title": "The Global Perimeter",
+        "year_range": "1914 – 1962",
+        "chapters": [
+          {
+            "title": "The Six-Layer Fortress",
+            "start_ms": 0
+          },
+          {
+            "title": "Ch 1: The Two-Ocean Moat & Supply-Line Killers (1776 & 1812)",
+            "start_ms": 87100
+          },
+          {
+            "title": "Ch 2: The Geography Cheat Code (Mississippi Basin & Mountains)",
+            "start_ms": 336680
+          },
+          {
+            "title": "Ch 3: Clearing the Continent (1803-1867)",
+            "start_ms": 551600
+          },
+          {
+            "title": "Ch 4: The Industrial Trap (WWII & Yamamoto's Warning)",
+            "start_ms": 810740
+          },
+          {
+            "title": "Ch 5: The Global Perimeter (5 Naval Chokepoints)",
+            "start_ms": 1043960
+          },
+          {
+            "title": "Ch 6: The Dollar Shield & The Only Historical Weakness",
+            "start_ms": 1239780
+          }
+        ]
+      }
+    },
+    {
+      "id": "s50_ch5_perimeter_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 1045960,
+      "end_ms": 1088600,
+      "chapter": "Ch 5: The Global Perimeter",
+      "year": "1945-1949",
+      "headline": "THE POST-1945 PERIMETER",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          12,
+          28
+        ],
+        "scale": 290,
+        "zoom_from": 1.0,
+        "zoom_to": 1.12,
+        "region_label": "GLOBAL CHOKEPOINTS · 1949",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.72
+          },
+          {
+            "name": "NATO",
+            "countries": [
+              "United Kingdom",
+              "France",
+              "Italy",
+              "Norway",
+              "Denmark",
+              "Netherlands",
+              "Belgium",
+              "Portugal"
+            ],
+            "color": "#234FB5",
+            "opacity": 0.65,
+            "delay_ms": 0
+          },
+          {
+            "name": "Japan",
+            "countries": [
+              "Japan",
+              "South Korea"
+            ],
+            "color": "#234FB5",
+            "opacity": 0.68,
+            "delay_ms": 0
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -79.5,
+            "lat": 9.1,
+            "label": "PANAMA",
+            "color": "#C8322B",
+            "label_offset": [
+              -22,
+              26
+            ],
+            "delay_ms": 0
+          },
+          {
+            "lon": -18,
+            "lat": 64,
+            "label": "GIUK GAP",
+            "color": "#4AC6FF",
+            "label_offset": [
+              0,
+              -26
+            ],
+            "delay_ms": 0
+          },
+          {
+            "lon": 32.5,
+            "lat": 30.0,
+            "label": "SUEZ",
+            "color": "#C8322B",
+            "label_offset": [
+              0,
+              -26
+            ],
+            "delay_ms": 600
+          },
+          {
+            "lon": 56.3,
+            "lat": 26.5,
+            "label": "HORMUZ",
+            "color": "#C8322B",
+            "label_offset": [
+              36,
+              22
+            ],
+            "delay_ms": 1200
+          },
+          {
+            "lon": 101.5,
+            "lat": 2.5,
+            "label": "MALACCA",
+            "color": "#C8322B",
+            "label_offset": [
+              20,
+              26
+            ],
+            "delay_ms": 1800
+          }
+        ]
+      },
+      "sync_phrase": "defense waited behind"
+    },
+    {
+      "id": "s51_ch5_panama_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 1088600,
+      "end_ms": 1115060,
+      "chapter": "Ch 5: The Global Perimeter",
+      "year": "1914",
+      "headline": "PANAMA SAVES 7,800 MILES",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -86,
+          -4
+        ],
+        "scale": 400,
+        "zoom_from": 0.92,
+        "zoom_to": 1.15,
+        "pan_to": [
+          2,
+          6
+        ],
+        "region_label": "PANAMA CANAL · 1914",
+        "empires": [
+          {
+            "name": "Panama",
+            "countries": [
+              "Panama"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.8
+          },
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.52
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                -74.0,
+                40.7
+              ],
+              [
+                -50,
+                -20
+              ],
+              [
+                -67.2,
+                -55.9
+              ],
+              [
+                -122.4,
+                37.8
+              ]
+            ],
+            "color": "#C8322B",
+            "label": "CAPE HORN ~13,000 MI",
+            "curve_bend": 0.25,
+            "delay_ms": 400
+          },
+          {
+            "points": [
+              [
+                -74.0,
+                40.7
+              ],
+              [
+                -79.5,
+                9.1
+              ],
+              [
+                -122.4,
+                37.8
+              ]
+            ],
+            "color": "#4AC6FF",
+            "label": "PANAMA ~5,200 MI",
+            "curve_bend": -0.15,
+            "delay_ms": 2200
+          }
+        ]
+      },
+      "archival_inset": {
+        "src": "episode/media/archival/panama_canal_battleship_1914.jpg",
+        "source_caption": "LIBRARY OF CONGRESS, C. 1914",
+        "side": "left",
+        "tilt_deg": -1.3,
+        "delay_ms": 1400
+      },
+      "sync_phrase": "closer to home"
+    },
+    {
+      "id": "s52_ch5_giuk_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 1115060,
+      "end_ms": 1162380,
+      "chapter": "Ch 5: The Global Perimeter",
+      "year": "1962",
+      "headline": "GIUK GAP & SOSUS TRIPWIRE",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -20,
+          62
+        ],
+        "scale": 850,
+        "zoom_from": 0.96,
+        "zoom_to": 1.16,
+        "pan_to": [
+          -3,
+          -2
+        ],
+        "region_label": "NORTH ATLANTIC · 1962",
+        "empires": [
+          {
+            "name": "Greenland",
+            "countries": [
+              "Greenland"
+            ],
+            "color": "#4A5F78",
+            "opacity": 0.6
+          },
+          {
+            "name": "Iceland",
+            "countries": [
+              "Iceland"
+            ],
+            "color": "#234FB5",
+            "opacity": 0.72
+          },
+          {
+            "name": "United Kingdom",
+            "countries": [
+              "United Kingdom"
+            ],
+            "color": "#234FB5",
+            "opacity": 0.72
+          }
+        ],
+        "blockades": [
+          {
+            "points": [
+              [
+                -40,
+                66
+              ],
+              [
+                -20,
+                64
+              ],
+              [
+                -5,
+                58
+              ]
+            ],
+            "color": "#4AC6FF",
+            "delay_ms": 600
+          }
+        ],
+        "spheres": [
+          {
+            "lon": -28,
+            "lat": 63,
+            "radius_px": 115,
+            "color": "#4AC6FF",
+            "opacity": 0.36,
+            "delay_ms": 1100
+          },
+          {
+            "lon": -12,
+            "lat": 61,
+            "radius_px": 115,
+            "color": "#4AC6FF",
+            "opacity": 0.36,
+            "delay_ms": 1500
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                33,
+                69
+              ],
+              [
+                -12,
+                64
+              ],
+              [
+                -79,
+                23
+              ]
+            ],
+            "color": "#C8322B",
+            "label": "FOXTROT SUBS",
+            "curve_bend": 0.18,
+            "delay_ms": 2200
+          }
+        ]
+      },
+      "sync_phrase": "far north between"
+    },
+    {
+      "id": "s53_ch5_suez_hormuz_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 1162380,
+      "end_ms": 1208940,
+      "chapter": "Ch 5: The Global Perimeter",
+      "year": "1956",
+      "headline": "SUEZ, HORMUZ & MALACCA",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          62,
+          18
+        ],
+        "scale": 540,
+        "zoom_from": 0.96,
+        "zoom_to": 1.16,
+        "pan_to": [
+          14,
+          -4
+        ],
+        "region_label": "CHOKEPOINT GRID · 1956",
+        "empires": [
+          {
+            "name": "Egypt",
+            "countries": [
+              "Egypt"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.65,
+            "delay_ms": 300
+          },
+          {
+            "name": "Iran",
+            "countries": [
+              "Iran"
+            ],
+            "color": "#A62C22",
+            "opacity": 0.58,
+            "delay_ms": 2400
+          },
+          {
+            "name": "Malacca",
+            "countries": [
+              "Malaysia",
+              "Indonesia",
+              "Singapore"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.58,
+            "delay_ms": 3800
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": 32.5,
+            "lat": 30.0,
+            "label": "SUEZ · 1956",
+            "color": "#C8322B",
+            "label_offset": [
+              -20,
+              -28
+            ],
+            "delay_ms": 500
+          },
+          {
+            "lon": 56.3,
+            "lat": 26.5,
+            "label": "HORMUZ",
+            "color": "#C99A3B",
+            "label_offset": [
+              10,
+              -28
+            ],
+            "delay_ms": 2600
+          },
+          {
+            "lon": 101.5,
+            "lat": 2.5,
+            "label": "MALACCA",
+            "color": "#4AC6FF",
+            "label_offset": [
+              20,
+              26
+            ],
+            "delay_ms": 4000
+          }
+        ],
+        "blockades": [
+          {
+            "points": [
+              [
+                32.5,
+                30.0
+              ],
+              [
+                43.3,
+                12.6
+              ],
+              [
+                56.3,
+                26.5
+              ],
+              [
+                75,
+                5
+              ],
+              [
+                101.5,
+                2.5
+              ]
+            ],
+            "color": "#4AC6FF",
+            "delay_ms": 1400
+          }
+        ]
+      },
+      "sync_phrase": "move east and"
+    },
+    {
+      "id": "s54_ch5_chokepoint_board",
+      "type": "parchment_board",
+      "category": "rob_board",
+      "start_ms": 1208940,
+      "end_ms": 1235640,
+      "chapter": "Ch 5: The Global Perimeter",
+      "year": "1956",
+      "transition": "cross_dissolve",
+      "parchment_board": {
+        "variant": "parchment",
+        "title": "THE PRICE OF GLOBAL WATCH",
+        "subtitle": "NAVAL POWER VS. LAND WARS",
+        "rob_side": "right",
+        "rob_pose": "thinking",
+        "items": [
+          {
+            "prop": "props/naval_anchor.png",
+            "size": 190,
+            "title": "Sea Lanes",
+            "subtitle": "Five straits hold the grid",
+            "flourish": "arrow_next",
+            "trigger_ms": 1209340
+          },
+          {
+            "prop": "props/antique_globe.png",
+            "size": 190,
+            "title": "Grinding Wars",
+            "subtitle": "Korea, Vietnam, Iraq, Afghanistan",
+            "flourish": "arrow_next",
+            "trigger_ms": 1212140
+          },
+          {
+            "prop": "props/brass_scales.png",
+            "size": 190,
+            "title": "Accounting Trap",
+            "subtitle": "Who pays for permanent watch?",
+            "flourish": "underline",
+            "trigger_ms": 1228660
+          }
+        ]
+      },
+      "sync_phrase": "still keeping that"
+    },
+    {
+      "id": "pin_ch5_anchor",
+      "type": "map_pin_anchor",
+      "category": "map_pin",
+      "start_ms": 1235640,
+      "end_ms": 1239780,
+      "sync_phrase": "how do you",
+      "chapter": "Ch 5: The Global Perimeter",
+      "year": "1956",
+      "transition": "cross_dissolve",
+      "map_pin_anchor": {
+        "eyebrow": "PIN TO THE MAP",
+        "year": "1956",
+        "takeaway": "FIVE CHOKEPOINTS HOLD THE FIGHT FAR OFFSHORE",
+        "callback": "Panama, GIUK, Suez, Hormuz, and Malacca — effective, expensive, and never free.",
+        "sync_phrase": "how do you",
+        "backdrop_map": {
+          "center": [
+            18,
+            28
+          ],
+          "scale": 300,
+          "zoom_from": 1.0,
+          "zoom_to": 1.0,
+          "empires": [
+            {
+              "name": "United States",
+              "countries": [
+                "United States of America"
+              ],
+              "color": "#D99B1C",
+              "opacity": 0.62
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bar_ch6_atlas",
+      "type": "chapter_atlas_bar",
+      "category": "chapter_bar",
+      "start_ms": 1239780,
+      "end_ms": 1241520,
+      "chapter": "Ch 6: The Dollar Shield & The Only Historical Weakness",
+      "transition": "cross_dissolve",
+      "chapter_atlas_bar": {
+        "chapter_index": 7,
+        "chapter_label": "CHAPTER 6 OF 6",
+        "title": "The Dollar Shield & Inside Crack",
+        "year_range": "1838 – 1971",
+        "chapters": [
+          {
+            "title": "The Six-Layer Fortress",
+            "start_ms": 0
+          },
+          {
+            "title": "Ch 1: The Two-Ocean Moat & Supply-Line Killers (1776 & 1812)",
+            "start_ms": 87100
+          },
+          {
+            "title": "Ch 2: The Geography Cheat Code (Mississippi Basin & Mountains)",
+            "start_ms": 336680
+          },
+          {
+            "title": "Ch 3: Clearing the Continent (1803-1867)",
+            "start_ms": 551600
+          },
+          {
+            "title": "Ch 4: The Industrial Trap (WWII & Yamamoto's Warning)",
+            "start_ms": 810740
+          },
+          {
+            "title": "Ch 5: The Global Perimeter (5 Naval Chokepoints)",
+            "start_ms": 1043960
+          },
+          {
+            "title": "Ch 6: The Dollar Shield & The Only Historical Weakness",
+            "start_ms": 1239780
+          }
+        ]
+      }
+    },
+    {
+      "id": "s55_ch6_bretton_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 1241520,
+      "end_ms": 1246440,
+      "chapter": "Ch 6: The Dollar Shield",
+      "year": "1944",
+      "headline": "BRETTON WOODS, JULY 1944",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -45,
+          42
+        ],
+        "scale": 540,
+        "zoom_from": 0.96,
+        "zoom_to": 1.18,
+        "pan_to": [
+          -14,
+          2
+        ],
+        "region_label": "NEW HAMPSHIRE · JULY 1944",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.72
+          },
+          {
+            "name": "United Kingdom",
+            "countries": [
+              "United Kingdom"
+            ],
+            "color": "#234FB5",
+            "opacity": 0.65
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -71.44,
+            "lat": 44.26,
+            "label": "BRETTON WOODS",
+            "color": "#C99A3B",
+            "label_offset": [
+              12,
+              -28
+            ],
+            "delay_ms": 0
+          }
+        ],
+        "spheres": [
+          {
+            "lon": -71.44,
+            "lat": 44.26,
+            "radius_px": 180,
+            "color": "#C99A3B",
+            "opacity": 0.34,
+            "delay_ms": 0
+          }
+        ]
+      },
+      "sync_phrase": "1944 while allied"
+    },
+    {
+      "id": "s56_recon_bretton_1944",
+      "type": "reconstruction",
+      "category": "reconstruction",
+      "start_ms": 1246440,
+      "end_ms": 1256240,
+      "chapter": "Ch 6: The Dollar Shield",
+      "year": "1944",
+      "headline": "44 NATIONS, ONE HOTEL",
+      "transition": "zoom_blur",
+      "reconstruction": {
+        "src": "episode/media/scenes/recon_06_bretton_1944.jpg",
+        "media_type": "image",
+        "zoom_from": 1.0,
+        "zoom_to": 1.06,
+        "pan_x": -12,
+        "label": "AI RECONSTRUCTION · JULY 1944",
+        "sepia_grade": true
+      },
+      "sync_phrase": "at the mount"
+    },
+    {
+      "id": "s56b_ch6_hotel_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 1256240,
+      "end_ms": 1259960,
+      "chapter": "Ch 6: The Dollar Shield",
+      "year": "1944",
+      "headline": "730 DELEGATES, 44 NATIONS",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -71.44,
+          44.26
+        ],
+        "scale": 1650,
+        "zoom_from": 1.0,
+        "zoom_to": 1.15,
+        "region_label": "MOUNT WASHINGTON HOTEL · 1944",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.58
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -71.44,
+            "lat": 44.26,
+            "label": "44 NATIONS",
+            "color": "#C99A3B",
+            "label_offset": [
+              10,
+              -28
+            ]
+          }
+        ]
+      },
+      "archival_inset": {
+        "src": "episode/media/archival/bretton_woods_1944.jpg",
+        "source_caption": "LIBRARY OF CONGRESS, 1944",
+        "side": "left",
+        "tilt_deg": -1.4,
+        "delay_ms": 400
+      },
+      "sync_phrase": "the currency collapses"
+    },
+    {
+      "id": "s57_ch6_keynes_white_split",
+      "type": "split_contrast",
+      "category": "mini_skit",
+      "start_ms": 1259960,
+      "end_ms": 1287240,
+      "chapter": "Ch 6: The Dollar Shield",
+      "year": "1944",
+      "transition": "cross_dissolve",
+      "split_contrast": {
+        "vs_label": "VS",
+        "left": {
+          "subheader": "JOHN MAYNARD KEYNES (UK)",
+          "header": "THE BANCOR",
+          "accent": "#234FB5",
+          "bullets": [
+            "Neutral international currency",
+            "No single nation steers trade",
+            "Backed by an indebted Britain"
+          ]
+        },
+        "right": {
+          "subheader": "HARRY DEXTER WHITE (US)",
+          "header": "THE U.S. DOLLAR",
+          "accent": "#D99B1C",
+          "bullets": [
+            "IMF & World Bank anchored to USD",
+            "Convertible at $35 per ounce",
+            "Backed by intact US gold vaults"
+          ]
+        }
+      },
+      "sync_phrase": "two economists stood"
+    },
+    {
+      "id": "s58_ch6_dollar_board",
+      "type": "parchment_board",
+      "category": "rob_board",
+      "start_ms": 1287240,
+      "end_ms": 1323280,
+      "chapter": "Ch 6: The Dollar Shield",
+      "year": "1944",
+      "transition": "cross_dissolve",
+      "parchment_board": {
+        "variant": "parchment",
+        "title": "THE RESERVE CURRENCY SHIELD",
+        "subtitle": "GOLD VAULTS TO GLOBAL PLUMBING",
+        "rob_side": "left",
+        "rob_pose": "holding_scroll",
+        "items": [
+          {
+            "prop": "props/money_pouch.png",
+            "size": 190,
+            "title": "Intact Warehouse",
+            "subtitle": "Only undamaged 1945 economy",
+            "flourish": "arrow_next",
+            "trigger_ms": 1287640
+          },
+          {
+            "prop": "props/gold_coins.png",
+            "size": 190,
+            "title": "$35 Per Ounce",
+            "subtitle": "Two-thirds of global gold",
+            "flourish": "arrow_next",
+            "trigger_ms": 1307040
+          },
+          {
+            "prop": "props/dollar_bill.png",
+            "size": 190,
+            "title": "Reserve Currency",
+            "subtitle": "Oil, grain, and trade bills",
+            "flourish": "underline",
+            "trigger_ms": 1310940
+          }
+        ],
+        "rob_pose_cues": [
+          {
+            "pose": "holding_scroll",
+            "at_ms": 1287240
+          },
+          {
+            "pose": "smirk",
+            "at_ms": 1303300
+          }
+        ]
+      },
+      "sync_phrase": "white won mostly"
+    },
+    {
+      "id": "s59_ch6_nixon_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 1323280,
+      "end_ms": 1360240,
+      "chapter": "Ch 6: The Dollar Shield",
+      "year": "1971",
+      "headline": "GLOBAL DOLLAR NETWORK, 1971",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -15,
+          28
+        ],
+        "scale": 310,
+        "zoom_from": 0.96,
+        "zoom_to": 1.12,
+        "region_label": "POST-GOLD SYSTEM · 1971",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.72
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                -74,
+                40.7
+              ],
+              [
+                -0.1,
+                51.5
+              ]
+            ],
+            "color": "#C99A3B",
+            "label": "TREASURIES",
+            "curve_bend": -0.2,
+            "delay_ms": 500
+          },
+          {
+            "points": [
+              [
+                -74,
+                40.7
+              ],
+              [
+                46,
+                24
+              ]
+            ],
+            "color": "#C99A3B",
+            "label": "OIL",
+            "curve_bend": 0.16,
+            "delay_ms": 1300
+          },
+          {
+            "points": [
+              [
+                -74,
+                40.7
+              ],
+              [
+                139.7,
+                35.7
+              ]
+            ],
+            "color": "#C99A3B",
+            "label": "TRADE",
+            "curve_bend": -0.2,
+            "delay_ms": 2100
+          }
+        ],
+        "spheres": [
+          {
+            "lon": -74,
+            "lat": 40.7,
+            "radius_px": 190,
+            "color": "#C99A3B",
+            "opacity": 0.36,
+            "delay_ms": 400
+          }
+        ]
+      },
+      "sync_phrase": "even after president"
+    },
+    {
+      "id": "s60_ch6_springfield_zoom_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 1360240,
+      "end_ms": 1364940,
+      "chapter": "Ch 6: The Dollar Shield",
+      "year": "1838",
+      "headline": "BACK TO SPRINGFIELD, 1838",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -89.65,
+          39.8
+        ],
+        "scale": 1450,
+        "zoom_from": 0.9,
+        "zoom_to": 1.18,
+        "region_label": "SPRINGFIELD, ILLINOIS · 1838",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.56
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -89.65,
+            "lat": 39.8,
+            "label": "JAN 27, 1838",
+            "color": "#C99A3B",
+            "label_offset": [
+              0,
+              -28
+            ],
+            "delay_ms": 400
+          }
+        ]
+      },
+      "sync_phrase": "which brings us"
+    },
+    {
+      "id": "s61_recon_lincoln_1838",
+      "type": "reconstruction",
+      "category": "reconstruction",
+      "start_ms": 1364940,
+      "end_ms": 1375300,
+      "chapter": "Ch 6: The Dollar Shield",
+      "year": "1838",
+      "headline": "LYCEUM ADDRESS, JAN 1838",
+      "transition": "zoom_blur",
+      "reconstruction": {
+        "src": "episode/media/scenes/recon_07_lincoln_lyceum_1838.jpg",
+        "media_type": "image",
+        "zoom_from": 1.0,
+        "zoom_to": 1.06,
+        "pan_x": 10,
+        "label": "AI RECONSTRUCTION · JAN 1838",
+        "sepia_grade": true
+      },
+      "sync_phrase": "on january 27"
+    },
+    {
+      "id": "s61b_ch6_lincoln_archival_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 1375300,
+      "end_ms": 1406360,
+      "chapter": "Ch 6: The Dollar Shield",
+      "year": "1838",
+      "headline": "AUTHOR AND FINISHER",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -86,
+          38
+        ],
+        "scale": 1350,
+        "zoom_from": 1.0,
+        "zoom_to": 1.12,
+        "region_label": "OHIO & BLUE RIDGE · 1838",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.56
+          }
+        ],
+        "rivers": [
+          {
+            "points": [
+              [
+                -79.9,
+                40.4
+              ],
+              [
+                -84.5,
+                39.1
+              ],
+              [
+                -89.1,
+                37.0
+              ]
+            ],
+            "width": 5.0
+          }
+        ],
+        "radar_pings": [
+          {
+            "lon": -89.65,
+            "lat": 39.8,
+            "label": "LINCOLN, 1838",
+            "color": "#C99A3B",
+            "label_offset": [
+              -20,
+              -28
+            ]
+          }
+        ]
+      },
+      "archival_inset": {
+        "src": "episode/media/archival/lincoln_1846_daguerreotype.jpg",
+        "source_caption": "LIBRARY OF CONGRESS, 1846",
+        "side": "right",
+        "tilt_deg": 1.4,
+        "delay_ms": 400
+      },
+      "sync_phrase": "seabed hydrophones or"
+    },
+    {
+      "id": "s62_ch6_1861_fracture_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 1406360,
+      "end_ms": 1430720,
+      "chapter": "Ch 6: The Dollar Shield",
+      "year": "1861",
+      "headline": "THE FRACTURE FROM WITHIN",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -90,
+          36.5
+        ],
+        "scale": 1050,
+        "zoom_from": 1.0,
+        "zoom_to": 1.14,
+        "region_label": "CIVIL WAR · 1861",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.62
+          }
+        ],
+        "arrows": [
+          {
+            "points": [
+              [
+                -100,
+                37.0
+              ],
+              [
+                -88,
+                37.5
+              ],
+              [
+                -77.0,
+                38.8
+              ]
+            ],
+            "color": "#C8322B",
+            "label": "620K-750K DEAD",
+            "curve_bend": 0.08,
+            "delay_ms": 600
+          }
+        ],
+        "buffer_zones": [
+          {
+            "polygon": [
+              [
+                -98,
+                36.5
+              ],
+              [
+                -88,
+                37.0
+              ],
+              [
+                -76,
+                37.8
+              ],
+              [
+                -76,
+                35.5
+              ],
+              [
+                -88,
+                30.0
+              ],
+              [
+                -98,
+                30.0
+              ]
+            ],
+            "color": "#A62C22",
+            "opacity": 0.56,
+            "delay_ms": 1100
+          }
+        ]
+      },
+      "rule_stamp": {
+        "text": "1861 FRACTURE",
+        "subtext": "INTERNAL COLLAPSE",
+        "position": "top_right",
+        "delay_ms": 3800
+      },
+      "sync_phrase": "years later america"
+    },
+    {
+      "id": "pin_ch6_anchor",
+      "type": "map_pin_anchor",
+      "category": "map_pin",
+      "start_ms": 1430720,
+      "end_ms": 1435360,
+      "sync_phrase": "it the rivers",
+      "chapter": "Ch 6: The Dollar Shield",
+      "year": "1838–1861",
+      "transition": "cross_dissolve",
+      "map_pin_anchor": {
+        "eyebrow": "PIN TO THE MAP",
+        "year": "1838–1861",
+        "takeaway": "ONLY FRACTURE FROM WITHIN CAN CRACK THE MAP",
+        "callback": "Lincoln's 1838 warning held: oceans stop armies, never civil division.",
+        "sync_phrase": "it the rivers",
+        "backdrop_map": {
+          "center": [
+            -90,
+            36.5
+          ],
+          "scale": 920,
+          "zoom_from": 1.0,
+          "zoom_to": 1.0,
+          "empires": [
+            {
+              "name": "United States",
+              "countries": [
+                "United States of America"
+              ],
+              "color": "#D99B1C",
+              "opacity": 0.62
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s63_ch6_outro_six_map",
+      "type": "map",
+      "category": "map",
+      "start_ms": 1435360,
+      "end_ms": 1462900,
+      "chapter": "Ch 6: The Dollar Shield",
+      "year": "1939",
+      "headline": "SIX OVERLAPPING ADVANTAGES",
+      "transition": "cross_dissolve",
+      "map": {
+        "center": [
+          -40,
+          38
+        ],
+        "scale": 440,
+        "zoom_from": 1.12,
+        "zoom_to": 1.0,
+        "region_label": "THE SIX-LAYER FORTRESS",
+        "empires": [
+          {
+            "name": "United States",
+            "countries": [
+              "United States of America"
+            ],
+            "color": "#D99B1C",
+            "opacity": 0.72
+          }
+        ],
+        "spheres": [
+          {
+            "lon": -96,
+            "lat": 39,
+            "radius_px": 250,
+            "color": "#D99B1C",
+            "opacity": 0.34,
+            "delay_ms": 400
+          }
+        ],
+        "rivers": [
+          {
+            "points": [
+              [
+                -95.2,
+                47.2
+              ],
+              [
+                -90.2,
+                38.6
+              ],
+              [
+                -90.0,
+                29.95
+              ]
+            ],
+            "width": 4.2,
+            "delay_ms": 800
+          }
+        ]
+      },
+      "sync_phrase": "think back to"
+    },
+    {
+      "id": "s64_ch6_closing_cutaway",
+      "type": "rob_cutaway",
+      "category": "rob_board",
+      "start_ms": 1462900,
+      "end_ms": 1472627,
+      "chapter": "Ch 6: The Dollar Shield",
+      "year": "1939",
+      "transition": "cross_dissolve",
+      "rob_cutaway": {
+        "backdrop_type": "map",
+        "backdrop_map": {
+          "center": [
+            -96,
+            39
+          ],
+          "scale": 880,
+          "zoom_from": 1.0,
+          "zoom_to": 1.0,
+          "empires": [
+            {
+              "name": "United States",
+              "countries": [
+                "United States of America"
+              ],
+              "color": "#D99B1C",
+              "opacity": 0.6
+            }
+          ]
+        },
+        "side": "left",
+        "pose": "arms_open_shrug",
+        "props": [
+          {
+            "src": "props/compass_rose.png",
+            "size": 190,
+            "tilt_deg": -2,
+            "delay_ms": 300
+          }
+        ],
+        "kinetic_lines": [
+          {
+            "text": "THE MAP GUARDS THE SHORE",
+            "tier": "setup",
+            "delay_ms": 300,
+            "word_stagger_ms": 120
+          },
+          {
+            "text": "EVERYTHING AFTER THAT",
+            "tier": "highlight",
+            "highlight_color": "gold",
+            "delay_ms": 2200,
+            "word_stagger_ms": 120
+          },
+          {
+            "text": "HAPPENS INSIDE.",
+            "tier": "punchline",
+            "delay_ms": 4000,
+            "word_stagger_ms": 130
+          }
+        ]
+      },
+      "sync_phrase": "none of it"
+    }
+  ],
+  "naked_voice_pauses": [
+    {
+      "start_ms": 352500,
+      "duration_ms": 10500,
+      "label": "Ch 2: 12,000 miles of navigable river"
+    },
+    {
+      "start_ms": 978500,
+      "duration_ms": 11000,
+      "label": "Ch 4: WWII steel & carrier production ledger"
+    },
+    {
+      "start_ms": 1290000,
+      "duration_ms": 10000,
+      "label": "Ch 6: Two-thirds to three-quarters global gold reserves"
+    }
+  ]
+}
