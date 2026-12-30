@@ -35,6 +35,7 @@ import {
 export type MainDocProps = {
   timeline: TimelineSpec;
   rmsData?: VoRmsData | null;
+  maxDurationInFrames?: number;
 };
 
 interface SceneSpan {

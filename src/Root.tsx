@@ -32,7 +32,12 @@ const calculateMetadata: CalculateMetadataFunction<MainDocProps> = async ({
   const lastScene = timeline.scenes[timeline.scenes.length - 1];
   const totalMs =
     timeline.total_duration_ms ?? (lastScene ? lastScene.end_ms : 9000);
-  const durationInFrames = Math.max(30, Math.round((totalMs / 1000) * fps));
+  const fullDurationInFrames = Math.max(30, Math.round((totalMs / 1000) * fps));
+  const durationInFrames =
+    typeof props.maxDurationInFrames === 'number' &&
+    props.maxDurationInFrames > 0
+      ? Math.min(fullDurationInFrames, Math.round(props.maxDurationInFrames))
+      : fullDurationInFrames;
 
   return {
     durationInFrames,
@@ -42,6 +47,7 @@ const calculateMetadata: CalculateMetadataFunction<MainDocProps> = async ({
     props: {
       timeline,
       rmsData,
+      maxDurationInFrames: props.maxDurationInFrames,
     },
   };
 };
