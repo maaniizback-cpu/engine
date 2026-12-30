@@ -45,7 +45,36 @@ interface SceneSpan {
   overlap: number;
   prevOverlap: number;
   transition: TransitionStyle;
+  transitionKind: 'dip_to_dark' | 'cross_dissolve' | 'zoom_blur' | 'cut';
+  prevTransitionKind: 'dip_to_dark' | 'cross_dissolve' | 'zoom_blur' | 'cut';
 }
+
+const dipToDarkPresentation = (): TransitionPresentation<
+  Record<string, unknown>
+> => {
+  return {
+    component: ({ children, presentationDirection, presentationProgress }) => {
+      const isEntering = presentationDirection === 'entering';
+      // 8-frame dip-to-dark: 4f exiting (0 -> 0.5), 4f entering (0.5 -> 1). Zero overlap bleed.
+      const opacity = isEntering
+        ? interpolate(presentationProgress, [0.5, 1], [0, 1], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          })
+        : interpolate(presentationProgress, [0, 0.5], [1, 0], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          });
+
+      return (
+        <AbsoluteFill style={{ backgroundColor: '#060D17' }}>
+          <AbsoluteFill style={{ opacity }}>{children}</AbsoluteFill>
+        </AbsoluteFill>
+      );
+    },
+    props: {},
+  };
+};
 
 const zoomBlurPresentation = (): TransitionPresentation<
   Record<string, unknown>
@@ -89,39 +118,65 @@ function sceneHasRob(scene?: TimelineScene): boolean {
 }
 
 function getTransition(
-  kind: TransitionStyle,
-  isRobToRob = false,
+  curr: TimelineScene,
+  next?: TimelineScene,
   _fps = 30
 ): {
   presentation: TransitionPresentation<Record<string, unknown>>;
   frames: number;
+  kind: 'dip_to_dark' | 'cross_dissolve' | 'zoom_blur';
 } | null {
-  if (isRobToRob) {
-    // Never overlap two Rob sprites in a cross-dissolve — hard cut with 0.12s internal exit fade
-    return null;
+  if (!next) return null;
+  const requested: TransitionStyle = curr.transition ?? 'cross_dissolve';
+  if (requested === 'cut') return null;
+
+  const isRobToRob = sceneHasRob(curr) && sceneHasRob(next);
+  if (isRobToRob || requested === 'dip_to_dark') {
+    return {
+      presentation: dipToDarkPresentation(),
+      frames: 8, // 4f out + 4f in dip-to-dark
+      kind: 'dip_to_dark',
+    };
   }
-  switch (kind) {
-    case 'cross_dissolve':
-      return {
-        presentation: fade() as unknown as TransitionPresentation<
-          Record<string, unknown>
-        >,
-        frames: 14, // ~0.45s smooth cross-dissolve at 30fps
-      };
-    case 'zoom_blur':
-      return {
-        presentation: zoomBlurPresentation(),
-        frames: 12, // 0.40s at 30fps
-      };
-    default:
-      return null;
+
+  // Allow subtle cross-dissolve ONLY between consecutive map scenes without conflicting ribbons
+  const bothMaps = curr.type === 'map' && next.type === 'map';
+  if (bothMaps && requested === 'cross_dissolve') {
+    return {
+      presentation: fade() as unknown as TransitionPresentation<
+        Record<string, unknown>
+      >,
+      frames: 10, // ~0.33s smooth map-to-map fade
+      kind: 'cross_dissolve',
+    };
   }
+
+  // Allow zoom_blur only when entering/exiting reconstruction plates with explicit zoom_blur
+  if (
+    requested === 'zoom_blur' &&
+    (curr.type === 'reconstruction' || next.type === 'reconstruction')
+  ) {
+    return {
+      presentation: zoomBlurPresentation(),
+      frames: 10,
+      kind: 'zoom_blur',
+    };
+  }
+
+  // ALL incompatible UI layout transitions (Map <-> ChapterAtlasBar, PinToMap <-> ChapterAtlasBar,
+  // Map <-> ParchmentBoard, Map <-> SplitContrast, Map <-> RobHostOverlay, etc.) use clean 8f dip-to-dark
+  return {
+    presentation: dipToDarkPresentation(),
+    frames: 8,
+    kind: 'dip_to_dark',
+  };
 }
 
 const SceneContent: React.FC<{
   span: SceneSpan;
   rmsData?: VoRmsData | null;
-}> = ({ span, rmsData }) => {
+  speechEndMs?: number;
+}> = ({ span, rmsData, speechEndMs }) => {
   const { scene, startFrame, baseDuration, overlap } = span;
   const totalDur = baseDuration + overlap;
 
@@ -156,6 +211,7 @@ const SceneContent: React.FC<{
             robEnterFrame={span.prevOverlap}
             robExitFrame={baseDuration}
             rmsData={rmsData}
+            speechEndMs={speechEndMs}
           />
         ) : (
           <AbsoluteFill style={{ backgroundColor: COLORS.slateBg }} />
@@ -170,6 +226,7 @@ const SceneContent: React.FC<{
             robEnterFrame={span.prevOverlap}
             robExitFrame={baseDuration}
             rmsData={rmsData}
+            speechEndMs={speechEndMs}
           />
         ) : (
           <AbsoluteFill style={{ backgroundColor: COLORS.parchment }} />
@@ -251,26 +308,96 @@ export const MainDoc: React.FC<MainDocProps> = ({ timeline, rmsData }) => {
       const baseDuration = Math.max(1, endFrame - startFrame);
       const isLast = idx === timeline.scenes.length - 1;
       const nextScene = !isLast ? timeline.scenes[idx + 1] : undefined;
-      const isRobToRob = sceneHasRob(scene) && sceneHasRob(nextScene);
       const transition: TransitionStyle = scene.transition ?? 'cross_dissolve';
-      const tObj = !isLast ? getTransition(transition, isRobToRob, fps) : null;
+      const tObj = !isLast ? getTransition(scene, nextScene, fps) : null;
       const overlap =
         tObj && baseDuration > tObj.frames * 2 ? tObj.frames : 0;
       const prevOverlap = idx === 0 ? 0 : out[idx - 1].overlap;
+      const transitionKind = overlap > 0 && tObj ? tObj.kind : 'cut';
+      const prevTransitionKind = idx === 0 ? 'cut' : out[idx - 1].transitionKind;
 
-      out.push({ scene, startFrame, baseDuration, overlap, prevOverlap, transition });
+      out.push({
+        scene,
+        startFrame,
+        baseDuration,
+        overlap,
+        prevOverlap,
+        transition,
+        transitionKind,
+        prevTransitionKind,
+      });
     });
     return out;
   }, [timeline.scenes, fps]);
 
+  // Switch activeIdx at exact dark midpoint on dip_to_dark transitions so HUD never bleeds
   const activeIdx = useMemo(() => {
     for (let i = spans.length - 1; i >= 0; i--) {
-      if (frame >= spans[i].startFrame) return i;
+      const sp = spans[i];
+      const switchAt =
+        sp.prevTransitionKind === 'dip_to_dark'
+          ? sp.startFrame + Math.floor(sp.prevOverlap / 2)
+          : sp.startFrame;
+      if (frame >= switchAt) return i;
     }
     return 0;
   }, [spans, frame]);
 
-  const activeScene = spans[activeIdx]?.scene;
+  const activeSpan = spans[activeIdx];
+  const activeScene = activeSpan?.scene;
+
+  // Match HUD opacity cleanly to dip_to_dark transitions when switching incompatible layouts
+  const hudOpacity = useMemo(() => {
+    if (!activeSpan) return 1;
+    let op = 1;
+    const prevSp = activeIdx > 0 ? spans[activeIdx - 1] : undefined;
+    const nextSp = activeIdx < spans.length - 1 ? spans[activeIdx + 1] : undefined;
+    if (activeSpan.prevTransitionKind === 'dip_to_dark' && activeSpan.prevOverlap > 0) {
+      const mid = activeSpan.startFrame + Math.floor(activeSpan.prevOverlap / 2);
+      const end = activeSpan.startFrame + activeSpan.prevOverlap;
+      if (frame < end) {
+        const diffChrome =
+          (prevSp?.scene.year ?? '') !== (activeScene?.year ?? '') ||
+          (prevSp?.scene.headline ?? '') !== (activeScene?.headline ?? '') ||
+          prevSp?.scene.type === 'chapter_atlas_bar' ||
+          prevSp?.scene.type === 'map_pin_anchor' ||
+          activeScene?.type === 'chapter_atlas_bar' ||
+          activeScene?.type === 'map_pin_anchor';
+        if (diffChrome) {
+          op = Math.min(
+            op,
+            interpolate(frame, [mid, end], [0, 1], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            })
+          );
+        }
+      }
+    }
+    if (activeSpan.transitionKind === 'dip_to_dark' && activeSpan.overlap > 0) {
+      const nextStart = activeSpan.startFrame + activeSpan.baseDuration;
+      const mid = nextStart + Math.floor(activeSpan.overlap / 2);
+      if (frame >= nextStart) {
+        const diffChrome =
+          (nextSp?.scene.year ?? '') !== (activeScene?.year ?? '') ||
+          (nextSp?.scene.headline ?? '') !== (activeScene?.headline ?? '') ||
+          nextSp?.scene.type === 'chapter_atlas_bar' ||
+          nextSp?.scene.type === 'map_pin_anchor' ||
+          activeScene?.type === 'chapter_atlas_bar' ||
+          activeScene?.type === 'map_pin_anchor';
+        if (diffChrome) {
+          op = Math.min(
+            op,
+            interpolate(frame, [nextStart, mid], [1, 0], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            })
+          );
+        }
+      }
+    }
+    return op;
+  }, [activeSpan, activeIdx, activeScene, spans, frame]);
 
   const yearTheme: 'light' | 'dark' =
     activeScene?.type === 'parchment_board' &&
@@ -356,19 +483,22 @@ export const MainDoc: React.FC<MainDocProps> = ({ timeline, rmsData }) => {
   const isBoardCompact = activeScene?.type === 'parchment_board';
 
   return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.oceanBase }}>
+    <AbsoluteFill style={{ backgroundColor: '#060D17' }}>
       <TransitionSeries>
         {spans.map((span, idx) => {
           const isLast = idx === spans.length - 1;
           const nextScene = !isLast ? spans[idx + 1]?.scene : undefined;
-          const isRobToRob = sceneHasRob(span.scene) && sceneHasRob(nextScene);
-          const tObj = !isLast ? getTransition(span.transition, isRobToRob, fps) : null;
+          const tObj = !isLast ? getTransition(span.scene, nextScene, fps) : null;
           return (
             <React.Fragment key={span.scene.id}>
               <TransitionSeries.Sequence
                 durationInFrames={span.baseDuration + span.overlap}
               >
-                <SceneContent span={span} rmsData={rmsData} />
+                <SceneContent
+                  span={span}
+                  rmsData={rmsData}
+                  speechEndMs={timeline.speech_end_ms}
+                />
               </TransitionSeries.Sequence>
               {tObj && span.overlap > 0 && (
                 <TransitionSeries.Transition
@@ -382,19 +512,21 @@ export const MainDoc: React.FC<MainDocProps> = ({ timeline, rmsData }) => {
       </TransitionSeries>
 
       {/* Persistent Editorial HUD Chrome mounted above scene transitions */}
-      {activeScene?.type !== 'chapter_atlas_bar' &&
-        activeScene?.type !== 'map_pin_anchor' && (
-          <YearBadge
-            year={activeScene?.year}
-            theme={yearTheme}
-            localFrame={yearLocalFrame}
-          />
-        )}
-      <HeadlineStrip
-        headline={displayHeadline}
-        localFrame={headlineLocalFrame}
-        compact={isBoardCompact}
-      />
+      <AbsoluteFill style={{ opacity: hudOpacity, pointerEvents: 'none', zIndex: 55 }}>
+        {activeScene?.type !== 'chapter_atlas_bar' &&
+          activeScene?.type !== 'map_pin_anchor' && (
+            <YearBadge
+              year={activeScene?.year}
+              theme={yearTheme}
+              localFrame={yearLocalFrame}
+            />
+          )}
+        <HeadlineStrip
+          headline={displayHeadline}
+          localFrame={headlineLocalFrame}
+          compact={isBoardCompact}
+        />
+      </AbsoluteFill>
 
       {/* Global subtle 3% animated film/paper grain overlay */}
       <FilmGrainOverlay opacity={0.032} />

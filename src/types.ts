@@ -18,7 +18,11 @@ export type SceneCategory =
   | 'reconstruction'
   | 'board';
 
-export type TransitionStyle = 'cross_dissolve' | 'zoom_blur' | 'cut';
+export type TransitionStyle =
+  | 'cross_dissolve'
+  | 'dip_to_dark'
+  | 'zoom_blur'
+  | 'cut';
 
 export type RobPoseName =
   | 'pointing_left'
@@ -28,7 +32,11 @@ export type RobPoseName =
   | 'arms_open_shrug'
   | 'smirk'
   | 'thinking'
-  | 'arms_wide';
+  | 'arms_wide'
+  | 'explaining'
+  | 'serious_thoughtful'
+  | 'pointing'
+  | 'arms_folded';
 
 export type BgmMood =
   | 'hook_tension'
@@ -108,13 +116,19 @@ export interface EmpireFill {
   name: string;
   /** Natural Earth country names (world-atlas properties.name) */
   countries: string[];
+  /** Optional custom [lon, lat] polygon ring clipped to land coastlines */
+  polygon?: [number, number][];
+  /** Optional multiple custom [lon, lat] polygon rings clipped to land coastlines */
+  polygons?: [number, number][][];
   color: string;
   opacity?: number;
   border_color?: string;
   label?: string;
   label_pos?: [number, number];
+  label_offset?: [number, number];
   label_angle?: number;
   delay_ms?: number;
+  reveal_ms?: number;
   /** Animated conquest/expansion wipe mode */
   reveal_mode?: EmpireRevealMode;
   reveal_duration_ms?: number;
@@ -144,13 +158,21 @@ export interface BufferZone {
 export interface MapRiver {
   points: [number, number][];
   label?: string;
+  label_pos?: [number, number];
+  label_offset?: [number, number];
   color?: string;
   width?: number;
   delay_ms?: number;
+  reveal_ms?: number;
+  draw_duration_ms?: number;
+  sync_phrase?: string;
 }
 
 export interface MapArrow {
   points: [number, number][];
+  /** Optional multi-waypoint sea/corridor route using smooth Catmull-Rom spline */
+  waypoints?: [number, number][];
+  smooth_spline?: boolean;
   color?: string;
   stroke_color?: string;
   label?: string;
@@ -158,7 +180,10 @@ export interface MapArrow {
   curve_bend?: number;
   /** Pixel offset [dx, dy] for the arrow label to prevent collisions */
   label_offset?: [number, number];
+  labelOffset?: [number, number];
   delay_ms?: number;
+  reveal_ms?: number;
+  draw_duration_ms?: number;
   sync_phrase?: string;
 }
 
@@ -166,7 +191,11 @@ export interface MapBlockade {
   points: [number, number][];
   color?: string;
   label?: string;
+  label_offset?: [number, number];
   delay_ms?: number;
+  reveal_ms?: number;
+  draw_duration_ms?: number;
+  sync_phrase?: string;
 }
 
 export interface RadarPing {
@@ -175,8 +204,31 @@ export interface RadarPing {
   label?: string;
   color?: string;
   label_offset?: [number, number];
+  labelOffset?: [number, number];
   delay_ms?: number;
+  reveal_ms?: number;
   sync_phrase?: string;
+}
+
+export interface MapAnnotation {
+  lon: number;
+  lat: number;
+  text: string;
+  subtext?: string;
+  color?: string;
+  delay_ms?: number;
+  reveal_ms?: number;
+  label_offset?: [number, number];
+  font_size?: number;
+  pill?: boolean;
+  sync_phrase?: string;
+}
+
+export interface MapCameraKeyframe {
+  at_ms: number;
+  center: [number, number];
+  scale?: number;
+  zoom?: number;
 }
 
 export interface LeaderPin {
@@ -194,8 +246,11 @@ export interface CancelStamp {
   lon: number;
   lat: number;
   delay_ms?: number;
+  reveal_ms?: number;
   size?: number;
   label?: string;
+  label_offset?: [number, number];
+  labelOffset?: [number, number];
 }
 
 export interface MapShip {
@@ -238,6 +293,8 @@ export interface MapSceneConfig {
   cancel_stamps?: CancelStamp[];
   ships?: MapShip[];
   flag_poles?: FlagPole[];
+  annotations?: MapAnnotation[];
+  camera_keyframes?: MapCameraKeyframe[];
   region_label?: string;
 }
 
@@ -417,6 +474,8 @@ export interface SplitContrastPanel {
   subheader?: string;
   body?: string;
   bullets?: string[];
+  bullet_delays_ms?: number[];
+  panel_delay_ms?: number;
   image?: string;
   accent?: string;
 }
@@ -458,6 +517,8 @@ export interface TimelineSpec {
   width?: number;
   height?: number;
   total_duration_ms: number;
+  /** Global ms timestamp where the final spoken word ends (locks Rob's mouth closed after) */
+  speech_end_ms?: number;
   rms_file?: string;
   chapters?: ChapterItem[];
   bgm_cues: BgmCue[];

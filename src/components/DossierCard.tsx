@@ -1,6 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { COLORS, FONTS } from '../styles/theme';
+import { COLORS, FONTS, SPRING_V31 } from '../styles/theme';
 import { DossierCardConfig } from '../types';
 
 interface DossierCardProps {
@@ -21,10 +21,11 @@ export const DossierCard: React.FC<DossierCardProps> = ({
   const enter = spring({
     frame: Math.max(0, frame - delayFrames),
     fps,
-    config: { damping: 16, stiffness: 150, mass: 0.8 },
+    config: SPRING_V31,
   });
 
-  const translateY = interpolate(enter, [0, 1], [48, 0]);
+  const translateY = interpolate(enter, [0, 1], [14, 0]);
+  const scale = interpolate(enter, [0, 1], [0.88, 1.0]);
   const opacity = interpolate(frame, [delayFrames, delayFrames + 8], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -33,13 +34,13 @@ export const DossierCard: React.FC<DossierCardProps> = ({
   const side = config.side ?? 'center';
   const positionStyle: React.CSSProperties =
     side === 'left'
-      ? { left: 72, top: '52%', transform: `translateY(calc(-50% + ${translateY.toFixed(1)}px))` }
+      ? { left: 72, top: '52%', transform: `translateY(calc(-50% + ${translateY.toFixed(1)}px)) scale(${scale.toFixed(3)})` }
       : side === 'right'
-        ? { right: 72, top: '52%', transform: `translateY(calc(-50% + ${translateY.toFixed(1)}px))` }
+        ? { right: 72, top: '52%', transform: `translateY(calc(-50% + ${translateY.toFixed(1)}px)) scale(${scale.toFixed(3)})` }
         : {
             left: '50%',
             top: '52%',
-            transform: `translate(-50%, calc(-50% + ${translateY.toFixed(1)}px))`,
+            transform: `translate(-50%, calc(-50% + ${translateY.toFixed(1)}px)) scale(${scale.toFixed(3)})`,
           };
 
   const cardWidth = config.columns ? 1080 : standalone ? 920 : 620;

@@ -9,7 +9,7 @@ import {
 } from 'remotion';
 import { evolvePath } from '@remotion/paths';
 import { AnimatedMapScene } from './AnimatedMapScene';
-import { COLORS, FONTS } from '../styles/theme';
+import { COLORS, FONTS, SPRING_V31 } from '../styles/theme';
 import { MapPinAnchorConfig } from '../types';
 
 interface MapPinAnchorProps {
@@ -37,9 +37,10 @@ export const MapPinAnchor: React.FC<MapPinAnchorProps> = ({
   const cardSpring = spring({
     frame,
     fps,
-    config: { damping: 14, stiffness: 165, mass: 0.78 },
+    config: SPRING_V31,
   });
-  const cardY = interpolate(cardSpring, [0, 1], [44, 0]);
+  const cardY = interpolate(cardSpring, [0, 1], [14, 0]);
+  const cardScale = interpolate(cardSpring, [0, 1], [0.88, 1.0]);
   const cardOp = interpolate(frame, [0, 7], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -143,7 +144,7 @@ export const MapPinAnchor: React.FC<MapPinAnchorProps> = ({
             boxShadow:
               '0 32px 76px rgba(0, 0, 0, 0.68), 0 6px 18px rgba(0, 0, 0, 0.34)',
             opacity: cardOp,
-            transform: `translateY(${cardY.toFixed(1)}px) rotate(-0.8deg)`,
+            transform: `translateY(${cardY.toFixed(1)}px) scale(${cardScale.toFixed(3)}) rotate(-0.8deg)`,
             textAlign: 'center',
           }}
         >

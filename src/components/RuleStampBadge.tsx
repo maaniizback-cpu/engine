@@ -1,6 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { COLORS, FONTS } from '../styles/theme';
+import { COLORS, FONTS, SPRING_V31 } from '../styles/theme';
 import { RuleStampConfig } from '../types';
 
 interface RuleStampBadgeProps {
@@ -18,12 +18,12 @@ export const RuleStampBadge: React.FC<RuleStampBadgeProps> = ({ config }) => {
   const slam = spring({
     frame: localFrame,
     fps,
-    config: { damping: 12, stiffness: 260, mass: 0.6 },
+    config: SPRING_V31,
   });
 
-  // Overshoot 1.25 -> 1.0 slam feel
-  const scale = interpolate(slam, [0, 0.55, 1], [1.45, 0.96, 1.0]);
-  const opacity = interpolate(localFrame, [0, 4], [0, 1], {
+  const scale = interpolate(slam, [0, 1], [0.88, 1.0]);
+  const ty = interpolate(slam, [0, 1], [14, 0]);
+  const opacity = interpolate(localFrame, [0, 5], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -34,18 +34,18 @@ export const RuleStampBadge: React.FC<RuleStampBadgeProps> = ({ config }) => {
       ? {
           left: '50%',
           top: '48%',
-          transform: `translate(-50%, -50%) rotate(-5deg) scale(${scale.toFixed(3)})`,
+          transform: `translate(-50%, calc(-50% + ${ty.toFixed(1)}px)) rotate(-5deg) scale(${scale.toFixed(3)})`,
         }
       : pos === 'bottom_left'
         ? {
             left: 68,
             bottom: 130,
-            transform: `rotate(-4deg) scale(${scale.toFixed(3)})`,
+            transform: `translateY(${ty.toFixed(1)}px) rotate(-4deg) scale(${scale.toFixed(3)})`,
           }
         : {
             right: 68,
             top: 124,
-            transform: `rotate(4deg) scale(${scale.toFixed(3)})`,
+            transform: `translateY(${ty.toFixed(1)}px) rotate(4deg) scale(${scale.toFixed(3)})`,
           };
 
   return (

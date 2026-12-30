@@ -1,6 +1,6 @@
 import React from 'react';
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { COLORS, FONTS } from '../styles/theme';
+import { COLORS, FONTS, SPRING_V31 } from '../styles/theme';
 import { ArchivalInsetConfig } from '../types';
 
 interface ArchivalInsetProps {
@@ -16,14 +16,14 @@ export const ArchivalInset: React.FC<ArchivalInsetProps> = ({ config }) => {
   const enter = spring({
     frame: localFrame,
     fps,
-    config: { damping: 14, stiffness: 165, mass: 0.7 },
+    config: SPRING_V31,
   });
 
   const isLeft = config.side === 'left';
   const tilt = config.tilt_deg ?? (isLeft ? -1.4 : 1.4);
   const cardWidth = config.width ?? 460;
-  const translateX = interpolate(enter, [0, 1], [isLeft ? -120 : 120, 0]);
-  const scale = interpolate(enter, [0, 1], [0.84, 1]);
+  const translateY = interpolate(enter, [0, 1], [14, 0]);
+  const scale = interpolate(enter, [0, 1], [0.88, 1]);
   const opacity = interpolate(frame, [delayFrames, delayFrames + 6], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -39,7 +39,7 @@ export const ArchivalInset: React.FC<ArchivalInsetProps> = ({ config }) => {
         bottom: 124,
         width: cardWidth,
         opacity,
-        transform: `translateX(${translateX.toFixed(1)}px) rotate(${tilt}deg) scale(${scale.toFixed(3)})`,
+        transform: `translateY(${translateY.toFixed(1)}px) rotate(${tilt}deg) scale(${scale.toFixed(3)})`,
         transformOrigin: isLeft ? 'bottom left' : 'bottom right',
         zIndex: 24,
       }}

@@ -18,8 +18,8 @@ import {
   getTangentAtLength,
 } from '@remotion/paths';
 import worldAtlas from 'world-atlas/countries-50m.json';
-import { COLORS, FONTS } from '../styles/theme';
-import { EmpireRevealMode, MapSceneConfig } from '../types';
+import { COLORS, FONTS, SPRING_V31 } from '../styles/theme';
+import { EmpireFill, EmpireRevealMode, MapSceneConfig } from '../types';
 
 interface AnimatedMapSceneProps {
   id: string;
@@ -62,12 +62,11 @@ function clampLabelPos(
   return [cx, cy];
 }
 
-function buildProjectedCurve(
+function unwrapProjectedPoints(
   points: [number, number][],
   projection: (lonLat: [number, number]) => [number, number] | null,
-  curveBend = 0.24,
   worldWidth?: number
-): string | null {
+): [number, number][] | null {
   const rawProjected = points
     .map((pt) => projection(pt))
     .filter((p): p is [number, number] => p !== null);
@@ -95,6 +94,46 @@ function buildProjectedCurve(
       projected = projected.map((p) => [p[0] + shift, p[1]]);
     }
   }
+  return projected;
+}
+
+/** Smooth Catmull-Rom cubic Bezier spline passing exactly through every [lon, lat] waypoint */
+function buildCatmullRomPath(
+  points: [number, number][],
+  projection: (lonLat: [number, number]) => [number, number] | null,
+  tension = 0.35,
+  worldWidth?: number
+): string | null {
+  const projected = unwrapProjectedPoints(points, projection, worldWidth);
+  if (!projected) return null;
+  if (projected.length === 2) {
+    return `M ${projected[0][0].toFixed(1)} ${projected[0][1].toFixed(1)} L ${projected[1][0].toFixed(1)} ${projected[1][1].toFixed(1)}`;
+  }
+
+  let d = `M ${projected[0][0].toFixed(1)} ${projected[0][1].toFixed(1)}`;
+  const t = tension;
+  for (let i = 0; i < projected.length - 1; i++) {
+    const p0 = i > 0 ? projected[i - 1] : projected[i];
+    const p1 = projected[i];
+    const p2 = projected[i + 1];
+    const p3 = i + 2 < projected.length ? projected[i + 2] : p2;
+    const cp1x = p1[0] + ((p2[0] - p0[0]) * t) / 3;
+    const cp1y = p1[1] + ((p2[1] - p0[1]) * t) / 3;
+    const cp2x = p2[0] - ((p3[0] - p1[0]) * t) / 3;
+    const cp2y = p2[1] - ((p3[1] - p1[1]) * t) / 3;
+    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+
+function buildProjectedCurve(
+  points: [number, number][],
+  projection: (lonLat: [number, number]) => [number, number] | null,
+  curveBend = 0.24,
+  worldWidth?: number
+): string | null {
+  const projected = unwrapProjectedPoints(points, projection, worldWidth);
+  if (!projected) return null;
 
   if (projected.length === 2) {
     const [p0, p1] = projected;
@@ -121,6 +160,34 @@ function buildProjectedCurve(
   const last = projected[projected.length - 1];
   d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
   return d;
+}
+
+function computePolygonBounds(
+  ring: [number, number][],
+  projection: (lonLat: [number, number]) => [number, number] | null
+): { d: string; bounds: [[number, number], [number, number]] } | null {
+  const pts = ring
+    .map((pt) => projection(pt))
+    .filter((p): p is [number, number] => p !== null);
+  if (pts.length < 3) return null;
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  for (const [x, y] of pts) {
+    if (x < x0) x0 = x;
+    if (y < y0) y0 = y;
+    if (x > x1) x1 = x;
+    if (y > y1) y1 = y;
+  }
+  const d =
+    `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)} ` +
+    pts
+      .slice(1)
+      .map((p) => `L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`)
+      .join(' ') +
+    ' Z';
+  return { d, bounds: [[x0, y0], [x1, y1]] };
 }
 
 function buildPolygonPath(
@@ -150,24 +217,77 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
   const rawFrame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Smooth continuous ease-in-out camera swoop & zoom across every map shot
-  const easeProgress =
+  // Constant-velocity continuous camera drift (zero dead-static start/end plateaus on long maps)
+  const linearProgress =
     typeof freezeProgress === 'number'
       ? freezeProgress
       : interpolate(rawFrame, [0, Math.max(2, durationInFrames - 1)], [0, 1], {
           extrapolateLeft: 'clamp',
           extrapolateRight: 'clamp',
-          easing: Easing.inOut(Easing.cubic),
         });
 
   const baseScale = config.scale ?? 1800;
   const zoomFrom = config.zoom_from ?? 1.0;
-  const zoomTo = config.zoom_to ?? 1.1;
-  const currentZoom = interpolate(easeProgress, [0, 1], [zoomFrom, zoomTo]);
-
+  const rawZoomTo = config.zoom_to ?? 1.055;
   const panDelta = config.pan_to ?? [0, 0];
-  const centerLon = config.center[0] + panDelta[0] * easeProgress;
-  const centerLat = config.center[1] + panDelta[1] * easeProgress;
+  // Enforce per-second minimum continuous drift on every AnimatedMapScene > 4s
+  const durSec = durationInFrames / Math.max(1, fps);
+  const minZoomDelta = Math.max(0.055, Math.min(0.22, durSec * 0.0045));
+  const zoomDir = rawZoomTo < zoomFrom ? -1 : 1;
+  const hasKeyframes = Boolean(
+    config.camera_keyframes && config.camera_keyframes.length >= 2
+  );
+  const zoomTo =
+    typeof freezeProgress !== 'number' &&
+    !hasKeyframes &&
+    durationInFrames > fps * 4 &&
+    Math.abs(rawZoomTo - zoomFrom) < minZoomDelta
+      ? zoomFrom + zoomDir * minZoomDelta
+      : rawZoomTo;
+
+  let currentZoom = interpolate(linearProgress, [0, 1], [zoomFrom, zoomTo]);
+  let effectiveScale = baseScale * currentZoom;
+  let centerLon = config.center[0] + panDelta[0] * linearProgress;
+  let centerLat = config.center[1] + panDelta[1] * linearProgress;
+
+  if (
+    typeof freezeProgress !== 'number' &&
+    config.camera_keyframes &&
+    config.camera_keyframes.length >= 2
+  ) {
+    const kfs = [...config.camera_keyframes].sort((a, b) => a.at_ms - b.at_ms);
+    const localMs = (rawFrame / Math.max(1, fps)) * 1000;
+    if (localMs <= kfs[0].at_ms) {
+      centerLon = kfs[0].center[0];
+      centerLat = kfs[0].center[1];
+      effectiveScale = (kfs[0].scale ?? baseScale) * (kfs[0].zoom ?? 1.0);
+    } else if (localMs >= kfs[kfs.length - 1].at_ms) {
+      const lastKf = kfs[kfs.length - 1];
+      centerLon = lastKf.center[0];
+      centerLat = lastKf.center[1];
+      effectiveScale = (lastKf.scale ?? baseScale) * (lastKf.zoom ?? 1.0);
+    } else {
+      for (let i = 0; i < kfs.length - 1; i++) {
+        const a = kfs[i];
+        const b = kfs[i + 1];
+        if (localMs >= a.at_ms && localMs <= b.at_ms) {
+          const linT = interpolate(localMs, [a.at_ms, Math.max(a.at_ms + 1, b.at_ms)], [0, 1], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          });
+          // Blend 75% linear + 25% sine so keyframed moves ease softly without stalling at endpoints
+          const t = 0.75 * linT + 0.25 * Easing.inOut(Easing.sin)(linT);
+          centerLon = interpolate(t, [0, 1], [a.center[0], b.center[0]]);
+          centerLat = interpolate(t, [0, 1], [a.center[1], b.center[1]]);
+          const sA = (a.scale ?? baseScale) * (a.zoom ?? 1.0);
+          const sB = (b.scale ?? baseScale) * (b.zoom ?? 1.0);
+          effectiveScale = interpolate(t, [0, 1], [sA, sB]);
+          break;
+        }
+      }
+    }
+    currentZoom = effectiveScale / Math.max(1, baseScale);
+  }
 
   const empireLookup = useMemo(() => {
     const map = new Map<
@@ -181,14 +301,15 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
         revealDurationMs: number;
       }
     >();
-    (config.empires ?? []).forEach((emp) => {
+    (config.empires ?? []).forEach((emp: EmpireFill) => {
+      const dMs = emp.reveal_ms ?? emp.delay_ms ?? 0;
       emp.countries.forEach((c) => {
         map.set(c.toLowerCase(), {
           color: emp.color,
           opacity: emp.opacity ?? 0.68,
           border: emp.border_color ?? '#EBF5FF',
-          delayMs: emp.delay_ms ?? 0,
-          revealMode: emp.reveal_mode ?? (emp.delay_ms ? 'radial' : 'fade'),
+          delayMs: dMs,
+          revealMode: emp.reveal_mode ?? (dMs > 0 ? 'radial' : 'fade'),
           revealDurationMs: emp.reveal_duration_ms ?? 800,
         });
       });
@@ -207,7 +328,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
   const { countryPaths, projection, reliefBounds } = useMemo(() => {
     const proj = geoMercator()
       .center([centerLon, centerLat])
-      .scale(baseScale * currentZoom)
+      .scale(effectiveScale)
       .translate([960, 540]);
 
     const pathGen = geoPath(proj);
@@ -237,49 +358,97 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
     };
 
     return { countryPaths: paths, projection: proj, reliefBounds: bounds };
-  }, [baseScale, currentZoom, centerLon, centerLat]);
+  }, [effectiveScale, centerLon, centerLat]);
 
   const hatchOffset = (rawFrame * 1.15) % 24;
   const reliefHref = staticFile(
     config.relief_plate ?? 'maps/world_relief_mercator.jpg'
   );
-  const worldWidth = 2 * Math.PI * baseScale * currentZoom;
+  const worldWidth = 2 * Math.PI * effectiveScale;
 
-  // Precompute active empire reveal clip geometry
-  const empireReveals = countryPaths
-    .map((c, idx) => {
-      const emp = empireLookup.get(c.name);
-      if (!emp) return null;
-      const dFrame = Math.round((emp.delayMs / 1000) * fps);
-      const durFrames = Math.max(6, Math.round((emp.revealDurationMs / 1000) * fps));
+  // Precompute active empire reveal clip geometry (both Natural Earth countries and custom land-clipped polygons)
+  const empireReveals = [
+    ...countryPaths
+      .map((c, idx) => {
+        const emp = empireLookup.get(c.name);
+        if (!emp) return null;
+        const dFrame = Math.round((emp.delayMs / 1000) * fps);
+        const durFrames = Math.max(6, Math.round((emp.revealDurationMs / 1000) * fps));
+        const prog = interpolate(rawFrame, [dFrame, dFrame + durFrames], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+          easing: Easing.out(Easing.cubic),
+        });
+        const [[x0, y0], [x1, y1]] = c.bounds;
+        const w = Math.max(1, x1 - x0);
+        const h = Math.max(1, y1 - y0);
+        return {
+          c,
+          emp,
+          prog,
+          clipId: `emp-wipe-${id}-${idx}`,
+          x0,
+          y0,
+          x1,
+          y1,
+          w,
+          h,
+          cx: (x0 + x1) / 2,
+          cy: (y0 + y1) / 2,
+          maxR: Math.hypot(w, h) * 0.62,
+        };
+      })
+      .filter((x): x is NonNullable<typeof x> => x !== null),
+    ...(config.empires ?? []).flatMap((empDef, eIdx) => {
+      const rings: [number, number][][] = [
+        ...(empDef.polygon ? [empDef.polygon] : []),
+        ...(empDef.polygons ?? []),
+      ];
+      if (rings.length === 0) return [];
+      const dMs = empDef.reveal_ms ?? empDef.delay_ms ?? 0;
+      const revealMode: EmpireRevealMode =
+        empDef.reveal_mode ?? (dMs > 0 ? 'radial' : 'fade');
+      const durMs = empDef.reveal_duration_ms ?? 800;
+      const dFrame = Math.round((dMs / 1000) * fps);
+      const durFrames = Math.max(6, Math.round((durMs / 1000) * fps));
       const prog = interpolate(rawFrame, [dFrame, dFrame + durFrames], [0, 1], {
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
         easing: Easing.out(Easing.cubic),
       });
-      const [[x0, y0], [x1, y1]] = c.bounds;
-      const w = Math.max(1, x1 - x0);
-      const h = Math.max(1, y1 - y0);
-      const cx = (x0 + x1) / 2;
-      const cy = (y0 + y1) / 2;
-      const maxR = Math.hypot(w, h) * 0.62;
-      return {
-        c,
-        emp,
-        prog,
-        clipId: `emp-wipe-${id}-${idx}`,
-        x0,
-        y0,
-        x1,
-        y1,
-        w,
-        h,
-        cx,
-        cy,
-        maxR,
-      };
-    })
-    .filter((x): x is NonNullable<typeof x> => x !== null);
+      return rings
+        .map((ring, rIdx) => {
+          const poly = computePolygonBounds(ring, projection);
+          if (!poly) return null;
+          const [[x0, y0], [x1, y1]] = poly.bounds;
+          const w = Math.max(1, x1 - x0);
+          const h = Math.max(1, y1 - y0);
+          return {
+            c: { key: `poly-${eIdx}-${rIdx}`, name: empDef.name.toLowerCase(), d: poly.d, bounds: poly.bounds },
+            emp: {
+              color: empDef.color,
+              opacity: empDef.opacity ?? 0.68,
+              border: empDef.border_color ?? '#EBF5FF',
+              delayMs: dMs,
+              revealMode,
+              revealDurationMs: durMs,
+            },
+            prog,
+            clipId: `emp-poly-${id}-${eIdx}-${rIdx}`,
+            x0,
+            y0,
+            x1,
+            y1,
+            w,
+            h,
+            cx: (x0 + x1) / 2,
+            cy: (y0 + y1) / 2,
+            maxR: Math.hypot(w, h) * 0.62,
+          };
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null);
+    }),
+  ];
 
   return (
     <AbsoluteFill
@@ -393,6 +562,42 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
               <clipPath key={clipId} id={clipId}>
                 <rect x={x0 - pad} y={y0 - pad} width={w + pad * 2} height={Math.max(0, (h + pad * 2) * prog)} />
               </clipPath>
+            );
+          })}
+
+          {/* Progressive strokeDashoffset reveal masks for dashed blockades / SOSUS lines */}
+          {(config.blockades ?? []).map((bk, idx) => {
+            const d =
+              bk.points.length >= 4
+                ? buildCatmullRomPath(bk.points, projection, 0.35, worldWidth)
+                : buildProjectedCurve(bk.points, projection, 0.24, worldWidth);
+            if (!d) return null;
+            const dMs = bk.reveal_ms ?? bk.delay_ms ?? 300;
+            const drawMs = bk.draw_duration_ms ?? 1000;
+            const dFrame = Math.round((dMs / 1000) * fps);
+            const prog = interpolate(
+              rawFrame,
+              [dFrame, dFrame + Math.max(6, Math.round((drawMs / 1000) * fps))],
+              [0, 1],
+              {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+                easing: Easing.out(Easing.cubic),
+              }
+            );
+            const ev = evolvePath(prog, d);
+            return (
+              <mask key={`bkmask-${idx}`} id={`blk-mask-${id}-${idx}`}>
+                <path
+                  d={d}
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth={22}
+                  strokeLinecap="round"
+                  strokeDasharray={ev.strokeDasharray}
+                  strokeDashoffset={ev.strokeDashoffset}
+                />
+              </mask>
             );
           })}
 
@@ -545,8 +750,8 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
           ))}
         </g>
 
-        {/* Crisp Bright Borders Around Active Empires (matched to wipe clip) */}
-        <g fill="none" strokeLinejoin="round">
+        {/* Crisp Bright Borders Around Active Empires (matched to wipe clip & land-clipped for custom polygons) */}
+        <g fill="none" strokeLinejoin="round" clipPath={`url(#land-clip-${id})`}>
           {empireReveals.map(({ c, emp, prog, clipId }) => {
             if (prog <= 0.01) return null;
             const useClip = emp.revealMode !== 'fade';
@@ -605,14 +810,20 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
           );
         })}
 
-        {/* Animated Bright Cyan Rivers */}
+        {/* Animated Bright Cyan Meandering Rivers (Catmull-Rom splines, strokeDashoffset draw-on) */}
         {(config.rivers ?? []).map((river, idx) => {
-          const d = buildProjectedCurve(river.points, projection, 0.14, worldWidth);
+          const d =
+            river.points.length >= 3
+              ? buildCatmullRomPath(river.points, projection, 0.38, worldWidth)
+              : buildProjectedCurve(river.points, projection, 0.14, worldWidth);
           if (!d) return null;
-          const delayFrames = Math.round(((river.delay_ms ?? 150) / 1000) * fps);
+          const dMs = river.reveal_ms ?? river.delay_ms ?? 150;
+          const drawMs = river.draw_duration_ms ?? 1000;
+          const delayFrames = Math.round((dMs / 1000) * fps);
+          const drawFrames = Math.max(6, Math.round((drawMs / 1000) * fps));
           const progress = interpolate(
             rawFrame,
-            [delayFrames, delayFrames + Math.round(fps * 1.1)],
+            [delayFrames, delayFrames + drawFrames],
             [0, 1],
             {
               extrapolateLeft: 'clamp',
@@ -620,16 +831,33 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
               easing: Easing.out(Easing.cubic),
             }
           );
+          if (progress <= 0.005) return null;
           const evolved = evolvePath(progress, d);
+          const coreW = river.width ?? 3.8;
+          const labelDelay = delayFrames + Math.round(drawFrames * 0.5);
+          const labelPop = spring({
+            frame: Math.max(0, rawFrame - labelDelay),
+            fps,
+            config: SPRING_V31,
+          });
+          const labelAnchor = (() => {
+            if (!river.label || rawFrame < labelDelay) return null;
+            if (river.label_pos) return projection(river.label_pos);
+            const len = getLength(d);
+            const mp = getPointAtLength(d, Math.max(0.01, len * 0.5));
+            return mp ? [mp.x, mp.y] : null;
+          })();
+          const [rlox, rloy] = river.label_offset ?? [0, -14];
           return (
             <g key={`river-${idx}`}>
               <path
                 d={d}
                 fill="none"
                 stroke={river.color ?? COLORS.riverCyan}
-                strokeWidth={(river.width ?? 4.2) + 6}
-                strokeOpacity={0.3}
+                strokeWidth={coreW + 5}
+                strokeOpacity={0.24}
                 strokeLinecap="round"
+                strokeLinejoin="round"
                 strokeDasharray={evolved.strokeDasharray}
                 strokeDashoffset={evolved.strokeDashoffset}
               />
@@ -637,63 +865,155 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
                 d={d}
                 fill="none"
                 stroke={river.color ?? COLORS.riverCyan}
-                strokeWidth={river.width ?? 4.2}
+                strokeWidth={coreW}
                 strokeLinecap="round"
+                strokeLinejoin="round"
                 strokeDasharray={evolved.strokeDasharray}
                 strokeDashoffset={evolved.strokeDashoffset}
               />
+              <path
+                d={d}
+                fill="none"
+                stroke="#BCEBFF"
+                strokeWidth={Math.max(1.1, coreW * 0.42)}
+                strokeOpacity={0.72}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray={evolved.strokeDasharray}
+                strokeDashoffset={evolved.strokeDashoffset}
+              />
+              {river.label && labelAnchor && (() => {
+                const halfW = river.label.length * 6.2;
+                const [rlx, rly] = clampLabelPos(
+                  labelAnchor[0] + rlox,
+                  labelAnchor[1] + rloy,
+                  halfW
+                );
+                const lOp = interpolate(rawFrame, [labelDelay, labelDelay + 8], [0, 1], {
+                  extrapolateLeft: 'clamp',
+                  extrapolateRight: 'clamp',
+                });
+                const lTy = interpolate(labelPop, [0, 1], [10, 0]);
+                return (
+                  <text
+                    x={rlx}
+                    y={rly + lTy}
+                    textAnchor="middle"
+                    fill={COLORS.parchment}
+                    fontFamily={FONTS.ui}
+                    fontWeight={700}
+                    fontSize={16}
+                    letterSpacing="0.1em"
+                    opacity={lOp}
+                    style={{
+                      paintOrder: 'stroke',
+                      stroke: COLORS.oceanBase,
+                      strokeWidth: 5.5,
+                    }}
+                  >
+                    {river.label.toUpperCase()}
+                  </text>
+                );
+              })()}
             </g>
           );
         })}
 
-        {/* Dashed Coastal Blockade Arcs */}
+        {/* Progressive Dashed Coastal Blockade Arcs / SOSUS Lines (masked strokeDashoffset draw-on) */}
         {(config.blockades ?? []).map((bk, idx) => {
-          const d = buildProjectedCurve(bk.points, projection, 0.24, worldWidth);
+          const d =
+            bk.points.length >= 4
+              ? buildCatmullRomPath(bk.points, projection, 0.35, worldWidth)
+              : buildProjectedCurve(bk.points, projection, 0.24, worldWidth);
           if (!d) return null;
-          const delayFrames = Math.round(((bk.delay_ms ?? 300) / 1000) * fps);
-          const op = interpolate(rawFrame, [delayFrames, delayFrames + 12], [0, 1], {
-            extrapolateLeft: 'clamp',
-            extrapolateRight: 'clamp',
-          });
-          const dashShift = -(rawFrame * 1.8);
-          return (
-            <g key={`blk-${idx}`} opacity={op}>
-              <path
-                d={d}
-                fill="none"
-                stroke={bk.color ?? COLORS.crimson}
-                strokeWidth={10}
-                strokeOpacity={0.24}
-                strokeDasharray="16 12"
-                strokeDashoffset={dashShift}
-                strokeLinecap="round"
-              />
-              <path
-                d={d}
-                fill="none"
-                stroke={bk.color ?? COLORS.crimson}
-                strokeWidth={5}
-                strokeDasharray="16 12"
-                strokeDashoffset={dashShift}
-                strokeLinecap="round"
-              />
-            </g>
-          );
-        })}
-
-        {/* Curved Bezier Campaign Arrows (0.7s ease-out draw) */}
-        {(config.arrows ?? []).map((arrow, idx) => {
-          const d = buildProjectedCurve(
-            arrow.points,
-            projection,
-            arrow.curve_bend ?? 0.24,
-            worldWidth
-          );
-          if (!d) return null;
-          const delayFrames = Math.round(((arrow.delay_ms ?? 250) / 1000) * fps);
+          const dMs = bk.reveal_ms ?? bk.delay_ms ?? 300;
+          const drawMs = bk.draw_duration_ms ?? 1000;
+          const delayFrames = Math.round((dMs / 1000) * fps);
+          if (rawFrame < delayFrames) return null;
           const progress = interpolate(
             rawFrame,
-            [delayFrames, delayFrames + Math.round(fps * 0.7)],
+            [delayFrames, delayFrames + Math.max(6, Math.round((drawMs / 1000) * fps))],
+            [0, 1],
+            {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+              easing: Easing.out(Easing.cubic),
+            }
+          );
+          if (progress <= 0.005) return null;
+          const dashShift = -(rawFrame * 1.6);
+          const midPt =
+            bk.label && progress > 0.55
+              ? getPointAtLength(d, Math.max(0.01, getLength(d) * 0.5))
+              : null;
+          const [blox, bloy] = bk.label_offset ?? [0, -24];
+          return (
+            <g key={`blk-${idx}`}>
+              <g mask={`url(#blk-mask-${id}-${idx})`}>
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={bk.color ?? COLORS.crimson}
+                  strokeWidth={10}
+                  strokeOpacity={0.24}
+                  strokeDasharray="16 12"
+                  strokeDashoffset={dashShift}
+                  strokeLinecap="round"
+                />
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={bk.color ?? COLORS.crimson}
+                  strokeWidth={5}
+                  strokeDasharray="16 12"
+                  strokeDashoffset={dashShift}
+                  strokeLinecap="round"
+                />
+              </g>
+              {bk.label && midPt && (() => {
+                const halfW = bk.label.length * 6.5;
+                const [blx, bly] = clampLabelPos(midPt.x + blox, midPt.y + bloy, halfW);
+                return (
+                  <text
+                    x={blx}
+                    y={bly}
+                    textAnchor="middle"
+                    fill={COLORS.parchment}
+                    fontFamily={FONTS.ui}
+                    fontWeight={700}
+                    fontSize={17}
+                    letterSpacing="0.1em"
+                    opacity={interpolate(progress, [0.55, 1], [0, 1])}
+                    style={{
+                      paintOrder: 'stroke',
+                      stroke: COLORS.oceanBase,
+                      strokeWidth: 5.5,
+                    }}
+                  >
+                    {bk.label.toUpperCase()}
+                  </text>
+                );
+              })()}
+            </g>
+          );
+        })}
+
+        {/* Curved Bezier / Multi-Waypoint Sea-Route Campaign Arrows (progressive strokeDashoffset draw) */}
+        {(config.arrows ?? []).map((arrow, idx) => {
+          const pts = arrow.waypoints ?? arrow.points;
+          const useSpline = Boolean(arrow.waypoints || arrow.smooth_spline || pts.length >= 4);
+          const d = useSpline
+            ? buildCatmullRomPath(pts, projection, 0.35, worldWidth)
+            : buildProjectedCurve(pts, projection, arrow.curve_bend ?? 0.24, worldWidth);
+          if (!d) return null;
+          const dMs = arrow.reveal_ms ?? arrow.delay_ms ?? 250;
+          const drawMs = arrow.draw_duration_ms ?? 850;
+          const delayFrames = Math.round((dMs / 1000) * fps);
+          if (rawFrame < delayFrames) return null;
+          const drawFrames = Math.max(6, Math.round((drawMs / 1000) * fps));
+          const progress = interpolate(
+            rawFrame,
+            [delayFrames, delayFrames + drawFrames],
             [0, 1],
             {
               extrapolateLeft: 'clamp',
@@ -709,7 +1029,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
           const tan = getTangentAtLength(d, Math.max(0.01, totalLen * progress));
           const angle = tan ? (Math.atan2(tan.y, tan.x) * 180) / Math.PI : 0;
           const color = arrow.color ?? COLORS.crimson;
-          const [lox, loy] = arrow.label_offset ?? [0, -28];
+          const [lox, loy] = arrow.label_offset ?? arrow.labelOffset ?? [0, -28];
 
           return (
             <g key={`arr-${idx}`}>
@@ -719,6 +1039,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
                 stroke={arrow.stroke_color ?? COLORS.white}
                 strokeWidth={10.5}
                 strokeLinecap="round"
+                strokeLinejoin="round"
                 strokeDasharray={evolved.strokeDasharray}
                 strokeDashoffset={evolved.strokeDashoffset}
                 opacity={0.86}
@@ -729,6 +1050,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
                 stroke={color}
                 strokeWidth={6}
                 strokeLinecap="round"
+                strokeLinejoin="round"
                 strokeDasharray={evolved.strokeDasharray}
                 strokeDashoffset={evolved.strokeDashoffset}
               />
@@ -741,7 +1063,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
                   transform={`translate(${tip.x.toFixed(1)}, ${tip.y.toFixed(1)}) rotate(${angle.toFixed(1)})`}
                 />
               )}
-              {arrow.label && mid && progress > 0.65 && (() => {
+              {arrow.label && mid && progress > 0.6 && (() => {
                 const halfW = arrow.label.length * 6.8;
                 const [alx, aly] = clampLabelPos(mid.x + lox, mid.y + loy, halfW);
                 return (
@@ -758,7 +1080,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
                       paintOrder: 'stroke',
                       stroke: COLORS.oceanBase,
                       strokeWidth: 6,
-                      opacity: interpolate(progress, [0.65, 1], [0, 1]),
+                      opacity: interpolate(progress, [0.6, 1], [0, 1]),
                     }}
                   >
                     {arrow.label.toUpperCase()}
@@ -848,7 +1170,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
           );
         })}
 
-        {/* Tilted Translucent Uppercase Territory Labels (clamped safely inside viewport) */}
+        {/* Tilted Translucent Uppercase Territory Labels (clamped safely inside viewport + label_offset) */}
         {(config.empires ?? []).map((emp, idx) => {
           if (!emp.label || !emp.label_pos) return null;
           const pt = projection(emp.label_pos);
@@ -856,18 +1178,25 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
           if (pt[0] < -260 || pt[0] > 2180 || pt[1] < -140 || pt[1] > 1220) {
             return null;
           }
+          const [elox, eloy] = emp.label_offset ?? [0, 0];
           const estHalfW = emp.label.length * 10.5;
-          const [lx, ly] = clampLabelPos(pt[0], pt[1], estHalfW, 24);
-          const dFrame = Math.round(((emp.delay_ms ?? 0) / 1000) * fps);
-          const lblOp = interpolate(rawFrame, [dFrame + 4, dFrame + 18], [0, 1], {
+          const [lx, ly] = clampLabelPos(pt[0] + elox, pt[1] + eloy, estHalfW, 24);
+          const dFrame = Math.round(((emp.reveal_ms ?? emp.delay_ms ?? 0) / 1000) * fps);
+          const lblSpring = spring({
+            frame: Math.max(0, rawFrame - (dFrame + 4)),
+            fps,
+            config: SPRING_V31,
+          });
+          const lblOp = interpolate(rawFrame, [dFrame + 4, dFrame + 16], [0, 1], {
             extrapolateLeft: 'clamp',
             extrapolateRight: 'clamp',
           });
+          const lblTy = interpolate(lblSpring, [0, 1], [14, 0]);
           return (
             <text
               key={`lbl-${idx}`}
               x={lx}
-              y={ly}
+              y={ly + lblTy}
               textAnchor="middle"
               fill="rgba(247, 240, 226, 0.94)"
               fontFamily={FONTS.display}
@@ -875,7 +1204,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
               fontSize={25}
               letterSpacing="0.18em"
               opacity={lblOp}
-              transform={`rotate(${emp.label_angle ?? -6}, ${lx}, ${ly})`}
+              transform={`rotate(${emp.label_angle ?? -6}, ${lx}, ${ly + lblTy})`}
               style={{
                 paintOrder: 'stroke',
                 stroke: 'rgba(13, 25, 43, 0.94)',
@@ -887,21 +1216,114 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
           );
         })}
 
-        {/* Pulsing Concentric White Radar Pings (respects delay_ms + clamps inside safe margins) */}
+        {/* Floating Map Annotations (regional labels, stat callouts, supply notes) */}
+        {(config.annotations ?? []).map((ann, idx) => {
+          const pt = projection([ann.lon, ann.lat]);
+          if (!pt) return null;
+          const dMs = ann.reveal_ms ?? ann.delay_ms ?? 0;
+          const dFrame = Math.round((dMs / 1000) * fps);
+          if (rawFrame < dFrame) return null;
+          const pop = spring({
+            frame: Math.max(0, rawFrame - dFrame),
+            fps,
+            config: SPRING_V31,
+          });
+          const op = interpolate(rawFrame, [dFrame, dFrame + 8], [0, 1], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          });
+          const ty = interpolate(pop, [0, 1], [14, 0]);
+          const sc = interpolate(pop, [0, 1], [0.88, 1.0]);
+          const [alox, aloy] = ann.label_offset ?? [0, 0];
+          const fs = ann.font_size ?? 20;
+          const halfW = ann.text.length * (fs * 0.34);
+          const [ax, ay] = clampLabelPos(pt[0] + alox, pt[1] + aloy, halfW);
+          const pillW = ann.pill ? Math.max(120, ann.text.length * (fs * 0.68) + 34) : 0;
+          const pillH = ann.pill ? (ann.subtext ? fs * 2 + 24 : fs + 20) : 0;
+          return (
+            <g
+              key={`ann-${idx}`}
+              opacity={op}
+              transform={`translate(${ax.toFixed(1)}, ${(ay + ty).toFixed(1)}) scale(${sc.toFixed(3)})`}
+            >
+              {ann.pill && (
+                <rect
+                  x={-pillW / 2}
+                  y={-fs - 4}
+                  width={pillW}
+                  height={pillH}
+                  rx={5}
+                  fill="rgba(13, 25, 43, 0.84)"
+                  stroke="rgba(201, 154, 59, 0.58)"
+                  strokeWidth={1.3}
+                />
+              )}
+              <text
+                x={0}
+                y={0}
+                textAnchor="middle"
+                fill={ann.color ?? COLORS.parchment}
+                fontFamily={FONTS.display}
+                fontWeight={700}
+                fontSize={fs}
+                letterSpacing="0.11em"
+                style={
+                  ann.pill
+                    ? undefined
+                    : {
+                        paintOrder: 'stroke',
+                        stroke: 'rgba(13, 25, 43, 0.94)',
+                        strokeWidth: 6.5,
+                      }
+                }
+              >
+                {ann.text.toUpperCase()}
+              </text>
+              {ann.subtext && (
+                <text
+                  x={0}
+                  y={fs + 4}
+                  textAnchor="middle"
+                  fill="rgba(247, 240, 226, 0.88)"
+                  fontFamily={FONTS.ui}
+                  fontWeight={700}
+                  fontSize={Math.max(14, fs - 5)}
+                  letterSpacing="0.06em"
+                  style={{
+                    paintOrder: 'stroke',
+                    stroke: 'rgba(13, 25, 43, 0.92)',
+                    strokeWidth: 5,
+                  }}
+                >
+                  {ann.subtext.toUpperCase()}
+                </text>
+              )}
+            </g>
+          );
+        })}
+
+        {/* Pulsing Concentric White Radar Pings (SPRING_V31 entrance, label_offset/labelOffset) */}
         {(config.radar_pings ?? []).map((ping, idx) => {
           const pt = projection([ping.lon, ping.lat]);
           if (!pt) return null;
-          const dFrame = Math.round(((ping.delay_ms ?? 0) / 1000) * fps);
+          const dFrame = Math.round(((ping.reveal_ms ?? ping.delay_ms ?? 0) / 1000) * fps);
           if (rawFrame < dFrame) return null;
+          const localF = Math.max(0, rawFrame - dFrame);
+          const pop = spring({
+            frame: localF,
+            fps,
+            config: SPRING_V31,
+          });
           const fadeOp = interpolate(rawFrame, [dFrame, dFrame + 6], [0, 1], {
             extrapolateLeft: 'clamp',
             extrapolateRight: 'clamp',
           });
+          const pinScale = interpolate(pop, [0, 1], [0.88, 1.0]);
+          const pinTy = interpolate(pop, [0, 1], [14, 0]);
           const color = ping.color ?? COLORS.white;
-          const localF = Math.max(0, rawFrame - dFrame);
           const cycleA = ((localF + idx * 11) % 45) / 45;
           const cycleB = ((localF + idx * 11 + 22) % 45) / 45;
-          let [lox, loy] = ping.label_offset ?? [16, 7];
+          let [lox, loy] = ping.label_offset ?? ping.labelOffset ?? [16, 7];
           const labelW = (ping.label?.length ?? 0) * 13;
           const anchorEnd = lox < 0;
           const absRight = anchorEnd ? pt[0] + lox : pt[0] + lox + labelW;
@@ -920,7 +1342,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
             <g
               key={`ping-${idx}`}
               opacity={fadeOp}
-              transform={`translate(${pt[0].toFixed(1)}, ${pt[1].toFixed(1)})`}
+              transform={`translate(${pt[0].toFixed(1)}, ${(pt[1] + pinTy).toFixed(1)}) scale(${pinScale.toFixed(3)})`}
             >
               <circle
                 r={interpolate(cycleA, [0, 1], [8, 54])}
@@ -1115,27 +1537,60 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
           );
         })}
 
-        {/* Bold Crimson X Cancel Stamps */}
+        {/* Bold Crimson X Cancel Stamps (SPRING_V31 + optional offset dark halo pill label) */}
         {(config.cancel_stamps ?? []).map((cs, idx) => {
           const pt = projection([cs.lon, cs.lat]);
           if (!pt) return null;
-          const dFrame = Math.round(((cs.delay_ms ?? 600) / 1000) * fps);
+          const dFrame = Math.round(((cs.reveal_ms ?? cs.delay_ms ?? 600) / 1000) * fps);
           if (rawFrame < dFrame) return null;
+          const localF = Math.max(0, rawFrame - dFrame);
           const slam = spring({
-            frame: rawFrame - dFrame,
+            frame: localF,
             fps,
-            config: { damping: 11, stiffness: 250, mass: 0.6 },
+            config: SPRING_V31,
           });
-          const s = (cs.size ?? 44) * interpolate(slam, [0, 0.55, 1], [1.6, 0.94, 1]);
+          const op = interpolate(localF, [0, 5], [0, 1], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          });
+          const s = (cs.size ?? 44) * interpolate(slam, [0, 1], [0.88, 1.0]);
+          const ty = interpolate(slam, [0, 1], [14, 0]);
+          const [clox, cloy] = cs.label_offset ?? cs.labelOffset ?? [0, -(s + 26)];
+          const pillW = cs.label ? Math.max(96, cs.label.length * 11.5 + 24) : 0;
           return (
-            <g
-              key={`cancel-${idx}`}
-              transform={`translate(${pt[0].toFixed(1)}, ${pt[1].toFixed(1)}) rotate(-6)`}
-            >
-              <line x1={-s} y1={-s} x2={s} y2={s} stroke={COLORS.parchment} strokeWidth={16} strokeLinecap="round" opacity={0.84} />
-              <line x1={s} y1={-s} x2={-s} y2={s} stroke={COLORS.parchment} strokeWidth={16} strokeLinecap="round" opacity={0.84} />
-              <line x1={-s} y1={-s} x2={s} y2={s} stroke={COLORS.crimson} strokeWidth={11} strokeLinecap="round" />
-              <line x1={s} y1={-s} x2={-s} y2={s} stroke={COLORS.crimson} strokeWidth={11} strokeLinecap="round" />
+            <g key={`cancel-${idx}`} opacity={op} transform={`translate(${pt[0].toFixed(1)}, ${(pt[1] + ty).toFixed(1)})`}>
+              <g transform="rotate(-6)">
+                <line x1={-s} y1={-s} x2={s} y2={s} stroke={COLORS.parchment} strokeWidth={16} strokeLinecap="round" opacity={0.84} />
+                <line x1={s} y1={-s} x2={-s} y2={s} stroke={COLORS.parchment} strokeWidth={16} strokeLinecap="round" opacity={0.84} />
+                <line x1={-s} y1={-s} x2={s} y2={s} stroke={COLORS.crimson} strokeWidth={11} strokeLinecap="round" />
+                <line x1={s} y1={-s} x2={-s} y2={s} stroke={COLORS.crimson} strokeWidth={11} strokeLinecap="round" />
+              </g>
+              {cs.label && (
+                <g transform={`translate(${clox}, ${cloy})`}>
+                  <rect
+                    x={-pillW / 2}
+                    y={-15}
+                    width={pillW}
+                    height={30}
+                    rx={4}
+                    fill="rgba(13, 25, 43, 0.88)"
+                    stroke={COLORS.brass}
+                    strokeWidth={1.2}
+                  />
+                  <text
+                    x={0}
+                    y={5}
+                    textAnchor="middle"
+                    fill={COLORS.parchment}
+                    fontFamily={FONTS.ui}
+                    fontWeight={700}
+                    fontSize={16}
+                    letterSpacing="0.08em"
+                  >
+                    {cs.label.toUpperCase()}
+                  </text>
+                </g>
+              )}
             </g>
           );
         })}

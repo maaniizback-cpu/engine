@@ -8,7 +8,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { COLORS, FONTS } from '../styles/theme';
+import { COLORS, FONTS, SPRING_V31 } from '../styles/theme';
 import { SplitContrastConfig, SplitContrastPanel } from '../types';
 
 interface SplitContrastProps {
@@ -23,16 +23,22 @@ const PanelView: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
+  const resolvedDelay =
+    typeof panel.panel_delay_ms === 'number'
+      ? Math.round((panel.panel_delay_ms / 1000) * fps)
+      : delayFrames;
+
   const enter = spring({
-    frame: Math.max(0, frame - delayFrames),
+    frame: Math.max(0, frame - resolvedDelay),
     fps,
-    config: { damping: 16, stiffness: 150, mass: 0.75 },
+    config: SPRING_V31,
   });
 
   const accent =
     panel.accent ?? (side === 'left' ? COLORS.rivalB : COLORS.crimson);
-  const tx = interpolate(enter, [0, 1], [side === 'left' ? -44 : 44, 0]);
-  const op = interpolate(frame, [delayFrames, delayFrames + 8], [0, 1], {
+  const ty = interpolate(enter, [0, 1], [14, 0]);
+  const scale = interpolate(enter, [0, 1], [0.96, 1.0]);
+  const op = interpolate(frame, [resolvedDelay, resolvedDelay + 8], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -54,7 +60,7 @@ const PanelView: React.FC<{
         padding: '130px 76px 110px 76px',
         boxSizing: 'border-box',
         opacity: op,
-        transform: `translateX(${tx.toFixed(1)}px)`,
+        transform: `translateY(${ty.toFixed(1)}px) scale(${scale.toFixed(3)})`,
       }}
     >
       <div
@@ -126,17 +132,22 @@ const PanelView: React.FC<{
       {panel.bullets && panel.bullets.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {panel.bullets.map((b, i) => {
-            const bulletDelay = delayFrames + 12 + i * 18;
+            const customMs = panel.bullet_delays_ms?.[i];
+            const bulletDelay =
+              typeof customMs === 'number'
+                ? Math.round((customMs / 1000) * fps)
+                : resolvedDelay + 12 + i * 18;
             const bEnter = spring({
               frame: Math.max(0, frame - bulletDelay),
               fps,
-              config: { damping: 16, stiffness: 170, mass: 0.7 },
+              config: SPRING_V31,
             });
             const bOp = interpolate(frame, [bulletDelay, bulletDelay + 8], [0, 1], {
               extrapolateLeft: 'clamp',
               extrapolateRight: 'clamp',
             });
-            const bTx = interpolate(bEnter, [0, 1], [side === 'left' ? -22 : 22, 0]);
+            const bTy = interpolate(bEnter, [0, 1], [14, 0]);
+            const bScale = interpolate(bEnter, [0, 1], [0.88, 1.0]);
             return (
               <div
                 key={i}
@@ -149,7 +160,8 @@ const PanelView: React.FC<{
                   color: COLORS.white,
                   lineHeight: 1.35,
                   opacity: bOp,
-                  transform: `translateX(${bTx.toFixed(1)}px)`,
+                  transform: `translateY(${bTy.toFixed(1)}px) scale(${bScale.toFixed(3)})`,
+                  transformOrigin: 'left center',
                 }}
               >
                 <span

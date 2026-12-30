@@ -11,7 +11,7 @@ import {
 } from 'remotion';
 import { evolvePath } from '@remotion/paths';
 import { AnimatedMapScene } from './AnimatedMapScene';
-import { COLORS, FONTS } from '../styles/theme';
+import { COLORS, FONTS, SPRING_V31 } from '../styles/theme';
 import {
   KineticLine,
   RobCutawayConfig,
@@ -32,9 +32,10 @@ interface RobHostOverlayProps {
   durationInFrames: number;
   /** Frames of incoming TransitionSeries overlap — Rob stays hidden until this finishes */
   robEnterFrame?: number;
-  /** Frame when outgoing TransitionSeries overlap begins — Rob finishes 0.12s clean exit BEFORE this */
+  /** Frame when outgoing TransitionSeries overlap begins — Rob finishes 0.15s clean exit BEFORE this */
   robExitFrame?: number;
   rmsData?: VoRmsData | null;
+  speechEndMs?: number;
 }
 
 const resolveCutawayPose = (
@@ -43,11 +44,15 @@ const resolveCutawayPose = (
   sceneStartFrame: number,
   frame: number,
   fps: number
-): RobPoseName => {
-  if (!cues || cues.length === 0) return basePose;
+): { pose: RobPoseName; prevPose: RobPoseName | null; framesSinceChange: number } => {
+  if (!cues || cues.length === 0) {
+    return { pose: basePose, prevPose: null, framesSinceChange: 999 };
+  }
   const sceneStartMs = (sceneStartFrame / Math.max(1, fps)) * 1000;
   const localMs = (frame / Math.max(1, fps)) * 1000;
   let active = basePose;
+  let prev: RobPoseName | null = null;
+  let changeLocalMs = 0;
   const sorted = [...cues]
     .map((c) => ({
       pose: c.pose,
@@ -58,9 +63,20 @@ const resolveCutawayPose = (
     }))
     .sort((a, b) => a.local - b.local);
   for (const cue of sorted) {
-    if (localMs >= cue.local) active = cue.pose;
+    if (localMs >= cue.local) {
+      if (cue.pose !== active) {
+        prev = active;
+        changeLocalMs = cue.local;
+      }
+      active = cue.pose;
+    }
   }
-  return active;
+  const changeFrame = Math.round((changeLocalMs / 1000) * fps);
+  return {
+    pose: active,
+    prevPose: prev,
+    framesSinceChange: prev ? Math.max(0, frame - changeFrame) : 999,
+  };
 };
 
 export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
@@ -71,6 +87,7 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
   robEnterFrame,
   robExitFrame,
   rmsData,
+  speechEndMs,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -78,10 +95,10 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
   const exitEnd = Math.min(durationInFrames, robExitFrame ?? durationInFrames);
 
   const globalFrame = sceneStartFrame + frame;
-  const mouthOpen = isMouthOpenAtFrame(rmsData, globalFrame, fps);
+  const mouthOpen = isMouthOpenAtFrame(rmsData, globalFrame, fps, speechEndMs);
   const basePose =
     config.pose ?? (config.side === 'right' ? 'pointing_left' : 'pointing_right');
-  const activePose = resolveCutawayPose(
+  const { pose: activePose, prevPose, framesSinceChange } = resolveCutawayPose(
     basePose,
     config.pose_cues,
     sceneStartFrame,
@@ -89,31 +106,52 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
     fps
   );
   const poseFile = resolveRobPoseFile(activePose, mouthOpen);
+  const prevPoseFile = prevPose ? resolveRobPoseFile(prevPose, mouthOpen) : null;
+  const isCrossfading = Boolean(prevPoseFile && prevPose !== activePose && framesSinceChange < 6);
+  const poseFadeT = isCrossfading
+    ? interpolate(framesSinceChange, [0, 6], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: Easing.out(Easing.cubic),
+      })
+    : 1;
+  const poseBounceY =
+    prevPose && framesSinceChange < 6
+      ? interpolate(framesSinceChange, [0, 6], [4, 0], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+          easing: Easing.out(Easing.cubic),
+        })
+      : 0;
   const dualMouth = isDualMouthPose(activePose);
 
-  // 0.35s slide-in overshoot spring starting cleanly after incoming transition completes
+  // Standardized V3.1 slide-in spring starting cleanly after incoming transition completes
   const slideSpring = spring({
     frame: Math.max(0, frame - enterStart),
     fps,
-    config: { damping: 14, stiffness: 170, mass: 0.7 },
+    config: SPRING_V31,
   });
-  const enterOp = interpolate(frame, [enterStart, enterStart + 4], [0, 1], {
+  const enterOp = interpolate(frame, [enterStart, enterStart + 5], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+  // Synchronized 0.15s (5-frame) exit fade for BOTH Rob and text/props before outgoing transition
   const exitOp = interpolate(
     frame,
-    [Math.max(enterStart + 4, exitEnd - 4), Math.max(enterStart + 5, exitEnd)],
+    [Math.max(enterStart + 5, exitEnd - 5), Math.max(enterStart + 6, exitEnd)],
     [1, 0],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
   );
   const robOpacity = enterOp * exitOp;
+  const contentExitOp = exitOp;
   const isLeft = config.side === 'left';
   const isCenter = config.side === 'center';
   const robSlideX = isCenter
     ? 0
-    : interpolate(slideSpring, [0, 1], [isLeft ? -320 : 320, 0]);
-  const robSlideY = isCenter ? interpolate(slideSpring, [0, 1], [160, 0]) : 0;
+    : interpolate(slideSpring, [0, 1], [isLeft ? -260 : 260, 0]) +
+      (1 - exitOp) * (isLeft ? -24 : 24);
+  const robSlideY =
+    (isCenter ? interpolate(slideSpring, [0, 1], [120, 0]) : 0) + poseBounceY;
 
   // 1.5% idle breathing pulse + gentle speech bounce for single-sprite poses
   const breath = 1 + Math.sin((frame / fps) * Math.PI * 1.15) * 0.015;
@@ -217,6 +255,7 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
           justifyContent: 'center',
           alignItems: isCenter ? 'center' : 'flex-start',
           textAlign: isCenter ? 'center' : 'left',
+          opacity: contentExitOp,
           zIndex: 15,
         }}
       >
@@ -240,7 +279,7 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
               const pop = spring({
                 frame: Math.max(0, frame - dFrame),
                 fps,
-                config: { damping: 12, stiffness: 195, mass: 0.7 },
+                config: SPRING_V31,
               });
               const op = interpolate(frame, [dFrame, dFrame + 7], [0, 1], {
                 extrapolateLeft: 'clamp',
@@ -256,11 +295,11 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
                   style={{
                     opacity: op,
                     transform: `translateY(${(
-                      interpolate(pop, [0, 1], [26, 0]) + bob
+                      interpolate(pop, [0, 1], [14, 0]) + bob
                     ).toFixed(1)}px) rotate(${tilt}deg) scale(${interpolate(
                       pop,
                       [0, 1],
-                      [0.62, 1]
+                      [0.88, 1]
                     ).toFixed(3)})`,
                     display: 'flex',
                     flexDirection: 'column',
@@ -290,7 +329,7 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
               const pop = spring({
                 frame: Math.max(0, frame - dFrame),
                 fps,
-                config: { damping: 14, stiffness: 175, mass: 0.7 },
+                config: SPRING_V31,
               });
               const op = interpolate(frame, [dFrame, dFrame + 7], [0, 1], {
                 extrapolateLeft: 'clamp',
@@ -300,10 +339,10 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
                 <div
                   style={{
                     opacity: op,
-                    transform: `rotate(${p.tilt_deg ?? -1.8}deg) scale(${interpolate(
+                    transform: `translateY(${interpolate(pop, [0, 1], [14, 0]).toFixed(1)}px) rotate(${p.tilt_deg ?? -1.8}deg) scale(${interpolate(
                       pop,
                       [0, 1],
-                      [0.78, 1]
+                      [0.88, 1]
                     ).toFixed(3)})`,
                     backgroundColor: COLORS.museumMat,
                     padding: '12px 12px 16px 12px',
@@ -392,14 +431,14 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
                     const wSpring = spring({
                       frame: Math.max(0, frame - wf),
                       fps,
-                      config: { damping: 14, stiffness: 220, mass: 0.6 },
+                      config: SPRING_V31,
                     });
                     const wOp = interpolate(frame, [wf, wf + 5], [0, 1], {
                       extrapolateLeft: 'clamp',
                       extrapolateRight: 'clamp',
                     });
-                    const wY = interpolate(wSpring, [0, 1], [22, 0]);
-                    const wScale = interpolate(wSpring, [0, 1], [0.9, 1]);
+                    const wY = interpolate(wSpring, [0, 1], [14, 0]);
+                    const wScale = interpolate(wSpring, [0, 1], [0.88, 1]);
 
                     return (
                       <span
@@ -492,13 +531,32 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
             pointerEvents: 'none',
           }}
         />
+        {isCrossfading && prevPoseFile && (
+          <Img
+            src={staticFile(prevPoseFile)}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              display: 'block',
+              opacity: 1 - poseFadeT,
+              filter:
+                'drop-shadow(0 0 2px rgba(247, 240, 226, 0.5)) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.62))',
+            }}
+          />
+        )}
         <Img
           src={staticFile(poseFile)}
           style={{
+            position: isCrossfading ? 'absolute' : 'relative',
+            inset: isCrossfading ? 0 : undefined,
             width: '100%',
             height: '100%',
             objectFit: 'contain',
             display: 'block',
+            opacity: isCrossfading ? poseFadeT : 1,
             // Subtle warm-ivory rim keeps dark stick-figure ink crisp over blurred map
             filter:
               'drop-shadow(0 0 2px rgba(247, 240, 226, 0.5)) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.62))',

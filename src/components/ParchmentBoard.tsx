@@ -10,7 +10,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { evolvePath } from '@remotion/paths';
-import { COLORS, FONTS } from '../styles/theme';
+import { COLORS, FONTS, SPRING_V31 } from '../styles/theme';
 import {
   BoardFlag,
   BoardPropItem,
@@ -32,9 +32,10 @@ interface ParchmentBoardProps {
   durationInFrames: number;
   /** Frames of incoming TransitionSeries overlap — Rob stays hidden until this finishes */
   robEnterFrame?: number;
-  /** Frame when outgoing TransitionSeries overlap begins — Rob finishes 0.12s clean exit BEFORE this */
+  /** Frame when outgoing TransitionSeries overlap begins — Rob finishes 0.15s clean exit BEFORE this */
   robExitFrame?: number;
   rmsData?: VoRmsData | null;
+  speechEndMs?: number;
 }
 
 const resolveActivePose = (
@@ -44,9 +45,9 @@ const resolveActivePose = (
   localMs: number,
   fps: number,
   currentFrame: number
-): { pose: RobPoseName; framesSinceChange: number } => {
+): { pose: RobPoseName; prevPose: RobPoseName | null; framesSinceChange: number } => {
   if (!cues || cues.length === 0) {
-    return { pose: basePose, framesSinceChange: 999 };
+    return { pose: basePose, prevPose: null, framesSinceChange: 999 };
   }
   const normalized = cues
     .map((c) => {
@@ -59,17 +60,22 @@ const resolveActivePose = (
     .sort((a, b) => a.triggerLocalMs - b.triggerLocalMs);
 
   let activePose = basePose;
+  let prevPose: RobPoseName | null = null;
   let changeLocalMs = 0;
   for (const cue of normalized) {
     if (localMs >= cue.triggerLocalMs) {
+      if (cue.pose !== activePose) {
+        prevPose = activePose;
+        changeLocalMs = cue.triggerLocalMs;
+      }
       activePose = cue.pose;
-      changeLocalMs = cue.triggerLocalMs;
     }
   }
   const changeFrame = Math.round((changeLocalMs / 1000) * fps);
   return {
     pose: activePose,
-    framesSinceChange: Math.max(0, currentFrame - changeFrame),
+    prevPose,
+    framesSinceChange: prevPose ? Math.max(0, currentFrame - changeFrame) : 999,
   };
 };
 
@@ -152,6 +158,7 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
   robEnterFrame,
   robExitFrame,
   rmsData,
+  speechEndMs,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -167,10 +174,10 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
   const hasRob = robSide !== 'none';
   const globalFrame = sceneStartFrame + frame;
   const localMs = (frame / Math.max(1, fps)) * 1000;
-  const mouthOpen = isMouthOpenAtFrame(rmsData, globalFrame, fps);
+  const mouthOpen = isMouthOpenAtFrame(rmsData, globalFrame, fps, speechEndMs);
   const basePose =
     config.rob_pose ?? (robSide === 'left' ? 'pointing_right' : 'pointing_left');
-  const { pose: robPose, framesSinceChange } = resolveActivePose(
+  const { pose: robPose, prevPose: prevRobPose, framesSinceChange } = resolveActivePose(
     basePose,
     config.rob_pose_cues,
     sceneStartMs,
@@ -179,21 +186,31 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
     frame
   );
   const poseFile = resolveRobPoseFile(robPose, mouthOpen);
-  const breath = 1 + Math.sin((frame / fps) * Math.PI * 1.15) * 0.015;
-  const speechBounce = !isDualMouthPose(robPose) && mouthOpen ? 1.008 : 1.0;
-  const swapPop =
-    framesSinceChange < 8
-      ? interpolate(framesSinceChange, [0, 4, 8], [0.985, 1.008, 1.0], {
+  const prevPoseFile = prevRobPose ? resolveRobPoseFile(prevRobPose, mouthOpen) : null;
+  const isCrossfading = Boolean(prevPoseFile && prevRobPose !== robPose && framesSinceChange < 6);
+  const poseFadeT = isCrossfading
+    ? interpolate(framesSinceChange, [0, 6], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: Easing.out(Easing.cubic),
+      })
+    : 1;
+  const poseBounceY =
+    prevRobPose && framesSinceChange < 6
+      ? interpolate(framesSinceChange, [0, 6], [4, 0], {
           extrapolateLeft: 'clamp',
           extrapolateRight: 'clamp',
+          easing: Easing.out(Easing.cubic),
         })
-      : 1.0;
+      : 0;
+  const breath = 1 + Math.sin((frame / fps) * Math.PI * 1.15) * 0.015;
+  const speechBounce = !isDualMouthPose(robPose) && mouthOpen ? 1.008 : 1.0;
 
-  // Slide-in spring for Rob starting cleanly after incoming transition completes
+  // Standardized V3.1 slide-in spring for Rob
   const robSlide = spring({
     frame: Math.max(0, frame - enterStart),
     fps,
-    config: { damping: 14, stiffness: 165, mass: 0.7 },
+    config: SPRING_V31,
   });
   const robSlideX = interpolate(
     robSlide,
@@ -239,19 +256,20 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
   const contentLeft = hasRob && robSide === 'left' ? 610 : 72;
   const contentRight = hasRob && robSide === 'right' ? 660 : 72;
   const exitEnd = Math.min(durationInFrames, robExitFrame ?? durationInFrames);
-  const enterOp = interpolate(frame, [enterStart, enterStart + 4], [0, 1], {
+  const enterOp = interpolate(frame, [enterStart, enterStart + 5], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+  // Synchronized 0.15s (5f) exit fade for both Rob and board content
   const exitOp = interpolate(
     frame,
-    [Math.max(enterStart + 4, exitEnd - 4), Math.max(enterStart + 5, exitEnd)],
+    [Math.max(enterStart + 5, exitEnd - 5), Math.max(enterStart + 6, exitEnd)],
     [1, 0],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
   );
   const robOpacity = enterOp * exitOp;
 
-  // Compute trigger frames per item for connector ink strokes
+  // Compute trigger frames per item for connector ink strokes & dynamic center-alignment
   const itemTriggerFrames = items.map((item, idx) => {
     const localDelayMs =
       typeof item.trigger_ms === 'number'
@@ -260,7 +278,17 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
     return Math.round((localDelayMs / 1000) * fps);
   });
 
-  // Hand-drawn connector arcs for 2x2 grid or 2/3-item horizontal rows (inside SVG viewBox 0 0 1200 660)
+  // Balanced fixed horizontal slot positions (%) for 2- and 3-item rows so upcoming slots
+  // show subtle antique-brass placeholder medallions instead of an awkward empty void
+  const isDynamicRow = !isFourGrid && (items.length === 2 || items.length === 3);
+  const dynamicXPcts =
+    items.length === 2
+      ? [28, 72]
+      : items.length === 3
+        ? [17, 50, 83]
+        : items.map((_, i) => ((i + 0.5) / Math.max(1, items.length)) * 100);
+
+  // Hand-drawn connector arcs for 2x2 grid or balanced 2/3-item horizontal rows
   const connectorArcs = isFourGrid
     ? [
         { d: 'M 470 148 Q 600 96 715 148', tip: [715, 148], angle: 24, fromIdx: 0, toIdx: 1 },
@@ -268,14 +296,33 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
         { d: 'M 470 492 Q 600 540 715 492', tip: [715, 492], angle: -24, fromIdx: 2, toIdx: 3 },
       ]
     : items.length === 3
-      ? [
-          { d: 'M 332 238 Q 410 184 488 238', tip: [488, 238], angle: 28, fromIdx: 0, toIdx: 1 },
-          { d: 'M 712 238 Q 790 184 868 238', tip: [868, 238], angle: 28, fromIdx: 1, toIdx: 2 },
-        ]
+      ? [0, 1].map((i) => {
+          const xA = (dynamicXPcts[i] / 100) * 1200 + 132;
+          const xB = (dynamicXPcts[i + 1] / 100) * 1200 - 132;
+          const mx = (xA + xB) / 2;
+          return {
+            d: `M ${xA.toFixed(1)} 238 Q ${mx.toFixed(1)} 188 ${xB.toFixed(1)} 238`,
+            tip: [xB, 238],
+            angle: 26,
+            fromIdx: i,
+            toIdx: i + 1,
+          };
+        })
       : items.length === 2
-        ? [
-            { d: 'M 455 248 Q 600 184 745 248', tip: [745, 248], angle: 24, fromIdx: 0, toIdx: 1 },
-          ]
+        ? (() => {
+            const xA = (dynamicXPcts[0] / 100) * 1200 + 152;
+            const xB = (dynamicXPcts[1] / 100) * 1200 - 152;
+            const mx = (xA + xB) / 2;
+            return [
+              {
+                d: `M ${xA.toFixed(1)} 248 Q ${mx.toFixed(1)} 188 ${xB.toFixed(1)} 248`,
+                tip: [xB, 248],
+                angle: 24,
+                fromIdx: 0,
+                toIdx: 1,
+              },
+            ];
+          })()
         : [];
 
   return (
@@ -442,6 +489,7 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
+          opacity: exitOp,
           zIndex: 14,
         }}
       >
@@ -580,28 +628,36 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
               position: 'relative',
               zIndex: 2,
               width: '100%',
-              display: isFourGrid ? 'grid' : 'flex',
+              height: isDynamicRow ? 540 : undefined,
+              display: isDynamicRow ? 'block' : isFourGrid ? 'grid' : 'flex',
               gridTemplateColumns: isFourGrid ? '1fr 1fr' : undefined,
               columnGap: isFourGrid ? 58 : 48,
               rowGap: isFourGrid ? 28 : 24,
               justifyContent: isFourGrid ? 'center' : 'space-around',
               alignItems: isFourGrid ? 'start' : 'center',
-              padding: '0 10px',
+              padding: isDynamicRow ? 0 : '0 10px',
             }}
           >
             {items.map((item, idx) => {
               const dFrame = itemTriggerFrames[idx];
+              const placeholderOp =
+                isDynamicRow && frame < dFrame + 6
+                  ? interpolate(frame, [dFrame - 2, dFrame + 6], [isDark ? 0.24 : 0.30, 0], {
+                      extrapolateLeft: 'clamp',
+                      extrapolateRight: 'clamp',
+                    })
+                  : 0;
               const pop = spring({
                 frame: Math.max(0, frame - dFrame),
                 fps,
-                config: { damping: 12, stiffness: 205, mass: 0.7 },
+                config: SPRING_V31,
               });
               const op = interpolate(frame, [dFrame, dFrame + 7], [0, 1], {
                 extrapolateLeft: 'clamp',
                 extrapolateRight: 'clamp',
               });
-              const scale = interpolate(pop, [0, 1], [0.58, 1]);
-              const ty = interpolate(pop, [0, 1], [28, 0]);
+              const scale = interpolate(pop, [0, 1], [0.88, 1]);
+              const ty = interpolate(pop, [0, 1], [14, 0]);
               const propSize = Math.max(
                 190,
                 Math.min(220, item.size ?? (isFourGrid ? 196 : 208))
@@ -621,18 +677,87 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
               const accent = item.accent_color ?? accentDefault;
 
               return (
-                <div
-                  key={idx}
-                  style={{
-                    opacity: op,
-                    transform: `translateY(${(ty + idleBob).toFixed(1)}px) scale(${scale.toFixed(3)})`,
-                    transformOrigin: 'center center',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    textAlign: 'center',
-                  }}
-                >
+                <React.Fragment key={idx}>
+                  {/* Subtle antique-brass dashed placeholder medallion until slot reveals (zero empty void) */}
+                  {placeholderOp > 0.01 && (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        left: `${dynamicXPcts[idx].toFixed(2)}%`,
+                        top: '50%',
+                        width: 240,
+                        transform: 'translate(-50%, -50%)',
+                        opacity: placeholderOp,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        pointerEvents: 'none',
+                      }}
+                    >
+                      <svg width={156} height={156} viewBox="0 0 156 156">
+                        <circle
+                          cx={78}
+                          cy={78}
+                          r={68}
+                          fill="none"
+                          stroke={isDark ? COLORS.brass : '#6E5839'}
+                          strokeWidth={2}
+                          strokeDasharray="8 10"
+                        />
+                        <circle
+                          cx={78}
+                          cy={78}
+                          r={52}
+                          fill="none"
+                          stroke={isDark ? 'rgba(247,240,226,0.35)' : 'rgba(60,47,33,0.28)'}
+                          strokeWidth={1.2}
+                        />
+                        <text
+                          x={78}
+                          y={87}
+                          textAnchor="middle"
+                          fill={isDark ? COLORS.parchment : COLORS.inkSepia}
+                          fontFamily={FONTS.mono}
+                          fontSize={28}
+                          fontWeight={700}
+                          letterSpacing="0.12em"
+                        >
+                          {String(idx + 1).padStart(2, '0')}
+                        </text>
+                      </svg>
+                      <div
+                        style={{
+                          marginTop: 28,
+                          width: 140,
+                          height: 2,
+                          backgroundColor: isDark ? COLORS.brass : '#6E5839',
+                          opacity: 0.7,
+                        }}
+                      />
+                    </div>
+                  )}
+
+                  <div
+                    style={{
+                      ...(isDynamicRow
+                        ? {
+                            position: 'absolute' as const,
+                            left: `${dynamicXPcts[idx].toFixed(2)}%`,
+                            top: '50%',
+                            width: items.length === 3 ? 372 : 420,
+                            transform: `translate(-50%, calc(-50% + ${(ty + idleBob).toFixed(1)}px)) scale(${scale.toFixed(3)})`,
+                          }
+                        : {
+                            transform: `translateY(${(ty + idleBob).toFixed(1)}px) scale(${scale.toFixed(3)})`,
+                          }),
+                      opacity: op,
+                      transformOrigin: 'center center',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      textAlign: 'center',
+                    }}
+                  >
                   {/* Openly Floating Visual (Prop PNG / Country Flag / Framed Portrait) */}
                   <div
                     style={{
@@ -706,11 +831,12 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
                       marginTop: 4,
                       fontFamily: FONTS.display,
                       fontWeight: 700,
-                      fontSize: isFourGrid ? 28 : 30,
-                      letterSpacing: '0.07em',
+                      fontSize: isFourGrid ? 28 : items.length === 3 ? 27 : 30,
+                      letterSpacing: items.length === 3 ? '0.055em' : '0.07em',
                       color: fg,
                       textTransform: 'uppercase',
-                      lineHeight: 1.1,
+                      lineHeight: 1.12,
+                      whiteSpace: item.title.length <= 18 ? 'nowrap' : undefined,
                       textShadow: isDark
                         ? '0 4px 14px rgba(0,0,0,0.65)'
                         : undefined,
@@ -748,6 +874,7 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
                     </div>
                   )}
                 </div>
+                </React.Fragment>
               );
             })}
           </div>
@@ -764,10 +891,8 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
             width: 660,
             height: 660,
             opacity: robOpacity,
-            transform: `translateX(${robSlideX.toFixed(1)}px) scale(${(
-              breath *
-              speechBounce *
-              swapPop
+            transform: `translate(${robSlideX.toFixed(1)}px, ${poseBounceY.toFixed(1)}px) scale(${(
+              breath * speechBounce
             ).toFixed(4)})`,
             transformOrigin: 'bottom center',
             zIndex: 22,
@@ -788,13 +913,33 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
               pointerEvents: 'none',
             }}
           />
+          {isCrossfading && prevPoseFile && (
+            <Img
+              src={staticFile(prevPoseFile)}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain',
+                display: 'block',
+                opacity: 1 - poseFadeT,
+                filter: isDark
+                  ? 'drop-shadow(0 0 2px rgba(247, 240, 226, 0.45)) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.62))'
+                  : 'drop-shadow(0 14px 24px rgba(34, 24, 14, 0.26))',
+              }}
+            />
+          )}
           <Img
             src={staticFile(poseFile)}
             style={{
+              position: isCrossfading ? 'absolute' : 'relative',
+              inset: isCrossfading ? 0 : undefined,
               width: '100%',
               height: '100%',
               objectFit: 'contain',
               display: 'block',
+              opacity: isCrossfading ? poseFadeT : 1,
               filter: isDark
                 ? 'drop-shadow(0 0 2px rgba(247, 240, 226, 0.45)) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.62))'
                 : 'drop-shadow(0 14px 24px rgba(34, 24, 14, 0.26))',

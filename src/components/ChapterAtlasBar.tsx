@@ -8,7 +8,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { evolvePath } from '@remotion/paths';
-import { COLORS, FONTS } from '../styles/theme';
+import { COLORS, FONTS, SPRING_V31 } from '../styles/theme';
 import { ChapterAtlasBarConfig } from '../types';
 
 interface ChapterAtlasBarProps {
@@ -17,12 +17,12 @@ interface ChapterAtlasBarProps {
 }
 
 /**
- * Lightweight 2.0s (60f @ 30fps) Editorial Atlas chapter milestone progress strip.
+ * Editorial Atlas chapter milestone progress strip (V3.1: 3.6-4.0s total, >=3.2s clean hold).
  * Zero white cards, zero tag pills, all text >= 16px, bottom-right 220x100px clear.
  */
 export const ChapterAtlasBar: React.FC<ChapterAtlasBarProps> = ({
   config,
-  durationInFrames,
+  durationInFrames: _durationInFrames,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -30,19 +30,23 @@ export const ChapterAtlasBar: React.FC<ChapterAtlasBarProps> = ({
   const totalChapters = Math.max(1, config.chapters.length);
   const activeIdx = Math.max(0, Math.min(totalChapters - 1, config.chapter_index - 1));
 
-  // Crisp entry/exit envelope for a ~2.0s beat
-  const entryOp = interpolate(frame, [0, 8], [0, 1], {
+  // Off-by-one fix: derive displayed chapter number/total directly from chapter_label or exclude HOOK
+  const labelMatch = config.chapter_label.match(/CHAPTER\s+(\d+)\s*(?:OF|\/)\s*(\d+)/i);
+  const displayChapterNum = labelMatch ? Number(labelMatch[1]) : Math.max(1, activeIdx);
+  const displayChapterTotal = labelMatch ? Number(labelMatch[2]) : Math.max(1, totalChapters - 1);
+
+  // Standardized V3.1 spring entrance for inner title/track while root background stays solid (zero bleed)
+  const titleSpring = spring({
+    frame: Math.max(0, frame - 2),
+    fps,
+    config: SPRING_V31,
+  });
+  const titleOpacity = interpolate(frame, [2, 10], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
-    easing: Easing.out(Easing.cubic),
   });
-  const exitOp = interpolate(
-    frame,
-    [Math.max(10, durationInFrames - 8), Math.max(12, durationInFrames - 1)],
-    [1, 0],
-    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
-  );
-  const opacity = entryOp * exitOp;
+  const titleScale = interpolate(titleSpring, [0, 1], [0.88, 1.0]);
+  const titleY = interpolate(titleSpring, [0, 1], [14, 0]);
 
   const trackWidth = 1480;
   const trackLeft = (1920 - trackWidth) / 2;
@@ -50,16 +54,16 @@ export const ChapterAtlasBar: React.FC<ChapterAtlasBarProps> = ({
   const targetRatio = totalChapters === 1 ? 1 : activeIdx / denom;
 
   const barProg = spring({
-    frame: Math.max(0, frame - 2),
+    frame: Math.max(0, frame - 4),
     fps,
-    config: { damping: 16, stiffness: 120, mass: 0.8 },
+    config: SPRING_V31,
   });
   const prevRatio = totalChapters === 1 ? 0 : Math.max(0, (activeIdx - 1) / denom);
   const currentFillRatio = interpolate(barProg, [0, 1], [prevRatio, targetRatio]);
 
   // Hand-drawn crimson brush underline under chapter title
   const underlinePath = 'M 6 12 C 120 5, 290 15, 480 8 C 520 7, 560 10, 594 8';
-  const underlineProg = interpolate(frame, [6, 26], [0, 1], {
+  const underlineProg = interpolate(frame, [6, 28], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.out(Easing.cubic),
@@ -71,10 +75,9 @@ export const ChapterAtlasBar: React.FC<ChapterAtlasBarProps> = ({
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: COLORS.oceanBase,
+        backgroundColor: '#060D17',
         backgroundImage:
-          'radial-gradient(ellipse at 50% 48%, rgba(28, 75, 143, 0.42) 0%, rgba(13, 25, 43, 0.96) 62%, #060D17 100%)',
-        opacity,
+          'radial-gradient(ellipse at 50% 48%, rgba(28, 75, 143, 0.44) 0%, rgba(13, 25, 43, 0.96) 62%, #060D17 100%)',
         overflow: 'hidden',
       }}
     >
@@ -107,6 +110,8 @@ export const ChapterAtlasBar: React.FC<ChapterAtlasBarProps> = ({
           alignItems: 'center',
           justifyContent: 'center',
           paddingBottom: 32,
+          opacity: titleOpacity,
+          transform: `translateY(${titleY.toFixed(1)}px) scale(${titleScale.toFixed(3)})`,
         }}
       >
         {/* Eyebrow: CHAPTER X OF Y · YEAR RANGE */}
@@ -302,20 +307,22 @@ export const ChapterAtlasBar: React.FC<ChapterAtlasBarProps> = ({
           </svg>
         </div>
 
-        {/* Keep subtle corner compass coordinates at bottom-left only */}
+        {/* Keep subtle corner compass coordinates at bottom-left only (TV-legible contrast) */}
         <div
           style={{
             position: 'absolute',
             left: trackLeft,
             bottom: 58,
             fontFamily: FONTS.mono,
-            fontSize: 16,
+            fontSize: 17,
+            fontWeight: 600,
             letterSpacing: '0.16em',
-            color: 'rgba(247, 240, 226, 0.48)',
+            color: 'rgba(247, 240, 226, 0.84)',
             textTransform: 'uppercase',
+            textShadow: '0 2px 10px rgba(0, 0, 0, 0.85)',
           }}
         >
-          ROB EXPLAINS · PROGRESS {activeIdx + 1}/{totalChapters}
+          ROB EXPLAINS · CHAPTER {displayChapterNum} / {displayChapterTotal}
         </div>
       </div>
 

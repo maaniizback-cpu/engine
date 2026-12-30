@@ -47,6 +47,12 @@ export const VIDEO_SPECS = {
   fps: 30,
 } as const;
 
+export const SPRING_V31 = {
+  damping: 16,
+  stiffness: 160,
+  mass: 0.8,
+} as const;
+
 export const SAFE_ZONE = {
   /** Bottom-right YouTube duration / watermark exclusion box */
   cornerWidth: 220,
