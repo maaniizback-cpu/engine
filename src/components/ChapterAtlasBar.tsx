@@ -178,11 +178,11 @@ export const ChapterAtlasBar: React.FC<ChapterAtlasBarProps> = ({
           style={{
             position: 'relative',
             width: trackWidth,
-            height: 108,
+            height: 120,
           }}
         >
           <svg
-            viewBox={`0 0 ${trackWidth} 108`}
+            viewBox={`0 0 ${trackWidth} 120`}
             style={{ width: '100%', height: '100%', overflow: 'visible' }}
           >
             {/* Base muted meridian track */}
@@ -216,7 +216,7 @@ export const ChapterAtlasBar: React.FC<ChapterAtlasBarProps> = ({
                 .split('(')[0]
                 .trim();
               const compactLabel =
-                shortLabel.length > 22 ? shortLabel.slice(0, 20).trim() + '…' : shortLabel;
+                shortLabel.length > 18 ? shortLabel.slice(0, 17).trim() + '…' : shortLabel;
 
               return (
                 <g key={`node-${i}`} transform={`translate(${x.toFixed(1)}, 36)`}>
@@ -259,10 +259,10 @@ export const ChapterAtlasBar: React.FC<ChapterAtlasBarProps> = ({
                     }
                     strokeWidth={isActive ? 3 : 2}
                   />
-                  {/* Chapter index + short label (>=16px, zero overlap) */}
+                  {/* Chapter index + short label (>=16px, >=28px clearance, zero overlap) */}
                   <text
                     x={0}
-                    y={44}
+                    y={46}
                     textAnchor={
                       i === 0 ? 'start' : i === totalChapters - 1 ? 'end' : 'middle'
                     }
@@ -283,7 +283,7 @@ export const ChapterAtlasBar: React.FC<ChapterAtlasBarProps> = ({
                   {isActive && (
                     <text
                       x={0}
-                      y={68}
+                      y={76}
                       textAnchor={
                         i === 0 ? 'start' : i === totalChapters - 1 ? 'end' : 'middle'
                       }
@@ -307,7 +307,7 @@ export const ChapterAtlasBar: React.FC<ChapterAtlasBarProps> = ({
           style={{
             position: 'absolute',
             left: trackLeft,
-            bottom: 36,
+            bottom: 58,
             fontFamily: FONTS.mono,
             fontSize: 16,
             letterSpacing: '0.16em',
@@ -315,7 +315,7 @@ export const ChapterAtlasBar: React.FC<ChapterAtlasBarProps> = ({
             textTransform: 'uppercase',
           }}
         >
-          EDITORIAL ATLAS · PROGRESS {activeIdx + 1}/{totalChapters}
+          ROB EXPLAINS · PROGRESS {activeIdx + 1}/{totalChapters}
         </div>
       </div>
 

@@ -125,32 +125,47 @@ const PanelView: React.FC<{
 
       {panel.bullets && panel.bullets.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          {panel.bullets.map((b, i) => (
-            <div
-              key={i}
-              style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: 14,
-                fontFamily: FONTS.ui,
-                fontSize: 24,
-                color: COLORS.white,
-                lineHeight: 1.35,
-              }}
-            >
-              <span
+          {panel.bullets.map((b, i) => {
+            const bulletDelay = delayFrames + 12 + i * 18;
+            const bEnter = spring({
+              frame: Math.max(0, frame - bulletDelay),
+              fps,
+              config: { damping: 16, stiffness: 170, mass: 0.7 },
+            });
+            const bOp = interpolate(frame, [bulletDelay, bulletDelay + 8], [0, 1], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            });
+            const bTx = interpolate(bEnter, [0, 1], [side === 'left' ? -22 : 22, 0]);
+            return (
+              <div
+                key={i}
                 style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: 999,
-                  backgroundColor: accent,
-                  marginTop: 11,
-                  flexShrink: 0,
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: 14,
+                  fontFamily: FONTS.ui,
+                  fontSize: 24,
+                  color: COLORS.white,
+                  lineHeight: 1.35,
+                  opacity: bOp,
+                  transform: `translateX(${bTx.toFixed(1)}px)`,
                 }}
-              />
-              <span>{b}</span>
-            </div>
-          ))}
+              >
+                <span
+                  style={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: 999,
+                    backgroundColor: accent,
+                    marginTop: 11,
+                    flexShrink: 0,
+                  }}
+                />
+                <span>{b}</span>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

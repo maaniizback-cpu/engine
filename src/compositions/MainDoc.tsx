@@ -43,6 +43,7 @@ interface SceneSpan {
   startFrame: number;
   baseDuration: number;
   overlap: number;
+  prevOverlap: number;
   transition: TransitionStyle;
 }
 
@@ -152,6 +153,7 @@ const SceneContent: React.FC<{
             config={scene.rob_cutaway}
             sceneStartFrame={startFrame}
             durationInFrames={totalDur}
+            robEnterFrame={span.prevOverlap}
             robExitFrame={baseDuration}
             rmsData={rmsData}
           />
@@ -165,6 +167,7 @@ const SceneContent: React.FC<{
             sceneStartMs={scene.start_ms}
             sceneStartFrame={startFrame}
             durationInFrames={totalDur}
+            robEnterFrame={span.prevOverlap}
             robExitFrame={baseDuration}
             rmsData={rmsData}
           />
@@ -253,8 +256,9 @@ export const MainDoc: React.FC<MainDocProps> = ({ timeline, rmsData }) => {
       const tObj = !isLast ? getTransition(transition, isRobToRob, fps) : null;
       const overlap =
         tObj && baseDuration > tObj.frames * 2 ? tObj.frames : 0;
+      const prevOverlap = idx === 0 ? 0 : out[idx - 1].overlap;
 
-      out.push({ scene, startFrame, baseDuration, overlap, transition });
+      out.push({ scene, startFrame, baseDuration, overlap, prevOverlap, transition });
     });
     return out;
   }, [timeline.scenes, fps]);

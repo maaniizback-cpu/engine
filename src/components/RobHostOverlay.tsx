@@ -30,6 +30,8 @@ interface RobHostOverlayProps {
   config: RobCutawayConfig;
   sceneStartFrame: number;
   durationInFrames: number;
+  /** Frames of incoming TransitionSeries overlap — Rob stays hidden until this finishes */
+  robEnterFrame?: number;
   /** Frame when outgoing TransitionSeries overlap begins — Rob finishes 0.12s clean exit BEFORE this */
   robExitFrame?: number;
   rmsData?: VoRmsData | null;
@@ -66,11 +68,13 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
   config,
   sceneStartFrame,
   durationInFrames,
+  robEnterFrame,
   robExitFrame,
   rmsData,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const enterStart = Math.max(0, robEnterFrame ?? 0);
   const exitEnd = Math.min(durationInFrames, robExitFrame ?? durationInFrames);
 
   const globalFrame = sceneStartFrame + frame;
@@ -87,12 +91,23 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
   const poseFile = resolveRobPoseFile(activePose, mouthOpen);
   const dualMouth = isDualMouthPose(activePose);
 
-  // 0.35s slide-in overshoot spring
+  // 0.35s slide-in overshoot spring starting cleanly after incoming transition completes
   const slideSpring = spring({
-    frame,
+    frame: Math.max(0, frame - enterStart),
     fps,
     config: { damping: 14, stiffness: 170, mass: 0.7 },
   });
+  const enterOp = interpolate(frame, [enterStart, enterStart + 4], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const exitOp = interpolate(
+    frame,
+    [Math.max(enterStart + 4, exitEnd - 4), Math.max(enterStart + 5, exitEnd)],
+    [1, 0],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+  );
+  const robOpacity = enterOp * exitOp;
   const isLeft = config.side === 'left';
   const isCenter = config.side === 'center';
   const robSlideX = isCenter
@@ -133,7 +148,10 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
     kineticLines.find((l) => l.tier === 'punchline')?.delay_ms ?? 1400;
   const punchUnderlinePath =
     'M 4 12 C 120 4, 290 16, 460 8 C 500 6, 530 10, 560 7';
-  const punchUnderlineStartF = Math.round(((punchLineDelayMs + 260) / 1000) * fps);
+  const punchUnderlineStartF = Math.max(
+    enterStart,
+    Math.round(((punchLineDelayMs + 260) / 1000) * fps)
+  );
   const punchUnderlineProg = interpolate(
     frame,
     [punchUnderlineStartF, punchUnderlineStartF + 16],
@@ -215,8 +233,9 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
             }}
           >
             {config.props?.map((prop, idx) => {
-              const dFrame = Math.round(
-                ((prop.delay_ms ?? 180 + idx * 320) / 1000) * fps
+              const dFrame = Math.max(
+                enterStart,
+                Math.round(((prop.delay_ms ?? 180 + idx * 320) / 1000) * fps)
               );
               const pop = spring({
                 frame: Math.max(0, frame - dFrame),
@@ -264,7 +283,10 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
 
             {config.portrait && (() => {
               const p = config.portrait;
-              const dFrame = Math.round(((p.delay_ms ?? 260) / 1000) * fps);
+              const dFrame = Math.max(
+                enterStart,
+                Math.round(((p.delay_ms ?? 260) / 1000) * fps)
+              );
               const pop = spring({
                 frame: Math.max(0, frame - dFrame),
                 fps,
@@ -363,8 +385,9 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
                   }}
                 >
                   {words.map((word, wIdx) => {
-                    const wf = Math.round(
-                      ((baseDelayMs + wIdx * staggerMs) / 1000) * fps
+                    const wf = Math.max(
+                      enterStart,
+                      Math.round(((baseDelayMs + wIdx * staggerMs) / 1000) * fps)
                     );
                     const wSpring = spring({
                       frame: Math.max(0, frame - wf),
@@ -447,12 +470,7 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
               : { right: 110 }),
           width: 730,
           height: 730,
-          opacity: interpolate(
-            frame,
-            [Math.max(0, exitEnd - 4), Math.max(1, exitEnd)],
-            [1, 0],
-            { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
-          ),
+          opacity: robOpacity,
           transform: `translate(${robSlideX.toFixed(1)}px, ${robSlideY.toFixed(1)}px) scale(${(
             breath * speechBounce
           ).toFixed(4)})`,

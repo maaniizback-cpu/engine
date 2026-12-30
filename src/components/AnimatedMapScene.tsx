@@ -65,13 +65,36 @@ function clampLabelPos(
 function buildProjectedCurve(
   points: [number, number][],
   projection: (lonLat: [number, number]) => [number, number] | null,
-  curveBend = 0.24
+  curveBend = 0.24,
+  worldWidth?: number
 ): string | null {
-  const projected = points
+  const rawProjected = points
     .map((pt) => projection(pt))
     .filter((p): p is [number, number] => p !== null);
 
-  if (projected.length < 2) return null;
+  if (rawProjected.length < 2) return null;
+
+  let projected: [number, number][] = rawProjected.map((p) => [p[0], p[1]]);
+  if (worldWidth && worldWidth > 0) {
+    // Unwrap across the antimeridian so Pacific routes arc cleanly instead of wrapping across Eurasia
+    for (let i = 1; i < projected.length; i++) {
+      const prevX = projected[i - 1][0];
+      while (projected[i][0] - prevX > worldWidth / 2) {
+        projected[i][0] -= worldWidth;
+      }
+      while (projected[i][0] - prevX < -worldWidth / 2) {
+        projected[i][0] += worldWidth;
+      }
+    }
+    const avgX =
+      projected.reduce((sum, p) => sum + p[0], 0) / projected.length;
+    let shift = 0;
+    while (avgX + shift - 960 > worldWidth / 2) shift -= worldWidth;
+    while (avgX + shift - 960 < -worldWidth / 2) shift += worldWidth;
+    if (shift !== 0) {
+      projected = projected.map((p) => [p[0] + shift, p[1]]);
+    }
+  }
 
   if (projected.length === 2) {
     const [p0, p1] = projected;
@@ -220,6 +243,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
   const reliefHref = staticFile(
     config.relief_plate ?? 'maps/world_relief_mercator.jpg'
   );
+  const worldWidth = 2 * Math.PI * baseScale * currentZoom;
 
   // Precompute active empire reveal clip geometry
   const empireReveals = countryPaths
@@ -583,7 +607,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
 
         {/* Animated Bright Cyan Rivers */}
         {(config.rivers ?? []).map((river, idx) => {
-          const d = buildProjectedCurve(river.points, projection, 0.14);
+          const d = buildProjectedCurve(river.points, projection, 0.14, worldWidth);
           if (!d) return null;
           const delayFrames = Math.round(((river.delay_ms ?? 150) / 1000) * fps);
           const progress = interpolate(
@@ -624,7 +648,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
 
         {/* Dashed Coastal Blockade Arcs */}
         {(config.blockades ?? []).map((bk, idx) => {
-          const d = buildProjectedCurve(bk.points, projection, 0.24);
+          const d = buildProjectedCurve(bk.points, projection, 0.24, worldWidth);
           if (!d) return null;
           const delayFrames = Math.round(((bk.delay_ms ?? 300) / 1000) * fps);
           const op = interpolate(rawFrame, [delayFrames, delayFrames + 12], [0, 1], {
@@ -662,7 +686,8 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
           const d = buildProjectedCurve(
             arrow.points,
             projection,
-            arrow.curve_bend ?? 0.24
+            arrow.curve_bend ?? 0.24,
+            worldWidth
           );
           if (!d) return null;
           const delayFrames = Math.round(((arrow.delay_ms ?? 250) / 1000) * fps);
@@ -746,7 +771,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
 
         {/* Moving Illustrated Miniature Ship / Unit Sprites along Waypoint Curves */}
         {(config.ships ?? []).map((ship, idx) => {
-          const d = buildProjectedCurve(ship.points, projection, 0.14);
+          const d = buildProjectedCurve(ship.points, projection, 0.14, worldWidth);
           if (!d) return null;
           const delayFrames = Math.round(((ship.delay_ms ?? 200) / 1000) * fps);
           const progress = interpolate(
@@ -1130,8 +1155,8 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
         <div
           style={{
             position: 'absolute',
-            left: 44,
-            bottom: 34,
+            left: 96,
+            bottom: 58,
             display: 'flex',
             alignItems: 'center',
             gap: 12,

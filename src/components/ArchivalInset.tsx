@@ -35,8 +35,8 @@ export const ArchivalInset: React.FC<ArchivalInsetProps> = ({ config }) => {
     <div
       style={{
         position: 'absolute',
-        [isLeft ? 'left' : 'right']: 64,
-        bottom: 120,
+        [isLeft ? 'left' : 'right']: 96,
+        bottom: 124,
         width: cardWidth,
         opacity,
         transform: `translateX(${translateX.toFixed(1)}px) rotate(${tilt}deg) scale(${scale.toFixed(3)})`,
@@ -96,6 +96,7 @@ export const ArchivalInset: React.FC<ArchivalInsetProps> = ({ config }) => {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
+              objectPosition: `50% ${config.focalY ?? 50}%`,
               display: 'block',
               filter: 'sepia(0.12) contrast(1.04)',
             }}

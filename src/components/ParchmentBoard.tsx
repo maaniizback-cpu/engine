@@ -30,6 +30,8 @@ interface ParchmentBoardProps {
   sceneStartMs: number;
   sceneStartFrame: number;
   durationInFrames: number;
+  /** Frames of incoming TransitionSeries overlap — Rob stays hidden until this finishes */
+  robEnterFrame?: number;
   /** Frame when outgoing TransitionSeries overlap begins — Rob finishes 0.12s clean exit BEFORE this */
   robExitFrame?: number;
   rmsData?: VoRmsData | null;
@@ -147,11 +149,13 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
   sceneStartMs,
   sceneStartFrame,
   durationInFrames,
+  robEnterFrame,
   robExitFrame,
   rmsData,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const enterStart = Math.max(0, robEnterFrame ?? 0);
 
   const isDark = config.variant === 'slate' || config.variant === 'dark_slate';
   const fg = isDark ? COLORS.parchment : COLORS.inkSepia;
@@ -185,9 +189,9 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
         })
       : 1.0;
 
-  // Slide-in spring for Rob on scene start
+  // Slide-in spring for Rob starting cleanly after incoming transition completes
   const robSlide = spring({
-    frame,
+    frame: Math.max(0, frame - enterStart),
     fps,
     config: { damping: 14, stiffness: 165, mass: 0.7 },
   });
@@ -235,6 +239,17 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
   const contentLeft = hasRob && robSide === 'left' ? 610 : 72;
   const contentRight = hasRob && robSide === 'right' ? 660 : 72;
   const exitEnd = Math.min(durationInFrames, robExitFrame ?? durationInFrames);
+  const enterOp = interpolate(frame, [enterStart, enterStart + 4], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const exitOp = interpolate(
+    frame,
+    [Math.max(enterStart + 4, exitEnd - 4), Math.max(enterStart + 5, exitEnd)],
+    [1, 0],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+  );
+  const robOpacity = enterOp * exitOp;
 
   // Compute trigger frames per item for connector ink strokes
   const itemTriggerFrames = items.map((item, idx) => {
@@ -748,12 +763,7 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
             ...(robSide === 'left' ? { left: 16 } : { right: 110 }),
             width: 660,
             height: 660,
-            opacity: interpolate(
-              frame,
-              [Math.max(0, exitEnd - 4), Math.max(1, exitEnd)],
-              [1, 0],
-              { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
-            ),
+            opacity: robOpacity,
             transform: `translateX(${robSlideX.toFixed(1)}px) scale(${(
               breath *
               speechBounce *

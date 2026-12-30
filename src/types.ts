@@ -248,6 +248,7 @@ export interface ArchivalInsetConfig {
   tilt_deg?: number;
   delay_ms?: number;
   width?: number;
+  focalY?: number;
   sync_phrase?: string;
 }
 
