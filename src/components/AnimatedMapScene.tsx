@@ -705,16 +705,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
                 r={r}
                 fill={`url(#sphere-${id}-${idx})`}
               />
-              <circle
-                cx={pt[0]}
-                cy={pt[1]}
-                r={r * 0.72}
-                fill="none"
-                stroke={sp.color}
-                strokeWidth={1.6}
-                strokeDasharray="8 8"
-                strokeOpacity={0.36 * pop}
-              />
+              {/* Subtle soft radial glow only — dashed circle ring removed per V4 style lock */}
               {sp.label && (
                 <text
                   x={pt[0]}
@@ -883,36 +874,67 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
                 strokeDashoffset={evolved.strokeDashoffset}
               />
               {river.label && labelAnchor && (() => {
-                const halfW = river.label.length * 6.2;
+                const fs = 15;
+                const estW = Math.max(88, river.label.length * (fs * 0.72) + 24);
+                const estH = 26;
                 const [rlx, rly] = clampLabelPos(
                   labelAnchor[0] + rlox,
                   labelAnchor[1] + rloy,
-                  halfW
+                  estW / 2
                 );
                 const lOp = interpolate(rawFrame, [labelDelay, labelDelay + 8], [0, 1], {
                   extrapolateLeft: 'clamp',
                   extrapolateRight: 'clamp',
                 });
-                const lTy = interpolate(labelPop, [0, 1], [10, 0]);
+                const lTy = interpolate(labelPop, [0, 1], [6, 0]);
+                const dx = rlx - labelAnchor[0];
+                const dy = rly + lTy - labelAnchor[1];
+                const dist = Math.hypot(dx, dy);
                 return (
-                  <text
-                    x={rlx}
-                    y={rly + lTy}
-                    textAnchor="middle"
-                    fill={COLORS.parchment}
-                    fontFamily={FONTS.ui}
-                    fontWeight={700}
-                    fontSize={16}
-                    letterSpacing="0.1em"
-                    opacity={lOp}
-                    style={{
-                      paintOrder: 'stroke',
-                      stroke: COLORS.oceanBase,
-                      strokeWidth: 5.5,
-                    }}
-                  >
-                    {river.label.toUpperCase()}
-                  </text>
+                  <g opacity={lOp}>
+                    {dist > 14 && (
+                      <>
+                        <line
+                          x1={labelAnchor[0]}
+                          y1={labelAnchor[1]}
+                          x2={rlx}
+                          y2={rly + lTy}
+                          stroke="rgba(188, 235, 255, 0.85)"
+                          strokeWidth={1.8}
+                        />
+                        <circle
+                          cx={labelAnchor[0]}
+                          cy={labelAnchor[1]}
+                          r={4}
+                          fill="#BCEBFF"
+                          stroke={COLORS.oceanBase}
+                          strokeWidth={1.5}
+                        />
+                      </>
+                    )}
+                    <rect
+                      x={rlx - estW / 2}
+                      y={rly + lTy - estH / 2}
+                      width={estW}
+                      height={estH}
+                      rx={4}
+                      fill="rgba(10, 20, 36, 0.90)"
+                      stroke="rgba(124, 212, 255, 0.62)"
+                      strokeWidth={1.2}
+                    />
+                    <text
+                      x={rlx}
+                      y={rly + lTy + 5}
+                      textAnchor="middle"
+                      fill="#E8F7FF"
+                      fontFamily={FONTS.ui}
+                      fontWeight={700}
+                      fontSize={fs}
+                      letterSpacing="0.08em"
+                    >
+                      {river.label.toUpperCase()}
+                    </text>
+                  </g>
                 );
               })()}
             </g>
@@ -971,27 +993,44 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
                 />
               </g>
               {bk.label && midPt && (() => {
-                const halfW = bk.label.length * 6.5;
-                const [blx, bly] = clampLabelPos(midPt.x + blox, midPt.y + bloy, halfW);
+                const fs = 16;
+                const estW = Math.max(96, bk.label.length * (fs * 0.72) + 26);
+                const estH = 28;
+                const [blx, bly] = clampLabelPos(midPt.x + blox, midPt.y + bloy, estW / 2);
+                const lOp = interpolate(progress, [0.55, 1], [0, 1]);
                 return (
-                  <text
-                    x={blx}
-                    y={bly}
-                    textAnchor="middle"
-                    fill={COLORS.parchment}
-                    fontFamily={FONTS.ui}
-                    fontWeight={700}
-                    fontSize={17}
-                    letterSpacing="0.1em"
-                    opacity={interpolate(progress, [0.55, 1], [0, 1])}
-                    style={{
-                      paintOrder: 'stroke',
-                      stroke: COLORS.oceanBase,
-                      strokeWidth: 5.5,
-                    }}
-                  >
-                    {bk.label.toUpperCase()}
-                  </text>
+                  <g opacity={lOp}>
+                    <line
+                      x1={midPt.x}
+                      y1={midPt.y}
+                      x2={blx}
+                      y2={bly}
+                      stroke="rgba(247, 240, 226, 0.78)"
+                      strokeWidth={1.6}
+                    />
+                    <rect
+                      x={blx - estW / 2}
+                      y={bly - estH / 2}
+                      width={estW}
+                      height={estH}
+                      rx={4}
+                      fill="rgba(10, 20, 36, 0.90)"
+                      stroke="rgba(200, 50, 43, 0.78)"
+                      strokeWidth={1.3}
+                    />
+                    <text
+                      x={blx}
+                      y={bly + 5}
+                      textAnchor="middle"
+                      fill={COLORS.parchment}
+                      fontFamily={FONTS.ui}
+                      fontWeight={700}
+                      fontSize={fs}
+                      letterSpacing="0.08em"
+                    >
+                      {bk.label.toUpperCase()}
+                    </text>
+                  </g>
                 );
               })()}
             </g>
@@ -1064,27 +1103,44 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
                 />
               )}
               {arrow.label && mid && progress > 0.6 && (() => {
-                const halfW = arrow.label.length * 6.8;
-                const [alx, aly] = clampLabelPos(mid.x + lox, mid.y + loy, halfW);
+                const fs = 17;
+                const estW = Math.max(102, arrow.label.length * (fs * 0.74) + 28);
+                const estH = 30;
+                const [alx, aly] = clampLabelPos(mid.x + lox, mid.y + loy, estW / 2);
+                const lOp = interpolate(progress, [0.6, 1], [0, 1]);
                 return (
-                  <text
-                    x={alx}
-                    y={aly}
-                    textAnchor="middle"
-                    fill={COLORS.parchment}
-                    fontFamily={FONTS.ui}
-                    fontWeight={700}
-                    fontSize={19}
-                    letterSpacing="0.11em"
-                    style={{
-                      paintOrder: 'stroke',
-                      stroke: COLORS.oceanBase,
-                      strokeWidth: 6,
-                      opacity: interpolate(progress, [0.6, 1], [0, 1]),
-                    }}
-                  >
-                    {arrow.label.toUpperCase()}
-                  </text>
+                  <g opacity={lOp}>
+                    <line
+                      x1={mid.x}
+                      y1={mid.y}
+                      x2={alx}
+                      y2={aly}
+                      stroke="rgba(247, 240, 226, 0.72)"
+                      strokeWidth={1.6}
+                    />
+                    <rect
+                      x={alx - estW / 2}
+                      y={aly - estH / 2}
+                      width={estW}
+                      height={estH}
+                      rx={4}
+                      fill="rgba(10, 20, 36, 0.90)"
+                      stroke={COLORS.brass}
+                      strokeWidth={1.2}
+                    />
+                    <text
+                      x={alx}
+                      y={aly + 6}
+                      textAnchor="middle"
+                      fill={COLORS.parchment}
+                      fontFamily={FONTS.ui}
+                      fontWeight={700}
+                      fontSize={fs}
+                      letterSpacing="0.08em"
+                    >
+                      {arrow.label.toUpperCase()}
+                    </text>
+                  </g>
                 );
               })()}
             </g>
@@ -1181,6 +1237,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
           const [elox, eloy] = emp.label_offset ?? [0, 0];
           const estHalfW = emp.label.length * 10.5;
           const [lx, ly] = clampLabelPos(pt[0] + elox, pt[1] + eloy, estHalfW, 24);
+          const offDist = Math.hypot(lx - pt[0], ly - pt[1]);
           const dFrame = Math.round(((emp.reveal_ms ?? emp.delay_ms ?? 0) / 1000) * fps);
           const lblSpring = spring({
             frame: Math.max(0, rawFrame - (dFrame + 4)),
@@ -1191,32 +1248,52 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
             extrapolateLeft: 'clamp',
             extrapolateRight: 'clamp',
           });
-          const lblTy = interpolate(lblSpring, [0, 1], [14, 0]);
+          const lblTy = interpolate(lblSpring, [0, 1], [8, 0]);
           return (
-            <text
-              key={`lbl-${idx}`}
-              x={lx}
-              y={ly + lblTy}
-              textAnchor="middle"
-              fill="rgba(247, 240, 226, 0.94)"
-              fontFamily={FONTS.display}
-              fontWeight={700}
-              fontSize={25}
-              letterSpacing="0.18em"
-              opacity={lblOp}
-              transform={`rotate(${emp.label_angle ?? -6}, ${lx}, ${ly + lblTy})`}
-              style={{
-                paintOrder: 'stroke',
-                stroke: 'rgba(13, 25, 43, 0.94)',
-                strokeWidth: 6.5,
-              }}
-            >
-              {emp.label.toUpperCase()}
-            </text>
+            <g key={`lbl-${idx}`} opacity={lblOp}>
+              {offDist > 26 && (
+                <>
+                  <line
+                    x1={pt[0]}
+                    y1={pt[1]}
+                    x2={lx}
+                    y2={ly + lblTy}
+                    stroke="rgba(247, 240, 226, 0.85)"
+                    strokeWidth={1.8}
+                  />
+                  <circle
+                    cx={pt[0]}
+                    cy={pt[1]}
+                    r={4.5}
+                    fill={COLORS.brass}
+                    stroke={COLORS.oceanBase}
+                    strokeWidth={1.5}
+                  />
+                </>
+              )}
+              <text
+                x={lx}
+                y={ly + lblTy}
+                textAnchor="middle"
+                fill="rgba(247, 240, 226, 0.96)"
+                fontFamily={FONTS.display}
+                fontWeight={700}
+                fontSize={24}
+                letterSpacing="0.16em"
+                transform={`rotate(${emp.label_angle ?? -4}, ${lx}, ${ly + lblTy})`}
+                style={{
+                  paintOrder: 'stroke',
+                  stroke: 'rgba(10, 20, 36, 0.96)',
+                  strokeWidth: 7,
+                }}
+              >
+                {emp.label.toUpperCase()}
+              </text>
+            </g>
           );
         })}
 
-        {/* Floating Map Annotations (regional labels, stat callouts, supply notes) */}
+        {/* V4 Anchored Map Annotations — crisp dark backing pill + pin/leader line (ZERO floating text!) */}
         {(config.annotations ?? []).map((ann, idx) => {
           const pt = projection([ann.lon, ann.lat]);
           if (!pt) return null;
@@ -1232,72 +1309,95 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
             extrapolateLeft: 'clamp',
             extrapolateRight: 'clamp',
           });
-          const ty = interpolate(pop, [0, 1], [14, 0]);
-          const sc = interpolate(pop, [0, 1], [0.88, 1.0]);
+          const ty = interpolate(pop, [0, 1], [8, 0]);
+          const sc = interpolate(pop, [0, 1], [0.92, 1.0]);
           const [alox, aloy] = ann.label_offset ?? [0, 0];
-          const fs = ann.font_size ?? 20;
-          const halfW = ann.text.length * (fs * 0.34);
-          const [ax, ay] = clampLabelPos(pt[0] + alox, pt[1] + aloy, halfW);
-          const pillW = ann.pill ? Math.max(120, ann.text.length * (fs * 0.68) + 34) : 0;
-          const pillH = ann.pill ? (ann.subtext ? fs * 2 + 24 : fs + 20) : 0;
+          const fs = Math.max(15, ann.font_size ?? 18);
+          const usePill = ann.pill !== false;
+          const pillW = Math.max(128, ann.text.length * (fs * 0.72) + 46);
+          const pillH = ann.subtext ? fs * 2 + 26 : fs + 22;
+          const [ax, ay] = clampLabelPos(pt[0] + alox, pt[1] + aloy, pillW / 2);
+          const offDist = Math.hypot(ax - pt[0], ay - pt[1]);
+          const drawLeader = ann.anchor_pin === true || (ann.anchor_pin !== false && offDist >= 22);
+          // High-contrast light text guaranteed on dark navy backing pill (ban dark teal/blue on dark terrain)
+          const rawColor = (ann.color ?? COLORS.parchment).toLowerCase();
+          const lowContrastDark = ['#0d192b', '#1c2f46', '#1e4f9c', '#234fb5', '#1a365d', '#0b2545'].includes(rawColor);
+          const txtColor = lowContrastDark ? COLORS.parchment : (ann.color ?? COLORS.parchment);
+
           return (
-            <g
-              key={`ann-${idx}`}
-              opacity={op}
-              transform={`translate(${ax.toFixed(1)}, ${(ay + ty).toFixed(1)}) scale(${sc.toFixed(3)})`}
-            >
-              {ann.pill && (
-                <rect
-                  x={-pillW / 2}
-                  y={-fs - 4}
-                  width={pillW}
-                  height={pillH}
-                  rx={5}
-                  fill="rgba(13, 25, 43, 0.84)"
-                  stroke="rgba(201, 154, 59, 0.58)"
-                  strokeWidth={1.3}
-                />
+            <g key={`ann-${idx}`} opacity={op}>
+              {drawLeader && (
+                <g>
+                  <line
+                    x1={pt[0]}
+                    y1={pt[1]}
+                    x2={ax}
+                    y2={ay + ty}
+                    stroke={COLORS.brass}
+                    strokeWidth={1.8}
+                    strokeOpacity={0.9}
+                  />
+                  <circle
+                    cx={pt[0]}
+                    cy={pt[1]}
+                    r={4.8}
+                    fill={COLORS.brass}
+                    stroke={COLORS.oceanBase}
+                    strokeWidth={1.6}
+                  />
+                </g>
               )}
-              <text
-                x={0}
-                y={0}
-                textAnchor="middle"
-                fill={ann.color ?? COLORS.parchment}
-                fontFamily={FONTS.display}
-                fontWeight={700}
-                fontSize={fs}
-                letterSpacing="0.11em"
-                style={
-                  ann.pill
-                    ? undefined
-                    : {
-                        paintOrder: 'stroke',
-                        stroke: 'rgba(13, 25, 43, 0.94)',
-                        strokeWidth: 6.5,
-                      }
-                }
+              <g
+                transform={`translate(${ax.toFixed(1)}, ${(ay + ty).toFixed(1)}) scale(${sc.toFixed(3)})`}
               >
-                {ann.text.toUpperCase()}
-              </text>
-              {ann.subtext && (
+                {usePill && (
+                  <rect
+                    x={-pillW / 2}
+                    y={-pillH / 2}
+                    width={pillW}
+                    height={pillH}
+                    rx={4}
+                    fill="rgba(10, 20, 36, 0.90)"
+                    stroke="rgba(201, 154, 59, 0.72)"
+                    strokeWidth={1.3}
+                  />
+                )}
                 <text
                   x={0}
-                  y={fs + 4}
+                  y={ann.subtext ? -4 : 6}
                   textAnchor="middle"
-                  fill="rgba(247, 240, 226, 0.88)"
-                  fontFamily={FONTS.ui}
+                  fill={txtColor}
+                  fontFamily={FONTS.display}
                   fontWeight={700}
-                  fontSize={Math.max(14, fs - 5)}
-                  letterSpacing="0.06em"
-                  style={{
-                    paintOrder: 'stroke',
-                    stroke: 'rgba(13, 25, 43, 0.92)',
-                    strokeWidth: 5,
-                  }}
+                  fontSize={fs}
+                  letterSpacing="0.09em"
+                  style={
+                    usePill
+                      ? undefined
+                      : {
+                          paintOrder: 'stroke',
+                          stroke: 'rgba(10, 20, 36, 0.96)',
+                          strokeWidth: 6.5,
+                        }
+                  }
                 >
-                  {ann.subtext.toUpperCase()}
+                  {ann.text.toUpperCase()}
                 </text>
-              )}
+                {ann.subtext && (
+                  <text
+                    x={0}
+                    y={fs + 2}
+                    textAnchor="middle"
+                    fill="rgba(247, 240, 226, 0.92)"
+                    fontFamily={FONTS.ui}
+                    fontWeight={700}
+                    fontSize={Math.max(14, fs - 4)}
+                    letterSpacing="0.06em"
+                  >
+                    {ann.subtext.toUpperCase()}
+                  </text>
+                )}
+              </g>
             </g>
           );
         })}
@@ -1364,25 +1464,47 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
                 stroke={COLORS.white}
                 strokeWidth={2.5}
               />
-              {ping.label && (
-                <text
-                  x={lox}
-                  y={loy}
-                  textAnchor={anchorEnd ? 'end' : 'start'}
-                  fill={COLORS.white}
-                  fontFamily={FONTS.ui}
-                  fontWeight={700}
-                  fontSize={20}
-                  letterSpacing="0.06em"
-                  style={{
-                    paintOrder: 'stroke',
-                    stroke: COLORS.oceanBase,
-                    strokeWidth: 6,
-                  }}
-                >
-                  {ping.label.toUpperCase()}
-                </text>
-              )}
+              {ping.label && (() => {
+                const fs = 17;
+                const pw = Math.max(94, ping.label.length * (fs * 0.72) + 24);
+                const ph = 28;
+                const pxCenter = anchorEnd ? lox - pw / 2 : lox + pw / 2;
+                const pyCenter = loy - 6;
+                return (
+                  <g>
+                    <line
+                      x1={0}
+                      y1={0}
+                      x2={anchorEnd ? lox : lox}
+                      y2={pyCenter}
+                      stroke="rgba(247, 240, 226, 0.78)"
+                      strokeWidth={1.6}
+                    />
+                    <rect
+                      x={pxCenter - pw / 2}
+                      y={pyCenter - ph / 2}
+                      width={pw}
+                      height={ph}
+                      rx={4}
+                      fill="rgba(10, 20, 36, 0.90)"
+                      stroke="rgba(247, 240, 226, 0.56)"
+                      strokeWidth={1.2}
+                    />
+                    <text
+                      x={pxCenter}
+                      y={pyCenter + 6}
+                      textAnchor="middle"
+                      fill={COLORS.white}
+                      fontFamily={FONTS.ui}
+                      fontWeight={700}
+                      fontSize={fs}
+                      letterSpacing="0.06em"
+                    >
+                      {ping.label.toUpperCase()}
+                    </text>
+                  </g>
+                );
+              })()}
             </g>
           );
         })}

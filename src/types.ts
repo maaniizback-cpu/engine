@@ -19,10 +19,36 @@ export type SceneCategory =
   | 'board';
 
 export type TransitionStyle =
+  | 'cut'
+  | 'slide_left'
+  | 'slide_right'
   | 'cross_dissolve'
-  | 'dip_to_dark'
+  | 'blur_focus'
   | 'zoom_blur'
-  | 'cut';
+  | 'dip_to_dark';
+
+export type RobArmPose =
+  | 'rest'
+  | 'point_left'
+  | 'point_right'
+  | 'present'
+  | 'thinking'
+  | 'holding_scroll';
+
+export interface LipSyncData {
+  fps: number;
+  frame_count: number;
+  speech_end_ms?: number;
+  threshold_open_db?: number;
+  threshold_wide_db?: number;
+  states: number[];
+}
+
+export interface YearCue {
+  at_ms: number;
+  year: string;
+  sync_phrase?: string;
+}
 
 export type RobPoseName =
   | 'pointing_left'
@@ -219,6 +245,8 @@ export interface MapAnnotation {
   delay_ms?: number;
   reveal_ms?: number;
   label_offset?: [number, number];
+  leader_offset?: [number, number];
+  anchor_pin?: boolean;
   font_size?: number;
   pill?: boolean;
   sync_phrase?: string;
@@ -494,6 +522,7 @@ export interface TimelineScene {
   end_ms: number;
   chapter?: string;
   year?: string;
+  year_cues?: YearCue[];
   headline?: string;
   narration?: string;
   sync_phrase?: string;
@@ -520,6 +549,7 @@ export interface TimelineSpec {
   /** Global ms timestamp where the final spoken word ends (locks Rob's mouth closed after) */
   speech_end_ms?: number;
   rms_file?: string;
+  lip_sync_file?: string;
   chapters?: ChapterItem[];
   bgm_cues: BgmCue[];
   sfx_cues: SfxCue[];

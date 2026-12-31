@@ -41,98 +41,82 @@
       "track": "hook_tension",
       "start_ms": 0,
       "end_ms": 87100,
-      "crossfade_s": 1.8
+      "crossfade_s": 3.2
     },
     {
       "track": "atlas_pulse",
       "start_ms": 87100,
       "end_ms": 201760,
-      "crossfade_s": 1.8
+      "crossfade_s": 3.2
     },
     {
       "track": "crisis_drone",
       "start_ms": 201760,
       "end_ms": 336680,
-      "crossfade_s": 1.8
+      "crossfade_s": 3.2
     },
     {
       "track": "atlas_pulse",
       "start_ms": 336680,
       "end_ms": 467780,
-      "crossfade_s": 1.8
+      "crossfade_s": 3.2
     },
     {
       "track": "crisis_drone",
       "start_ms": 467780,
       "end_ms": 551600,
-      "crossfade_s": 1.8
+      "crossfade_s": 3.2
     },
     {
       "track": "atlas_pulse",
       "start_ms": 551600,
       "end_ms": 679460,
-      "crossfade_s": 1.8
+      "crossfade_s": 3.2
     },
     {
       "track": "hook_tension",
       "start_ms": 679460,
       "end_ms": 810740,
-      "crossfade_s": 1.8
+      "crossfade_s": 3.2
     },
     {
       "track": "crisis_drone",
       "start_ms": 810740,
       "end_ms": 942020,
-      "crossfade_s": 1.8
+      "crossfade_s": 3.2
     },
     {
-      "track": "crisis_drone",
+      "track": "hook_tension",
       "start_ms": 942020,
       "end_ms": 1043960,
-      "crossfade_s": 1.8
+      "crossfade_s": 3.2
     },
     {
       "track": "atlas_pulse",
       "start_ms": 1043960,
       "end_ms": 1162380,
-      "crossfade_s": 1.8
+      "crossfade_s": 3.2
     },
     {
       "track": "hook_tension",
       "start_ms": 1162380,
       "end_ms": 1287240,
-      "crossfade_s": 1.8
+      "crossfade_s": 3.2
     },
     {
       "track": "atlas_pulse",
       "start_ms": 1287240,
       "end_ms": 1360240,
-      "crossfade_s": 1.8
+      "crossfade_s": 3.2
     },
     {
       "track": "resolution_warm",
       "start_ms": 1360240,
       "end_ms": 1472627,
-      "crossfade_s": 2.0
+      "crossfade_s": 3.2
     }
   ],
-  "silence_drops": [
-    {
-      "start_ms": 242780,
-      "duration_ms": 1500,
-      "label": "Ch 1: left 26 hours later"
-    },
-    {
-      "start_ms": 996000,
-      "duration_ms": 1500,
-      "label": "Ch 4: Axis factories under bombardment"
-    },
-    {
-      "start_ms": 1363440,
-      "duration_ms": 1500,
-      "label": "Ch 6: Lincoln 1838 Lyceum Address"
-    }
-  ],
+  "silence_drops": [],
   "sfx_cues": [
     {
       "sfx": "pin_pop",
@@ -467,7 +451,7 @@
       "chapter": "The Six-Layer Fortress",
       "year": "1939",
       "headline": "SEPTEMBER 1939: EUROPE AT WAR",
-      "transition": "dip_to_dark",
+      "transition": "cut",
       "map": {
         "center": [
           11,
@@ -629,7 +613,7 @@
       "sync_phrase": "general george",
       "chapter": "The Six-Layer Fortress",
       "year": "1939",
-      "transition": "dip_to_dark",
+      "transition": "blur_focus",
       "rob_cutaway": {
         "backdrop_type": "map",
         "backdrop_map": {
@@ -714,7 +698,7 @@
       "chapter": "The Six-Layer Fortress",
       "year": "1939",
       "headline": "UNDER 200,000 ACTIVE TROOPS",
-      "transition": "dip_to_dark",
+      "transition": "slide_right",
       "map": {
         "center": [
           -96,
@@ -734,10 +718,14 @@
             "opacity": 0.62,
             "label": "UNITED STATES",
             "label_pos": [
-              -98,
-              41
+              -107.0,
+              43.2
             ],
-            "label_angle": -2
+            "label_angle": -2,
+            "label_offset": [
+              0,
+              0
+            ]
           }
         ],
         "radar_pings": [
@@ -780,8 +768,8 @@
             "label": "FT. RILEY",
             "color": "#C99A3B",
             "label_offset": [
-              16,
-              -24
+              28,
+              34
             ],
             "delay_ms": 3000
           }
@@ -797,9 +785,9 @@
       "sync_phrase": "ranked somewhere",
       "chapter": "The Six-Layer Fortress",
       "year": "1939",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "parchment_board": {
-        "variant": "slate",
+        "variant": "parchment",
         "title": "THE 1939 BASELINE",
         "subtitle": "BEFORE SUPERPOWER SCALE",
         "rob_side": "right",
@@ -1172,11 +1160,11 @@
       "type": "map",
       "category": "map",
       "start_ms": 72240,
-      "end_ms": 86500,
+      "end_ms": 87100,
       "chapter": "The Six-Layer Fortress",
       "year": "1838",
       "headline": "SPRINGFIELD, ILLINOIS, 1838",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map": {
         "center": [
           -89.65,
@@ -1226,10 +1214,10 @@
       "id": "bar_ch1_atlas",
       "type": "chapter_atlas_bar",
       "category": "chapter_bar",
-      "start_ms": 86500,
+      "start_ms": 87100,
       "end_ms": 90100,
       "chapter": "Ch 1: The Two-Ocean Moat & Supply-Line Killers (1776 & 1812)",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "chapter_atlas_bar": {
         "chapter_index": 2,
         "chapter_label": "CHAPTER 1 OF 6",
@@ -1276,7 +1264,7 @@
       "chapter": "Ch 1: The Two-Ocean Moat",
       "year": "1776",
       "headline": "THE TWO-OCEAN MOAT",
-      "transition": "dip_to_dark",
+      "transition": "slide_right",
       "map": {
         "center": [
           -95,
@@ -1368,7 +1356,12 @@
             "color": "#F7F0E2",
             "delay_ms": 7440,
             "font_size": 19,
-            "sync_phrase": "bread"
+            "sync_phrase": "bread",
+            "label_offset": [
+              -135,
+              -84
+            ],
+            "anchor_pin": true
           },
           {
             "lon": -96.0,
@@ -1377,7 +1370,12 @@
             "color": "#F0C05A",
             "delay_ms": 8920,
             "font_size": 19,
-            "sync_phrase": "boots"
+            "sync_phrase": "boots",
+            "label_offset": [
+              135,
+              -84
+            ],
+            "anchor_pin": true
           },
           {
             "lon": -96.0,
@@ -1386,7 +1384,12 @@
             "color": "#E04B43",
             "delay_ms": 10640,
             "font_size": 19,
-            "sync_phrase": "gunpowder"
+            "sync_phrase": "gunpowder",
+            "label_offset": [
+              -148,
+              86
+            ],
+            "anchor_pin": true
           },
           {
             "lon": -96.0,
@@ -1395,7 +1398,41 @@
             "color": "#72D6B8",
             "delay_ms": 12520,
             "font_size": 19,
-            "sync_phrase": "hay"
+            "sync_phrase": "hay",
+            "label_offset": [
+              152,
+              86
+            ],
+            "anchor_pin": true
+          }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -95,
+              36
+            ],
+            "scale": 380.0,
+            "zoom": 0.98
+          },
+          {
+            "at_ms": 8208,
+            "center": [
+              -94.1,
+              35.77
+            ],
+            "scale": 380.0,
+            "zoom": 1.06
+          },
+          {
+            "at_ms": 18240,
+            "center": [
+              -93.0,
+              35.5
+            ],
+            "scale": 380.0,
+            "zoom": 1.14
           }
         ]
       },
@@ -1409,7 +1446,7 @@
       "end_ms": 116100,
       "chapter": "Ch 1: The Two-Ocean Moat",
       "year": "1776",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "parchment_board": {
         "variant": "parchment",
         "title": "THE TRANSOCEANIC TAX",
@@ -1701,7 +1738,12 @@
             "color": "#F0C05A",
             "delay_ms": 11520,
             "font_size": 18,
-            "sync_phrase": "coal for"
+            "sync_phrase": "coal for",
+            "label_offset": [
+              0,
+              26
+            ],
+            "anchor_pin": true
           },
           {
             "lon": -42,
@@ -1724,6 +1766,35 @@
               30
             ],
             "delay_ms": 25000
+          }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -38,
+              46
+            ],
+            "scale": 640.0,
+            "zoom": 1.05
+          },
+          {
+            "at_ms": 13905,
+            "center": [
+              -41.6,
+              45.1
+            ],
+            "scale": 640.0,
+            "zoom": 1.115
+          },
+          {
+            "at_ms": 30900,
+            "center": [
+              -46,
+              44
+            ],
+            "scale": 640.0,
+            "zoom": 1.18
           }
         ]
       },
@@ -1804,8 +1875,8 @@
             "label": "YORKTOWN",
             "color": "#C8322B",
             "label_offset": [
-              -24,
-              -28
+              -26,
+              26
             ],
             "delay_ms": 21040,
             "sync_phrase": "chesapeake bay"
@@ -1854,7 +1925,12 @@
             "text": "FRENCH FUNDS & TROOPS",
             "color": "#72D6B8",
             "delay_ms": 11600,
-            "font_size": 18
+            "font_size": 18,
+            "label_offset": [
+              140,
+              -140
+            ],
+            "anchor_pin": true
           },
           {
             "lon": -71.5,
@@ -1863,7 +1939,41 @@
             "color": "#F0C05A",
             "delay_ms": 13900,
             "font_size": 18,
-            "sync_phrase": "gunpowder"
+            "sync_phrase": "gunpowder",
+            "label_offset": [
+              40,
+              120
+            ],
+            "anchor_pin": true
+          }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -72,
+              37.5
+            ],
+            "scale": 1450.0,
+            "zoom": 0.9
+          },
+          {
+            "at_ms": 14274,
+            "center": [
+              -73.35,
+              37.27
+            ],
+            "scale": 1450.0,
+            "zoom": 1.025
+          },
+          {
+            "at_ms": 31720,
+            "center": [
+              -75,
+              37.0
+            ],
+            "scale": 1450.0,
+            "zoom": 1.15
           }
         ]
       },
@@ -1980,6 +2090,35 @@
             "delay_ms": 6000,
             "font_size": 18
           }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -38,
+              44
+            ],
+            "scale": 620.0,
+            "zoom": 0.96
+          },
+          {
+            "at_ms": 5283,
+            "center": [
+              -42.5,
+              43.1
+            ],
+            "scale": 620.0,
+            "zoom": 1.04
+          },
+          {
+            "at_ms": 11740,
+            "center": [
+              -48,
+              42
+            ],
+            "scale": 620.0,
+            "zoom": 1.12
+          }
         ]
       }
     },
@@ -1992,7 +2131,7 @@
       "chapter": "Ch 1: The Two-Ocean Moat",
       "year": "1814",
       "headline": "RETURN TO THE CHESAPEAKE",
-      "transition": "zoom_blur",
+      "transition": "cross_dissolve",
       "map": {
         "center": [
           -76.35,
@@ -2067,7 +2206,7 @@
       "chapter": "Ch 1: The Two-Ocean Moat",
       "year": "1814",
       "headline": "WHITE HOUSE, AUGUST 1814",
-      "transition": "zoom_blur",
+      "transition": "cross_dissolve",
       "reconstruction": {
         "src": "episode/media/scenes/recon_01_white_house_1814.jpg",
         "media_type": "image",
@@ -2088,7 +2227,7 @@
       "chapter": "Ch 1: The Two-Ocean Moat",
       "year": "1814",
       "headline": "THE CAPITAL IN FLAMES",
-      "transition": "dip_to_dark",
+      "transition": "cut",
       "map": {
         "center": [
           -77.04,
@@ -2119,6 +2258,35 @@
               -28
             ]
           }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -77.04,
+              38.9
+            ],
+            "scale": 3800.0,
+            "zoom": 1.0
+          },
+          {
+            "at_ms": 4248,
+            "center": [
+              -76.23,
+              38.63
+            ],
+            "scale": 3800.0,
+            "zoom": 1.06
+          },
+          {
+            "at_ms": 9440,
+            "center": [
+              -75.24,
+              38.3
+            ],
+            "scale": 3800.0,
+            "zoom": 1.12
+          }
         ]
       },
       "archival_inset": {
@@ -2138,7 +2306,7 @@
       "end_ms": 247080,
       "chapter": "Ch 1: The Two-Ocean Moat",
       "year": "1814",
-      "transition": "dip_to_dark",
+      "transition": "blur_focus",
       "rob_cutaway": {
         "backdrop_type": "map",
         "backdrop_map": {
@@ -2298,6 +2466,35 @@
             ],
             "delay_ms": 11000
           }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -75,
+              42
+            ],
+            "scale": 1650.0,
+            "zoom": 1.0
+          },
+          {
+            "at_ms": 11862,
+            "center": [
+              -74.55,
+              42.67
+            ],
+            "scale": 1650.0,
+            "zoom": 1.075
+          },
+          {
+            "at_ms": 26360,
+            "center": [
+              -74,
+              43.5
+            ],
+            "scale": 1650.0,
+            "zoom": 1.15
+          }
         ]
       },
       "sync_phrase": "a violent summer"
@@ -2390,7 +2587,7 @@
       "chapter": "Ch 1: The Two-Ocean Moat",
       "year": "1814",
       "headline": "CONTROL OF THE GREAT LAKES",
-      "transition": "dip_to_dark",
+      "transition": "slide_right",
       "map": {
         "center": [
           -81,
@@ -2446,6 +2643,35 @@
             "delay_ms": 11180,
             "size": 42
           }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -81,
+              44.5
+            ],
+            "scale": 1320.0,
+            "zoom": 0.96
+          },
+          {
+            "at_ms": 10458,
+            "center": [
+              -80.19,
+              44.23
+            ],
+            "scale": 1320.0,
+            "zoom": 1.05
+          },
+          {
+            "at_ms": 23240,
+            "center": [
+              -79.2,
+              43.9
+            ],
+            "scale": 1320.0,
+            "zoom": 1.14
+          }
         ]
       },
       "rule_stamp": {
@@ -2463,9 +2689,9 @@
       "end_ms": 332400,
       "chapter": "Ch 1: The Two-Ocean Moat",
       "year": "1814",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "parchment_board": {
-        "variant": "slate",
+        "variant": "parchment",
         "title": "RAIDS VS. OCCUPATION",
         "subtitle": "CONTINENTAL VS. OCEAN LOGISTICS",
         "rob_side": "left",
@@ -2514,11 +2740,11 @@
       "type": "map_pin_anchor",
       "category": "map_pin",
       "start_ms": 332400,
-      "end_ms": 336680,
+      "end_ms": 337280,
       "sync_phrase": "something inside the",
       "chapter": "Ch 1: The Two-Ocean Moat",
       "year": "1776\u20131814",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map_pin_anchor": {
         "eyebrow": "PIN TO THE MAP",
         "year": "1776\u20131814",
@@ -2550,10 +2776,10 @@
       "id": "bar_ch2_atlas",
       "type": "chapter_atlas_bar",
       "category": "chapter_bar",
-      "start_ms": 336680,
+      "start_ms": 337280,
       "end_ms": 340280,
       "chapter": "Ch 2: The Geography Cheat Code (Mississippi Basin & Mountains)",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "chapter_atlas_bar": {
         "chapter_index": 3,
         "chapter_label": "CHAPTER 2 OF 6",
@@ -2730,8 +2956,8 @@
               43.8
             ],
             "label_offset": [
-              -76,
-              -12
+              -88,
+              -10
             ],
             "width": 4.8,
             "delay_ms": 9080,
@@ -2807,8 +3033,8 @@
               39.1
             ],
             "label_offset": [
-              0,
-              26
+              52,
+              22
             ],
             "width": 3.8,
             "delay_ms": 11500,
@@ -2884,8 +3110,8 @@
               45.2
             ],
             "label_offset": [
-              -20,
-              -24
+              -24,
+              -28
             ],
             "width": 3.8,
             "delay_ms": 12340,
@@ -2937,8 +3163,8 @@
               34.7
             ],
             "label_offset": [
-              10,
-              28
+              54,
+              34
             ],
             "width": 3.2,
             "delay_ms": 13140,
@@ -2978,8 +3204,8 @@
               40.7
             ],
             "label_offset": [
-              62,
-              -16
+              74,
+              -22
             ],
             "width": 3.0,
             "delay_ms": 14060,
@@ -3031,8 +3257,8 @@
               37.7
             ],
             "label_offset": [
-              0,
-              26
+              -42,
+              32
             ],
             "width": 3.2,
             "delay_ms": 14860,
@@ -3053,16 +3279,6 @@
             "delay_ms": 21300
           }
         ],
-        "spheres": [
-          {
-            "lon": -92.0,
-            "lat": 37.5,
-            "radius_px": 220,
-            "color": "#4AC6FF",
-            "opacity": 0.22,
-            "delay_ms": 17000
-          }
-        ],
         "annotations": [
           {
             "lon": -96.5,
@@ -3072,6 +3288,35 @@
             "delay_ms": 30960,
             "font_size": 19,
             "sync_phrase": "natural highway"
+          }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -92,
+              38
+            ],
+            "scale": 1050.0,
+            "zoom": 0.96
+          },
+          {
+            "at_ms": 15579,
+            "center": [
+              -91.55,
+              37.33
+            ],
+            "scale": 1050.0,
+            "zoom": 1.07
+          },
+          {
+            "at_ms": 34620,
+            "center": [
+              -91,
+              36.5
+            ],
+            "scale": 1050.0,
+            "zoom": 1.18
           }
         ]
       },
@@ -3086,7 +3331,7 @@
       "chapter": "Ch 2: The Geography Cheat Code",
       "year": "1811",
       "headline": "THE RAIN-FED HEARTLAND",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map": {
         "center": [
           -93,
@@ -3233,7 +3478,7 @@
       "end_ms": 413940,
       "chapter": "Ch 2: The Geography Cheat Code",
       "year": "1811",
-      "transition": "dip_to_dark",
+      "transition": "slide_right",
       "parchment_board": {
         "variant": "parchment",
         "title": "WALLS AROUND THE YARD",
@@ -3479,7 +3724,7 @@
       "chapter": "Ch 2: The Geography Cheat Code",
       "year": "1811",
       "headline": "VOYAGE OF THE NEW ORLEANS",
-      "transition": "dip_to_dark",
+      "transition": "cross_dissolve",
       "map": {
         "center": [
           -86,
@@ -3665,7 +3910,7 @@
       "chapter": "Ch 2: The Geography Cheat Code",
       "year": "1811",
       "headline": "NEW MADRID EARTHQUAKE, 1811",
-      "transition": "zoom_blur",
+      "transition": "cross_dissolve",
       "reconstruction": {
         "src": "episode/media/scenes/recon_02_new_madrid_1811.jpg",
         "media_type": "image",
@@ -4017,7 +4262,7 @@
       "chapter": "Ch 2: The Geography Cheat Code",
       "year": "1825",
       "headline": "UNION, CANALS & DISPOSSESSION",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map": {
         "center": [
           -84,
@@ -4149,7 +4394,7 @@
               46,
               -42
             ],
-            "delay_ms": 17500,
+            "delay_ms": 17340,
             "sync_phrase": "the erie canal"
           }
         ],
@@ -4206,7 +4451,7 @@
       "sync_phrase": "of the indigenous",
       "chapter": "Ch 2: The Geography Cheat Code",
       "year": "1811",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map_pin_anchor": {
         "eyebrow": "PIN TO THE MAP",
         "year": "1811",
@@ -4239,10 +4484,10 @@
       "type": "split_contrast",
       "category": "mini_skit",
       "start_ms": 529780,
-      "end_ms": 552000,
+      "end_ms": 553180,
       "chapter": "Ch 2: The Geography Cheat Code",
       "year": "1800",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "split_contrast": {
         "vs_label": "VS",
         "left": {
@@ -4272,10 +4517,10 @@
       "id": "bar_ch3_atlas",
       "type": "chapter_atlas_bar",
       "category": "chapter_bar",
-      "start_ms": 552000,
-      "end_ms": 556000,
+      "start_ms": 553180,
+      "end_ms": 556180,
       "chapter": "Ch 3: Clearing the Continent (1803-1867)",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "chapter_atlas_bar": {
         "chapter_index": 4,
         "chapter_label": "CHAPTER 3 OF 6",
@@ -4317,12 +4562,12 @@
       "id": "s29_ch3_1800_encircled_map",
       "type": "map",
       "category": "map",
-      "start_ms": 556000,
+      "start_ms": 556180,
       "end_ms": 590460,
       "chapter": "Ch 3: Clearing the Continent",
       "year": "1800",
       "headline": "BOXED IN BY FOUR EMPIRES",
-      "transition": "dip_to_dark",
+      "transition": "cross_dissolve",
       "map": {
         "center": [
           -102,
@@ -4498,11 +4743,15 @@
             "opacity": 0.68,
             "label": "UNITED STATES",
             "label_pos": [
-              -81.5,
-              37.0
+              -81.0,
+              38.0
             ],
             "label_angle": -4,
-            "delay_ms": 0
+            "delay_ms": 0,
+            "label_offset": [
+              135,
+              -36
+            ]
           },
           {
             "name": "United Kingdom",
@@ -4517,8 +4766,12 @@
               56
             ],
             "reveal_mode": "wipe_south",
-            "delay_ms": 180,
-            "sync_phrase": "british canada"
+            "delay_ms": 0,
+            "sync_phrase": "british canada",
+            "label_offset": [
+              0,
+              -18
+            ]
           },
           {
             "name": "Spain",
@@ -4679,12 +4932,16 @@
             "opacity": 0.66,
             "label": "SPAIN",
             "label_pos": [
-              -106,
-              26
+              -108.0,
+              31.0
             ],
             "reveal_mode": "fade",
-            "delay_ms": 2580,
-            "sync_phrase": "spain held"
+            "delay_ms": 2400,
+            "sync_phrase": "spain held",
+            "label_offset": [
+              -95,
+              22
+            ]
           },
           {
             "name": "Russian Alaska",
@@ -4725,7 +4982,7 @@
               63
             ],
             "reveal_mode": "radial",
-            "delay_ms": 13680,
+            "delay_ms": 13500,
             "sync_phrase": "russian fur"
           }
         ],
@@ -4954,10 +5211,10 @@
             "label": "NEW ORLEANS",
             "color": "#C8322B",
             "label_offset": [
-              62,
-              24
+              28,
+              38
             ],
-            "delay_ms": 24480,
+            "delay_ms": 24300,
             "sync_phrase": "new orleans"
           }
         ],
@@ -5004,17 +5261,23 @@
             "delay_ms": 3240,
             "font_size": 15,
             "label_offset": [
-              78,
-              12
-            ]
+              110,
+              62
+            ],
+            "anchor_pin": true
           },
           {
-            "lon": -99.5,
-            "lat": 41.0,
+            "lon": -101.5,
+            "lat": 41.5,
             "text": "LOUISIANA \u2192 FRANCE (1800)",
             "color": "#9CCBFF",
             "delay_ms": 9120,
-            "font_size": 17
+            "font_size": 17,
+            "label_offset": [
+              -120,
+              -48
+            ],
+            "anchor_pin": true
           }
         ]
       },
@@ -5029,7 +5292,7 @@
       "chapter": "Ch 3: Clearing the Continent",
       "year": "1803",
       "headline": "PARIS MINISTRY, APRIL 1803",
-      "transition": "zoom_blur",
+      "transition": "cross_dissolve",
       "reconstruction": {
         "src": "episode/media/scenes/recon_03_louisiana_1803.jpg",
         "media_type": "image",
@@ -5638,7 +5901,7 @@
       "chapter": "Ch 3: Clearing the Continent",
       "year": "1819",
       "headline": "ADAMS-ONIS TREATY, 1819",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map": {
         "center": [
           -84,
@@ -5743,7 +6006,7 @@
       "end_ms": 707420,
       "chapter": "Ch 3: Clearing the Continent",
       "year": "1823",
-      "transition": "dip_to_dark",
+      "transition": "slide_right",
       "parchment_board": {
         "variant": "parchment",
         "title": "THE MONROE DOCTRINE",
@@ -5889,7 +6152,7 @@
       "chapter": "Ch 3: Clearing the Continent",
       "year": "1867",
       "headline": "ALASKA FOR TWO CENTS AN ACRE",
-      "transition": "dip_to_dark",
+      "transition": "cut",
       "map": {
         "center": [
           -150,
@@ -5986,7 +6249,7 @@
       "end_ms": 765920,
       "chapter": "Ch 3: Clearing the Continent",
       "year": "1867",
-      "transition": "dip_to_dark",
+      "transition": "blur_focus",
       "rob_cutaway": {
         "backdrop_type": "map",
         "backdrop_map": {
@@ -6051,7 +6314,7 @@
       "chapter": "Ch 3: Clearing the Continent",
       "year": "1867",
       "headline": "NEVER EMPTY LAND",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map": {
         "center": [
           -98,
@@ -6104,7 +6367,12 @@
             "text": "COMANCHE",
             "color": "#F0C05A",
             "delay_ms": 2500,
-            "font_size": 20
+            "font_size": 20,
+            "label_offset": [
+              30,
+              26
+            ],
+            "anchor_pin": true
           },
           {
             "lon": -109.5,
@@ -6112,7 +6380,12 @@
             "text": "NAVAJO",
             "color": "#72D6B8",
             "delay_ms": 3200,
-            "font_size": 20
+            "font_size": 20,
+            "label_offset": [
+              -38,
+              -22
+            ],
+            "anchor_pin": true
           },
           {
             "lon": -121.0,
@@ -6135,7 +6408,7 @@
       "sync_phrase": "decades of broken",
       "chapter": "Ch 3: Clearing the Continent",
       "year": "1803\u20131867",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map_pin_anchor": {
         "eyebrow": "PIN TO THE MAP",
         "year": "1803\u20131867",
@@ -6168,10 +6441,10 @@
       "type": "split_contrast",
       "category": "mini_skit",
       "start_ms": 785520,
-      "end_ms": 810500,
+      "end_ms": 811100,
       "chapter": "Ch 3: Clearing the Continent",
       "year": "1870",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "split_contrast": {
         "vs_label": "VS",
         "left": {
@@ -6201,10 +6474,10 @@
       "id": "bar_ch4_atlas",
       "type": "chapter_atlas_bar",
       "category": "chapter_bar",
-      "start_ms": 810500,
+      "start_ms": 811100,
       "end_ms": 814100,
       "chapter": "Ch 4: The Industrial Trap (WWII & Yamamoto's Warning)",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "chapter_atlas_bar": {
         "chapter_index": 5,
         "chapter_label": "CHAPTER 4 OF 6",
@@ -6298,7 +6571,7 @@
             "lat": 42.0,
             "text": "< 200,000 TROOPS",
             "color": "#F0C05A",
-            "delay_ms": 3260,
+            "delay_ms": 2440,
             "font_size": 22,
             "sync_phrase": "fewer than"
           },
@@ -6333,7 +6606,7 @@
       "chapter": "Ch 4: The Industrial Trap",
       "year": "1939",
       "headline": "HIDDEN INDUSTRIAL DEPTH",
-      "transition": "dip_to_dark",
+      "transition": "cross_dissolve",
       "map": {
         "center": [
           -96,
@@ -6431,7 +6704,7 @@
             "lat": 48.0,
             "text": "SEDANS \u2192 BOMBERS",
             "color": "#F0C05A",
-            "delay_ms": 19580,
+            "delay_ms": 18920,
             "font_size": 22,
             "sync_phrase": "stop making sedans"
           }
@@ -6448,7 +6721,7 @@
       "chapter": "Ch 4: The Industrial Trap",
       "year": "1940",
       "headline": "TOKYO BRIEFING, AUTUMN 1940",
-      "transition": "zoom_blur",
+      "transition": "cross_dissolve",
       "reconstruction": {
         "src": "episode/media/scenes/recon_04_yamamoto_1940.jpg",
         "media_type": "image",
@@ -6469,7 +6742,7 @@
       "chapter": "Ch 4: The Industrial Trap",
       "year": "1940",
       "headline": "SIX TO TWELVE MONTHS",
-      "transition": "dip_to_dark",
+      "transition": "cut",
       "map": {
         "center": [
           155,
@@ -6563,7 +6836,7 @@
       "end_ms": 911100,
       "chapter": "Ch 4: The Industrial Trap",
       "year": "1941",
-      "transition": "dip_to_dark",
+      "transition": "blur_focus",
       "rob_cutaway": {
         "backdrop_type": "map",
         "backdrop_map": {
@@ -6628,7 +6901,7 @@
       "chapter": "Ch 4: The Industrial Trap",
       "year": "1941",
       "headline": "PEARL HARBOR TRIGGERS RETOOL",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map": {
         "center": [
           -115,
@@ -6720,9 +6993,9 @@
       "end_ms": 942020,
       "chapter": "Ch 4: The Industrial Trap",
       "year": "1942",
-      "transition": "dip_to_dark",
+      "transition": "slide_right",
       "parchment_board": {
-        "variant": "slate",
+        "variant": "parchment",
         "title": "THE ASSEMBLY-LINE ARSENAL",
         "subtitle": "DETROIT TO RICHMOND, 1942",
         "rob_side": "left",
@@ -6765,7 +7038,7 @@
       "chapter": "Ch 4: The Industrial Trap",
       "year": "1942",
       "headline": "SS ROBERT E. PEARY, 1942",
-      "transition": "zoom_blur",
+      "transition": "cross_dissolve",
       "reconstruction": {
         "src": "episode/media/scenes/recon_05_peary_1942.jpg",
         "media_type": "image",
@@ -6817,6 +7090,35 @@
               -28
             ]
           }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -122.35,
+              37.94
+            ],
+            "scale": 1950.0,
+            "zoom": 1.0
+          },
+          {
+            "at_ms": 3951,
+            "center": [
+              -121.54,
+              37.67
+            ],
+            "scale": 1950.0,
+            "zoom": 1.075
+          },
+          {
+            "at_ms": 8780,
+            "center": [
+              -120.55,
+              37.34
+            ],
+            "scale": 1950.0,
+            "zoom": 1.15
+          }
         ]
       },
       "archival_inset": {
@@ -6838,7 +7140,7 @@
       "chapter": "Ch 4: The Industrial Trap",
       "year": "1945",
       "headline": "OCEAN OF STEEL, 1945",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map": {
         "center": [
           -55,
@@ -6944,6 +7246,35 @@
             "font_size": 19,
             "sync_phrase": "90 000 tanks"
           }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -55,
+              36
+            ],
+            "scale": 430.0,
+            "zoom": 0.96
+          },
+          {
+            "at_ms": 14760,
+            "center": [
+              -56.35,
+              35.55
+            ],
+            "scale": 430.0,
+            "zoom": 1.05
+          },
+          {
+            "at_ms": 32800,
+            "center": [
+              -58,
+              35
+            ],
+            "scale": 430.0,
+            "zoom": 1.14
+          }
         ]
       },
       "sync_phrase": "part of that"
@@ -6957,7 +7288,7 @@
       "sync_phrase": "and more than",
       "chapter": "Ch 4: The Industrial Trap",
       "year": "1945",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map_pin_anchor": {
         "eyebrow": "PIN TO THE MAP",
         "year": "1945",
@@ -6993,7 +7324,7 @@
       "end_ms": 1006840,
       "chapter": "Ch 4: The Industrial Trap",
       "year": "1945",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "split_contrast": {
         "vs_label": "VS",
         "left": {
@@ -7030,11 +7361,11 @@
       "type": "map",
       "category": "map",
       "start_ms": 1006840,
-      "end_ms": 1043960,
+      "end_ms": 1044560,
       "chapter": "Ch 4: The Industrial Trap",
       "year": "1945",
       "headline": "EASTERN FRONT & LEND-LEASE",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map": {
         "center": [
           30,
@@ -7157,6 +7488,35 @@
             "pill": true,
             "sync_phrase": "1945 changed"
           }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              30,
+              50
+            ],
+            "scale": 850.0,
+            "zoom": 0.96
+          },
+          {
+            "at_ms": 16704,
+            "center": [
+              27.98,
+              50.54
+            ],
+            "scale": 850.0,
+            "zoom": 1.07
+          },
+          {
+            "at_ms": 37120,
+            "center": [
+              25.5,
+              51.2
+            ],
+            "scale": 850.0,
+            "zoom": 1.18
+          }
         ]
       },
       "sync_phrase": "even then factories"
@@ -7165,10 +7525,10 @@
       "id": "bar_ch5_atlas",
       "type": "chapter_atlas_bar",
       "category": "chapter_bar",
-      "start_ms": 1043960,
+      "start_ms": 1044560,
       "end_ms": 1047560,
       "chapter": "Ch 5: The Global Perimeter (5 Naval Chokepoints)",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "chapter_atlas_bar": {
         "chapter_index": 6,
         "chapter_label": "CHAPTER 5 OF 6",
@@ -7321,6 +7681,35 @@
         "pan_to": [
           5.0,
           -1.5
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              12,
+              28
+            ],
+            "scale": 290.0,
+            "zoom": 0.96
+          },
+          {
+            "at_ms": 18468,
+            "center": [
+              14.25,
+              27.32
+            ],
+            "scale": 290.0,
+            "zoom": 1.07
+          },
+          {
+            "at_ms": 41040,
+            "center": [
+              17.0,
+              26.5
+            ],
+            "scale": 290.0,
+            "zoom": 1.18
+          }
         ]
       },
       "sync_phrase": "oceans"
@@ -7515,6 +7904,35 @@
             "delay_ms": 17160,
             "draw_duration_ms": 1050,
             "sync_phrase": "the canal chopped"
+          }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -82,
+              -6
+            ],
+            "scale": 340.0,
+            "zoom": 0.96
+          },
+          {
+            "at_ms": 11907,
+            "center": [
+              -82.9,
+              -3.3
+            ],
+            "scale": 340.0,
+            "zoom": 1.02
+          },
+          {
+            "at_ms": 26460,
+            "center": [
+              -84,
+              0
+            ],
+            "scale": 340.0,
+            "zoom": 1.08
           }
         ]
       },
@@ -7984,7 +8402,7 @@
       "chapter": "Ch 5: The Global Perimeter",
       "year": "1956",
       "headline": "MALACCA & ALLIANCE RING",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map": {
         "center": [
           104,
@@ -8114,7 +8532,7 @@
       "end_ms": 1235640,
       "chapter": "Ch 5: The Global Perimeter",
       "year": "1956",
-      "transition": "dip_to_dark",
+      "transition": "slide_right",
       "parchment_board": {
         "variant": "parchment",
         "title": "THE PRICE OF GLOBAL WATCH",
@@ -8155,11 +8573,11 @@
       "type": "map_pin_anchor",
       "category": "map_pin",
       "start_ms": 1235640,
-      "end_ms": 1239560,
+      "end_ms": 1240160,
       "sync_phrase": "how do you",
       "chapter": "Ch 5: The Global Perimeter",
       "year": "1956",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map_pin_anchor": {
         "eyebrow": "PIN TO THE MAP",
         "year": "1956",
@@ -8191,10 +8609,10 @@
       "id": "bar_ch6_atlas",
       "type": "chapter_atlas_bar",
       "category": "chapter_bar",
-      "start_ms": 1239560,
+      "start_ms": 1240160,
       "end_ms": 1243160,
       "chapter": "Ch 6: The Dollar Shield & The Only Historical Weakness",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "chapter_atlas_bar": {
         "chapter_index": 7,
         "chapter_label": "CHAPTER 6 OF 6",
@@ -8241,7 +8659,7 @@
       "chapter": "Ch 6: The Dollar Shield",
       "year": "1944",
       "headline": "BRETTON WOODS, JULY 1944",
-      "transition": "dip_to_dark",
+      "transition": "cross_dissolve",
       "map": {
         "center": [
           -45,
@@ -8308,7 +8726,7 @@
       "chapter": "Ch 6: The Dollar Shield",
       "year": "1944",
       "headline": "44 NATIONS, ONE HOTEL",
-      "transition": "zoom_blur",
+      "transition": "cross_dissolve",
       "reconstruction": {
         "src": "episode/media/scenes/recon_06_bretton_1944.jpg",
         "media_type": "image",
@@ -8329,7 +8747,7 @@
       "chapter": "Ch 6: The Dollar Shield",
       "year": "1944",
       "headline": "730 DELEGATES, 44 NATIONS",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map": {
         "center": [
           -71.44,
@@ -8379,7 +8797,7 @@
       "end_ms": 1287240,
       "chapter": "Ch 6: The Dollar Shield",
       "year": "1944",
-      "transition": "dip_to_dark",
+      "transition": "slide_right",
       "split_contrast": {
         "vs_label": "VS",
         "left": {
@@ -8424,7 +8842,7 @@
       "end_ms": 1323280,
       "chapter": "Ch 6: The Dollar Shield",
       "year": "1944",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "parchment_board": {
         "variant": "parchment",
         "title": "THE RESERVE CURRENCY SHIELD",
@@ -8566,16 +8984,6 @@
             "draw_duration_ms": 1000
           }
         ],
-        "spheres": [
-          {
-            "lon": -74,
-            "lat": 40.7,
-            "radius_px": 190,
-            "color": "#C99A3B",
-            "opacity": 0.36,
-            "delay_ms": 400
-          }
-        ],
         "pan_to": [
           3,
           -1
@@ -8583,11 +8991,16 @@
         "annotations": [
           {
             "lon": -74.0,
-            "lat": 48.0,
+            "lat": 40.7,
             "text": "1971: GOLD PEG ENDED",
             "color": "#E04B43",
             "delay_ms": 1940,
-            "font_size": 19
+            "font_size": 19,
+            "label_offset": [
+              -165,
+              -145
+            ],
+            "anchor_pin": true
           },
           {
             "lon": -25.0,
@@ -8607,6 +9020,35 @@
             "font_size": 19,
             "sync_phrase": "alternatives"
           }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -15,
+              28
+            ],
+            "scale": 310.0,
+            "zoom": 0.96
+          },
+          {
+            "at_ms": 16632,
+            "center": [
+              -13.65,
+              27.55
+            ],
+            "scale": 310.0,
+            "zoom": 1.04
+          },
+          {
+            "at_ms": 36960,
+            "center": [
+              -12,
+              27
+            ],
+            "scale": 310.0,
+            "zoom": 1.12
+          }
         ]
       },
       "sync_phrase": "even after president"
@@ -8620,7 +9062,7 @@
       "chapter": "Ch 6: The Dollar Shield",
       "year": "1838",
       "headline": "BACK TO SPRINGFIELD, 1838",
-      "transition": "dip_to_dark",
+      "transition": "cross_dissolve",
       "map": {
         "center": [
           -89.65,
@@ -8665,7 +9107,7 @@
       "chapter": "Ch 6: The Dollar Shield",
       "year": "1838",
       "headline": "LYCEUM ADDRESS, JAN 1838",
-      "transition": "zoom_blur",
+      "transition": "cross_dissolve",
       "reconstruction": {
         "src": "episode/media/scenes/recon_07_lincoln_lyceum_1838.jpg",
         "media_type": "image",
@@ -8776,8 +9218,8 @@
               39.1
             ],
             "label_offset": [
-              0,
-              28
+              -65,
+              -28
             ],
             "width": 4.2,
             "delay_ms": 16580,
@@ -8803,8 +9245,8 @@
             "label": "BLUE RIDGE",
             "color": "#72D6B8",
             "label_offset": [
-              -18,
-              -28
+              28,
+              34
             ],
             "delay_ms": 18600,
             "sync_phrase": "blue ridge"
@@ -8823,6 +9265,35 @@
             "delay_ms": 28860,
             "font_size": 21,
             "sync_phrase": "author and"
+          }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -86,
+              38
+            ],
+            "scale": 1350.0,
+            "zoom": 1.0
+          },
+          {
+            "at_ms": 13977,
+            "center": [
+              -87.12,
+              37.64
+            ],
+            "scale": 1350.0,
+            "zoom": 1.06
+          },
+          {
+            "at_ms": 31060,
+            "center": [
+              -88.5,
+              37.2
+            ],
+            "scale": 1350.0,
+            "zoom": 1.12
           }
         ]
       },
@@ -8845,7 +9316,7 @@
       "chapter": "Ch 6: The Dollar Shield",
       "year": "1861",
       "headline": "THE FRACTURE FROM WITHIN",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map": {
         "center": [
           -90,
@@ -8942,7 +9413,7 @@
       "sync_phrase": "it the rivers",
       "chapter": "Ch 6: The Dollar Shield",
       "year": "1838\u20131861",
-      "transition": "dip_to_dark",
+      "transition": "slide_left",
       "map_pin_anchor": {
         "eyebrow": "PIN TO THE MAP",
         "year": "1838\u20131861",
@@ -8977,9 +9448,9 @@
       "start_ms": 1435360,
       "end_ms": 1462900,
       "chapter": "Ch 6: The Dollar Shield",
-      "year": "1939",
+      "year": "1945\u2013TODAY",
       "headline": "SIX OVERLAPPING ADVANTAGES",
-      "transition": "dip_to_dark",
+      "transition": "blur_focus",
       "map": {
         "center": [
           -40,
@@ -8997,16 +9468,6 @@
             ],
             "color": "#D99B1C",
             "opacity": 0.72
-          }
-        ],
-        "spheres": [
-          {
-            "lon": -96,
-            "lat": 39,
-            "radius_px": 250,
-            "color": "#D99B1C",
-            "opacity": 0.34,
-            "delay_ms": 400
           }
         ],
         "rivers": [
@@ -9121,61 +9582,141 @@
         ],
         "annotations": [
           {
-            "lon": -52.0,
-            "lat": 36.0,
+            "lon": -60.0,
+            "lat": 38.0,
             "text": "1. TWO WIDE OCEANS",
             "color": "#7CD4FF",
             "delay_ms": 14680,
-            "font_size": 19,
-            "sync_phrase": "two wide"
+            "font_size": 16,
+            "sync_phrase": "two wide",
+            "label_offset": [
+              255,
+              -195
+            ],
+            "pill": true,
+            "anchor_pin": true
           },
           {
-            "lon": -96.0,
-            "lat": 47.0,
+            "lon": -92.0,
+            "lat": 41.0,
             "text": "2. RIVER BASIN & MOUNTAINS",
             "color": "#72D6B8",
             "delay_ms": 16320,
-            "font_size": 18
+            "font_size": 16,
+            "label_offset": [
+              -410,
+              -172
+            ],
+            "pill": true,
+            "anchor_pin": true
           },
           {
-            "lon": -96.0,
-            "lat": 41.0,
+            "lon": -98.0,
+            "lat": 39.0,
             "text": "3. CLEARED CONTINENT",
             "color": "#F0C05A",
             "delay_ms": 18660,
-            "font_size": 18,
-            "sync_phrase": "cleared continent"
+            "font_size": 16,
+            "sync_phrase": "cleared continent",
+            "label_offset": [
+              -365,
+              -80
+            ],
+            "pill": true,
+            "anchor_pin": true
           },
           {
-            "lon": -96.0,
-            "lat": 34.5,
+            "lon": -86.0,
+            "lat": 41.5,
             "text": "4. UNREACHABLE FACTORIES",
             "color": "#F7F0E2",
             "delay_ms": 20220,
-            "font_size": 18,
-            "sync_phrase": "unreachable factory"
+            "font_size": 16,
+            "sync_phrase": "unreachable factory",
+            "label_offset": [
+              -395,
+              58
+            ],
+            "pill": true,
+            "anchor_pin": true
           },
           {
-            "lon": -28.0,
-            "lat": 24.0,
+            "lon": -42.0,
+            "lat": 28.0,
             "text": "5. GLOBAL SEA LANES",
             "color": "#7CD4FF",
             "delay_ms": 22420,
-            "font_size": 18,
-            "sync_phrase": "narrow sea"
+            "font_size": 16,
+            "sync_phrase": "narrow sea",
+            "label_offset": [
+              245,
+              92
+            ],
+            "pill": true,
+            "anchor_pin": true
           },
           {
             "lon": -74.0,
-            "lat": 27.0,
+            "lat": 40.7,
             "text": "6. DOLLAR AT THE CENTER",
             "color": "#F0C05A",
             "delay_ms": 24920,
-            "font_size": 18,
-            "sync_phrase": "currency sitting"
+            "font_size": 16,
+            "sync_phrase": "currency sitting",
+            "label_offset": [
+              315,
+              -36
+            ],
+            "pill": true,
+            "anchor_pin": true
+          }
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -72,
+              37
+            ],
+            "scale": 520,
+            "zoom": 1.0
+          },
+          {
+            "at_ms": 6500,
+            "center": [
+              -64,
+              38
+            ],
+            "scale": 520,
+            "zoom": 1.06
+          },
+          {
+            "at_ms": 14500,
+            "center": [
+              -56,
+              36
+            ],
+            "scale": 520,
+            "zoom": 0.96
+          },
+          {
+            "at_ms": 27540,
+            "center": [
+              -52,
+              37
+            ],
+            "scale": 520,
+            "zoom": 1.02
           }
         ]
       },
-      "sync_phrase": "think back to"
+      "sync_phrase": "think back to",
+      "year_cues": [
+        {
+          "at_ms": 1451360,
+          "year": "TODAY"
+        }
+      ]
     },
     {
       "id": "s64_ch6_closing_cutaway",
@@ -9184,8 +9725,8 @@
       "start_ms": 1462900,
       "end_ms": 1472627,
       "chapter": "Ch 6: The Dollar Shield",
-      "year": "1939\u2013TODAY",
-      "transition": "cross_dissolve",
+      "year": "TODAY",
+      "transition": "cut",
       "rob_cutaway": {
         "backdrop_type": "map",
         "backdrop_map": {
@@ -9221,43 +9762,28 @@
           {
             "text": "THE MAP GUARDS THE SHORE",
             "tier": "setup",
-            "delay_ms": 300,
+            "delay_ms": 3860,
             "word_stagger_ms": 120
           },
           {
             "text": "EVERYTHING AFTER THAT",
             "tier": "highlight",
             "highlight_color": "gold",
-            "delay_ms": 2200,
+            "delay_ms": 6820,
             "word_stagger_ms": 120
           },
           {
             "text": "HAPPENS INSIDE.",
             "tier": "punchline",
-            "delay_ms": 4000,
-            "word_stagger_ms": 130
+            "delay_ms": 8720,
+            "word_stagger_ms": 110
           }
         ]
       },
       "sync_phrase": "none of it"
     }
   ],
-  "naked_voice_pauses": [
-    {
-      "start_ms": 352500,
-      "duration_ms": 10500,
-      "label": "Ch 2: 12,000 miles of navigable river"
-    },
-    {
-      "start_ms": 978500,
-      "duration_ms": 11000,
-      "label": "Ch 4: WWII steel & carrier production ledger"
-    },
-    {
-      "start_ms": 1290000,
-      "duration_ms": 10000,
-      "label": "Ch 6: Two-thirds to three-quarters global gold reserves"
-    }
-  ],
-  "speech_end_ms": 1472120
+  "naked_voice_pauses": [],
+  "speech_end_ms": 1472200,
+  "lip_sync_file": "lip_sync.json"
 }

@@ -1,9 +1,10 @@
 import React from 'react';
 import { CalculateMetadataFunction, Composition, staticFile } from 'remotion';
 import { MainDoc, MainDocProps } from './compositions/MainDoc';
+import { RobRigSheet } from './components/RobRigSheet';
 import { DEMO_TIMELINE } from './data/demoManifest';
 import { VIDEO_SPECS, loadBrandFonts } from './styles/theme';
-import { TimelineSpec, VoRmsData } from './types';
+import { LipSyncData, TimelineSpec, VoRmsData } from './types';
 
 async function fetchJson<T>(relativePath: string): Promise<T | null> {
   try {
@@ -22,6 +23,9 @@ const calculateMetadata: CalculateMetadataFunction<MainDocProps> = async ({
 
   const remoteTimeline = await fetchJson<TimelineSpec>('timeline.json');
   const timeline = remoteTimeline ?? props.timeline ?? DEMO_TIMELINE;
+
+  const lipSyncPath = timeline.lip_sync_file ?? 'lip_sync.json';
+  const lipSync = (await fetchJson<LipSyncData>(lipSyncPath)) ?? props.lipSync ?? null;
 
   const rmsPath = timeline.rms_file ?? 'episode/vo_rms.json';
   const rmsData = (await fetchJson<VoRmsData>(rmsPath)) ?? props.rmsData ?? null;
@@ -47,6 +51,7 @@ const calculateMetadata: CalculateMetadataFunction<MainDocProps> = async ({
     props: {
       timeline,
       rmsData,
+      lipSync,
       maxDurationInFrames: props.maxDurationInFrames,
     },
   };
@@ -54,18 +59,29 @@ const calculateMetadata: CalculateMetadataFunction<MainDocProps> = async ({
 
 export const RemotionRoot: React.FC = () => {
   return (
-    <Composition
-      id="RobExplainsDoc"
-      component={MainDoc}
-      durationInFrames={Math.round((9000 / 1000) * VIDEO_SPECS.fps)}
-      fps={VIDEO_SPECS.fps}
-      width={VIDEO_SPECS.width}
-      height={VIDEO_SPECS.height}
-      defaultProps={{
-        timeline: DEMO_TIMELINE,
-        rmsData: null,
-      }}
-      calculateMetadata={calculateMetadata}
-    />
+    <>
+      <Composition
+        id="RobExplainsDoc"
+        component={MainDoc}
+        durationInFrames={Math.round((9000 / 1000) * VIDEO_SPECS.fps)}
+        fps={VIDEO_SPECS.fps}
+        width={VIDEO_SPECS.width}
+        height={VIDEO_SPECS.height}
+        defaultProps={{
+          timeline: DEMO_TIMELINE,
+          rmsData: null,
+          lipSync: null,
+        }}
+        calculateMetadata={calculateMetadata}
+      />
+      <Composition
+        id="RobRigSheet"
+        component={RobRigSheet}
+        durationInFrames={1}
+        fps={VIDEO_SPECS.fps}
+        width={VIDEO_SPECS.width}
+        height={VIDEO_SPECS.height}
+      />
+    </>
   );
 };

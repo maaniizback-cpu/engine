@@ -317,7 +317,7 @@ export const ChapterAtlasBar: React.FC<ChapterAtlasBarProps> = ({
             fontSize: 17,
             fontWeight: 600,
             letterSpacing: '0.16em',
-            color: 'rgba(247, 240, 226, 0.84)',
+            color: 'rgba(247, 240, 226, 0.92)',
             textTransform: 'uppercase',
             textShadow: '0 2px 10px rgba(0, 0, 0, 0.85)',
           }}
