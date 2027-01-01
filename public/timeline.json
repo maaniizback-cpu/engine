@@ -388,7 +388,7 @@
           3,
           0
         ],
-        "region_label": "NORTH ATLANTIC \u00b7 SEPT 1939",
+        "region_label": "NORTH ATLANTIC · SEPT 1939",
         "empires": [
           {
             "name": "United States",
@@ -464,7 +464,7 @@
           3,
           0.5
         ],
-        "region_label": "EUROPE \u00b7 SEPT 1, 1939",
+        "region_label": "EUROPE · SEPT 1, 1939",
         "empires": [
           {
             "name": "Germany",
@@ -707,7 +707,7 @@
         "scale": 920,
         "zoom_from": 0.96,
         "zoom_to": 1.12,
-        "region_label": "UNITED STATES \u00b7 1939",
+        "region_label": "UNITED STATES · 1939",
         "empires": [
           {
             "name": "United States",
@@ -802,7 +802,7 @@
           {
             "prop": "props/brass_scales.png",
             "size": 200,
-            "title": "Ranked 17th\u201319th",
+            "title": "Ranked 17th–19th",
             "subtitle": "Behind Romania worldwide",
             "flourish": "arrow_next",
             "trigger_ms": 23440,
@@ -851,7 +851,7 @@
           -8,
           -2
         ],
-        "region_label": "ATLANTIC BASIN \u00b7 1783-1939",
+        "region_label": "ATLANTIC BASIN · 1783-1939",
         "empires": [
           {
             "name": "United States",
@@ -926,15 +926,9 @@
         "cancel_stamps": [
           {
             "lon": -48,
-            "lat": 44,
+            "lat": 41,
             "delay_ms": 2200,
             "size": 46
-          },
-          {
-            "lon": -54,
-            "lat": 37,
-            "delay_ms": 3500,
-            "size": 42
           }
         ]
       },
@@ -945,7 +939,7 @@
       "type": "map",
       "category": "map",
       "start_ms": 52540,
-      "end_ms": 72240,
+      "end_ms": 72800,
       "chapter": "The Six-Layer Fortress",
       "year": "1776-1945",
       "headline": "BUILT ACROSS TWO CENTURIES",
@@ -962,7 +956,7 @@
           4,
           1
         ],
-        "region_label": "UNITED STATES \u00b7 TWO OCEANS",
+        "region_label": "UNITED STATES · TWO OCEANS",
         "empires": [
           {
             "name": "United States",
@@ -1104,13 +1098,13 @@
           {
             "lon": -71.4,
             "lat": 44.3,
-            "label": "BRETTON WOODS",
+            "label": "BRETTON WOODS, NH",
             "color": "#C99A3B",
             "label_offset": [
               -22,
               -28
             ],
-            "delay_ms": 17460,
+            "delay_ms": 17360,
             "sync_phrase": "hotel conference"
           }
         ],
@@ -1159,7 +1153,7 @@
       "id": "s06_hook_springfield_map",
       "type": "map",
       "category": "map",
-      "start_ms": 72240,
+      "start_ms": 72800,
       "end_ms": 87100,
       "chapter": "The Six-Layer Fortress",
       "year": "1838",
@@ -1173,7 +1167,7 @@
         "scale": 1650,
         "zoom_from": 0.96,
         "zoom_to": 1.16,
-        "region_label": "SPRINGFIELD, ILLINOIS \u00b7 1838",
+        "region_label": "SPRINGFIELD, ILLINOIS · 1838",
         "empires": [
           {
             "name": "United States",
@@ -1206,9 +1200,39 @@
             "opacity": 0.36,
             "delay_ms": 500
           }
+        ],
+        "annotations": [
+          {
+            "lon": -91.8,
+            "lat": 41.2,
+            "text": "28-YEAR-OLD LAWYER",
+            "color": "#F0C05A",
+            "delay_ms": 4200,
+            "font_size": 17,
+            "sync_phrase": "28",
+            "label_offset": [
+              -180,
+              -70
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -87.8,
+            "lat": 38.4,
+            "text": "INTERNAL COLLAPSE WARNING",
+            "color": "#E04B43",
+            "delay_ms": 8500,
+            "font_size": 17,
+            "sync_phrase": "one way",
+            "label_offset": [
+              190,
+              85
+            ],
+            "anchor_pin": true
+          }
         ]
       },
-      "sync_phrase": "yet back in"
+      "sync_phrase": "january 1838"
     },
     {
       "id": "bar_ch1_atlas",
@@ -1222,7 +1246,7 @@
         "chapter_index": 2,
         "chapter_label": "CHAPTER 1 OF 6",
         "title": "Two-Ocean Moat",
-        "year_range": "1776 \u2013 1814",
+        "year_range": "1776 – 1814",
         "chapters": [
           {
             "title": "Six-Layer Fortress",
@@ -1273,7 +1297,7 @@
         "scale": 380,
         "zoom_from": 0.98,
         "zoom_to": 1.14,
-        "region_label": "ATLANTIC & PACIFIC \u00b7 1776",
+        "region_label": "ATLANTIC & PACIFIC · 1776",
         "empires": [
           {
             "name": "United States",
@@ -1281,7 +1305,8 @@
               "United States of America"
             ],
             "color": "#D99B1C",
-            "opacity": 0.72
+            "opacity": 0.72,
+            "exclude_alaska": true
           },
           {
             "name": "United Kingdom",
@@ -1313,7 +1338,7 @@
             "curve_bend": -0.22,
             "label_offset": [
               0,
-              -32
+              -56
             ],
             "delay_ms": 15100,
             "draw_duration_ms": 1000
@@ -1338,7 +1363,7 @@
             "curve_bend": -0.18,
             "label_offset": [
               0,
-              -32
+              -48
             ],
             "delay_ms": 16700,
             "draw_duration_ms": 1000
@@ -1350,58 +1375,58 @@
         ],
         "annotations": [
           {
-            "lon": -96.0,
-            "lat": 43.0,
+            "lon": -46.0,
+            "lat": 47.0,
             "text": "BREAD",
             "color": "#F7F0E2",
             "delay_ms": 7440,
-            "font_size": 19,
+            "font_size": 18,
             "sync_phrase": "bread",
             "label_offset": [
-              -135,
-              -84
+              -72,
+              24
             ],
             "anchor_pin": true
           },
           {
-            "lon": -96.0,
-            "lat": 37.5,
+            "lon": -38.0,
+            "lat": 40.5,
             "text": "BOOTS",
             "color": "#F0C05A",
             "delay_ms": 8920,
-            "font_size": 19,
+            "font_size": 18,
             "sync_phrase": "boots",
             "label_offset": [
-              135,
-              -84
+              75,
+              -18
             ],
             "anchor_pin": true
           },
           {
-            "lon": -96.0,
-            "lat": 32.0,
+            "lon": -44.0,
+            "lat": 34.0,
             "text": "DRY GUNPOWDER",
             "color": "#E04B43",
             "delay_ms": 10640,
-            "font_size": 19,
+            "font_size": 18,
             "sync_phrase": "gunpowder",
             "label_offset": [
-              -148,
-              86
+              62,
+              34
             ],
             "anchor_pin": true
           },
           {
-            "lon": -96.0,
-            "lat": 26.5,
+            "lon": -34.0,
+            "lat": 27.5,
             "text": "HAY FOR HORSES",
             "color": "#72D6B8",
             "delay_ms": 12520,
-            "font_size": 19,
+            "font_size": 18,
             "sync_phrase": "hay",
             "label_offset": [
-              152,
-              86
+              95,
+              78
             ],
             "anchor_pin": true
           }
@@ -1504,7 +1529,7 @@
           -14,
           -3
         ],
-        "region_label": "NORTH ATLANTIC \u00b7 1776",
+        "region_label": "NORTH ATLANTIC · 1776",
         "empires": [
           {
             "name": "United Kingdom",
@@ -1561,6 +1586,50 @@
             ],
             "delay_ms": 1500
           }
+        ],
+        "annotations": [
+          {
+            "lon": -42.0,
+            "lat": 49.0,
+            "text": "SUMMER 1776 ARMADA",
+            "color": "#F0C05A",
+            "delay_ms": 2520,
+            "font_size": 17,
+            "sync_phrase": "summer of",
+            "label_offset": [
+              0,
+              -56
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -74.0,
+            "lat": 36.5,
+            "text": "30,000+ TROOPS",
+            "color": "#E04B43",
+            "delay_ms": 13200,
+            "font_size": 17,
+            "sync_phrase": "30",
+            "label_offset": [
+              -135,
+              76
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -38.0,
+            "lat": 38.0,
+            "text": "COPPER-HULLED WARSHIPS",
+            "color": "#7CD4FF",
+            "delay_ms": 19700,
+            "font_size": 17,
+            "sync_phrase": "copper",
+            "label_offset": [
+              85,
+              58
+            ],
+            "anchor_pin": true
+          }
         ]
       },
       "archival_inset": {
@@ -1594,7 +1663,7 @@
           -8,
           -2
         ],
-        "region_label": "SUPPLY CONVOYS \u00b7 1776",
+        "region_label": "SUPPLY CONVOYS · 1776",
         "empires": [
           {
             "name": "United Kingdom",
@@ -1651,8 +1720,8 @@
             "color": "#C8322B",
             "label": "CORK CONVOY",
             "label_offset": [
-              10,
-              42
+              36,
+              -34
             ],
             "delay_ms": 4860,
             "draw_duration_ms": 1000
@@ -1693,8 +1762,8 @@
             "color": "#C99A3B",
             "label": "PORTSMOUTH",
             "label_offset": [
-              -20,
-              -34
+              48,
+              -42
             ],
             "delay_ms": 8860,
             "draw_duration_ms": 1000
@@ -1725,11 +1794,15 @@
           {
             "lon": -42,
             "lat": 37.5,
-            "text": "PORK \u00b7 BISCUIT \u00b7 OATS",
+            "text": "PORK · BISCUIT · OATS",
             "color": "#F7F0E2",
             "delay_ms": 6860,
             "font_size": 18,
-            "sync_phrase": "salted pork"
+            "sync_phrase": "salted pork",
+            "label_offset": [
+              0,
+              34
+            ]
           },
           {
             "lon": -42,
@@ -1741,18 +1814,23 @@
             "sync_phrase": "coal for",
             "label_offset": [
               0,
-              26
+              56
             ],
             "anchor_pin": true
           },
           {
             "lon": -42,
-            "lat": 57.5,
+            "lat": 59.5,
             "text": "WINTER STORMS: 3 MONTHS",
             "color": "#E04B43",
             "delay_ms": 17520,
             "font_size": 18,
-            "sync_phrase": "winter storms"
+            "sync_phrase": "winter storms",
+            "label_offset": [
+              -80,
+              -42
+            ],
+            "anchor_pin": true
           }
         ],
         "radar_pings": [
@@ -1762,8 +1840,8 @@
             "label": "STATEN ISLAND",
             "color": "#C99A3B",
             "label_offset": [
-              16,
-              30
+              -24,
+              52
             ],
             "delay_ms": 25000
           }
@@ -1822,7 +1900,7 @@
           -3,
           -0.5
         ],
-        "region_label": "CHESAPEAKE BAY \u00b7 1781",
+        "region_label": "CHESAPEAKE BAY · 1781",
         "empires": [
           {
             "name": "United States",
@@ -1860,8 +1938,8 @@
             "color": "#234FB5",
             "label": "DE GRASSE FLEET",
             "label_offset": [
-              88,
-              6
+              195,
+              -52
             ],
             "delay_ms": 18720,
             "draw_duration_ms": 1000,
@@ -1875,8 +1953,8 @@
             "label": "YORKTOWN",
             "color": "#C8322B",
             "label_offset": [
-              -26,
-              26
+              -82,
+              36
             ],
             "delay_ms": 21040,
             "sync_phrase": "chesapeake bay"
@@ -1910,8 +1988,8 @@
             "label": "FRENCH AID",
             "curve_bend": -0.18,
             "label_offset": [
-              0,
-              -30
+              92,
+              68
             ],
             "delay_ms": 11600,
             "draw_duration_ms": 1000,
@@ -1920,15 +1998,15 @@
         ],
         "annotations": [
           {
-            "lon": -71.5,
-            "lat": 35.2,
+            "lon": -69.5,
+            "lat": 36.2,
             "text": "FRENCH FUNDS & TROOPS",
             "color": "#72D6B8",
             "delay_ms": 11600,
             "font_size": 18,
             "label_offset": [
-              140,
-              -140
+              135,
+              -170
             ],
             "anchor_pin": true
           },
@@ -1942,7 +2020,7 @@
             "sync_phrase": "gunpowder",
             "label_offset": [
               40,
-              120
+              148
             ],
             "anchor_pin": true
           }
@@ -2008,7 +2086,7 @@
           -10,
           -2
         ],
-        "region_label": "ATLANTIC CROSSING \u00b7 1814",
+        "region_label": "ATLANTIC CROSSING · 1814",
         "empires": [
           {
             "name": "United Kingdom",
@@ -2144,7 +2222,7 @@
           -0.35,
           0.1
         ],
-        "region_label": "PATUXENT RIVER \u00b7 1814",
+        "region_label": "PATUXENT RIVER · 1814",
         "empires": [
           {
             "name": "United States",
@@ -2213,7 +2291,7 @@
         "zoom_from": 1.0,
         "zoom_to": 1.06,
         "pan_x": 18,
-        "label": "AI RECONSTRUCTION \u00b7 AUG 1814",
+        "label": "AI RECONSTRUCTION · AUG 1814",
         "sepia_grade": true
       },
       "sync_phrase": "president james madison"
@@ -2236,7 +2314,7 @@
         "scale": 3800,
         "zoom_from": 1.0,
         "zoom_to": 1.12,
-        "region_label": "WASHINGTON, D.C. \u00b7 1814",
+        "region_label": "WASHINGTON, D.C. · 1814",
         "empires": [
           {
             "name": "United States",
@@ -2377,7 +2455,7 @@
           1,
           1.5
         ],
-        "region_label": "LAKE CHAMPLAIN \u00b7 1814",
+        "region_label": "LAKE CHAMPLAIN · 1814",
         "empires": [
           {
             "name": "United States",
@@ -2398,6 +2476,10 @@
             "label_pos": [
               -75,
               48
+            ],
+            "label_offset": [
+              0,
+              -48
             ]
           }
         ],
@@ -2438,7 +2520,7 @@
             "label": "HALTED",
             "label_offset": [
               0,
-              -56
+              -104
             ],
             "delay_ms": 17900,
             "draw_duration_ms": 900,
@@ -2517,7 +2599,7 @@
         "scale": 560,
         "zoom_from": 1.0,
         "zoom_to": 1.12,
-        "region_label": "LONDON \u00b7 PARIS \u00b7 GREAT LAKES",
+        "region_label": "LONDON · PARIS · GREAT LAKES",
         "empires": [
           {
             "name": "United Kingdom",
@@ -2563,7 +2645,11 @@
             "color": "#C99A3B",
             "label": "DISPATCH",
             "curve_bend": -0.2,
-            "delay_ms": 600
+            "delay_ms": 600,
+            "label_offset": [
+              0,
+              -38
+            ]
           }
         ]
       },
@@ -2596,7 +2682,7 @@
         "scale": 1320,
         "zoom_from": 0.96,
         "zoom_to": 1.14,
-        "region_label": "GREAT LAKES & GHENT \u00b7 1814",
+        "region_label": "GREAT LAKES & GHENT · 1814",
         "empires": [
           {
             "name": "United States",
@@ -2632,8 +2718,7 @@
             "radius_px": 140,
             "color": "#4AC6FF",
             "opacity": 0.34,
-            "delay_ms": 8620,
-            "label": "LAKE ONTARIO"
+            "delay_ms": 8620
           }
         ],
         "cancel_stamps": [
@@ -2672,6 +2757,22 @@
             "scale": 1320.0,
             "zoom": 1.14
           }
+        ],
+        "annotations": [
+          {
+            "lon": -81.5,
+            "lat": 42.3,
+            "text": "GREAT LAKES",
+            "color": "#F7F0E2",
+            "delay_ms": 8620,
+            "font_size": 17,
+            "pill": true,
+            "anchor_pin": true,
+            "label_offset": [
+              125,
+              -86
+            ]
+          }
         ]
       },
       "rule_stamp": {
@@ -2706,12 +2807,13 @@
             "trigger_ms": 307750
           },
           {
-            "prop": "props/treaty_scroll.png",
+            "prop": "props/wooden_sailing_ship.png",
             "size": 190,
-            "title": "Treaty of Ghent",
-            "subtitle": "Distance forced peace terms",
+            "title": "British Biscuits",
+            "subtitle": "Six weeks in damp wooden hulls",
             "flourish": "underline",
-            "trigger_ms": 310400
+            "trigger_ms": 314380,
+            "sync_phrase": "british biscuit"
           },
           {
             "prop": "props/fortress.png",
@@ -2743,13 +2845,13 @@
       "end_ms": 337280,
       "sync_phrase": "something inside the",
       "chapter": "Ch 1: The Two-Ocean Moat",
-      "year": "1776\u20131814",
+      "year": "1776–1814",
       "transition": "slide_left",
       "map_pin_anchor": {
         "eyebrow": "PIN TO THE MAP",
-        "year": "1776\u20131814",
+        "year": "1776–1814",
         "takeaway": "TWO OCEANS TURN INVASIONS INTO LOGISTICS TRAPS",
-        "callback": "Britain could raid Washington \u2014 it could not feed an occupation across 3,000 miles of salt water.",
+        "callback": "Britain could raid Washington — it could not feed an occupation across 3,000 miles of salt water.",
         "sync_phrase": "something inside the",
         "backdrop_map": {
           "center": [
@@ -2784,7 +2886,7 @@
         "chapter_index": 3,
         "chapter_label": "CHAPTER 2 OF 6",
         "title": "River Cheat Code",
-        "year_range": "1811 \u2013 1830",
+        "year_range": "1811 – 1830",
         "chapters": [
           {
             "title": "Six-Layer Fortress",
@@ -3358,8 +3460,7 @@
             "radius_px": 280,
             "color": "#1E8A5B",
             "opacity": 0.36,
-            "delay_ms": 300,
-            "label": "ARABLE BASIN"
+            "delay_ms": 300
           }
         ],
         "rivers": [
@@ -3466,6 +3567,22 @@
             "delay_ms": 200,
             "draw_duration_ms": 1000
           }
+        ],
+        "annotations": [
+          {
+            "lon": -93.0,
+            "lat": 40.5,
+            "text": "RAIN-FED HEARTLAND",
+            "color": "#F7F0E2",
+            "delay_ms": 600,
+            "font_size": 17,
+            "pill": true,
+            "anchor_pin": true,
+            "label_offset": [
+              -160,
+              42
+            ]
+          }
         ]
       },
       "sync_phrase": "and flanking those"
@@ -3535,7 +3652,7 @@
         "scale": 1350,
         "zoom_from": 1.0,
         "zoom_to": 1.15,
-        "region_label": "OHIO & MISSISSIPPI \u00b7 1811",
+        "region_label": "OHIO & MISSISSIPPI · 1811",
         "empires": [
           {
             "name": "United States",
@@ -3737,7 +3854,7 @@
           -3.5,
           -2.0
         ],
-        "region_label": "PITTSBURGH TO NEW ORLEANS \u00b7 1811",
+        "region_label": "PITTSBURGH TO NEW ORLEANS · 1811",
         "empires": [
           {
             "name": "United States",
@@ -3917,7 +4034,7 @@
         "zoom_from": 1.0,
         "zoom_to": 1.06,
         "pan_x": -14,
-        "label": "AI RECONSTRUCTION \u00b7 DEC 1811",
+        "label": "AI RECONSTRUCTION · DEC 1811",
         "sepia_grade": true
       },
       "sync_phrase": "then at two"
@@ -3940,7 +4057,7 @@
         "scale": 1950,
         "zoom_from": 1.0,
         "zoom_to": 1.14,
-        "region_label": "NEW MADRID ZONE \u00b7 1811",
+        "region_label": "NEW MADRID ZONE · 1811",
         "empires": [
           {
             "name": "United States",
@@ -4067,6 +4184,50 @@
               -28
             ]
           }
+        ],
+        "annotations": [
+          {
+            "lon": -89.5,
+            "lat": 37.8,
+            "text": "BANKS SPLIT OPEN",
+            "color": "#E04B43",
+            "delay_ms": 1880,
+            "font_size": 17,
+            "sync_phrase": "split river",
+            "label_offset": [
+              -185,
+              -108
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -89.1,
+            "lat": 36.1,
+            "text": "CHANNEL CHOKED",
+            "color": "#F0C05A",
+            "delay_ms": 5200,
+            "font_size": 17,
+            "sync_phrase": "choked",
+            "label_offset": [
+              265,
+              -96
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -90.0,
+            "lat": 35.1,
+            "text": "RIVER SURGED BACKWARD",
+            "color": "#7CD4FF",
+            "delay_ms": 9700,
+            "font_size": 17,
+            "sync_phrase": "surge backward",
+            "label_offset": [
+              -170,
+              92
+            ],
+            "anchor_pin": true
+          }
         ]
       },
       "archival_inset": {
@@ -4100,7 +4261,7 @@
           0,
           -1.5
         ],
-        "region_label": "NEW ORLEANS \u00b7 JAN 1812",
+        "region_label": "NEW ORLEANS · JAN 1812",
         "empires": [
           {
             "name": "United States",
@@ -4247,7 +4408,24 @@
               62,
               -24
             ],
-            "delay_ms": 2200
+            "delay_ms": 4340,
+            "sync_phrase": "docked at"
+          }
+        ],
+        "annotations": [
+          {
+            "lon": -91.5,
+            "lat": 33.8,
+            "text": "TWO-WAY STEAM TRAFFIC",
+            "color": "#72D6B8",
+            "delay_ms": 9960,
+            "font_size": 17,
+            "sync_phrase": "two",
+            "label_offset": [
+              -175,
+              -80
+            ],
+            "anchor_pin": true
           }
         ]
       },
@@ -4271,7 +4449,7 @@
         "scale": 1150,
         "zoom_from": 1.0,
         "zoom_to": 1.15,
-        "region_label": "ERIE CANAL & RAIL \u00b7 1825",
+        "region_label": "ERIE CANAL & RAIL · 1825",
         "empires": [
           {
             "name": "United States",
@@ -4496,8 +4674,14 @@
           "accent": "#A62C22",
           "bullets": [
             "Siberia freezes into Arctic ice",
-            "Danube crosses ten rival borders",
-            "Tariffs and chokepoints slice trade"
+            "Danube & Rhine cross rival borders",
+            "Tariffs and mountains slice trade"
+          ],
+          "icon": "river",
+          "bullet_delays_ms": [
+            1760,
+            5840,
+            9240
           ]
         },
         "right": {
@@ -4505,9 +4689,16 @@
           "header": "ONE WARM PORT",
           "accent": "#D99B1C",
           "bullets": [
-            "12,000 miles of linked waterways",
-            "Single drainage to New Orleans",
+            "Single linked central river network",
+            "One warm-water outlet: New Orleans",
             "In 1800: owned by a foreign power"
+          ],
+          "icon": "globe",
+          "panel_delay_ms": 11200,
+          "bullet_delays_ms": [
+            11600,
+            15160,
+            18940
           ]
         }
       },
@@ -4525,7 +4716,7 @@
         "chapter_index": 4,
         "chapter_label": "CHAPTER 3 OF 6",
         "title": "Clear Continent",
-        "year_range": "1803 \u2013 1867",
+        "year_range": "1803 – 1867",
         "chapters": [
           {
             "title": "Six-Layer Fortress",
@@ -4576,7 +4767,7 @@
         "scale": 480,
         "zoom_from": 0.96,
         "zoom_to": 1.08,
-        "region_label": "NORTH AMERICA \u00b7 1800",
+        "region_label": "NORTH AMERICA · 1800",
         "empires": [
           {
             "name": "United States (1800)",
@@ -4939,7 +5130,7 @@
             "delay_ms": 2400,
             "sync_phrase": "spain held",
             "label_offset": [
-              -95,
+              -145,
               22
             ]
           },
@@ -5211,8 +5402,8 @@
             "label": "NEW ORLEANS",
             "color": "#C8322B",
             "label_offset": [
-              28,
-              38
+              -12,
+              36
             ],
             "delay_ms": 24300,
             "sync_phrase": "new orleans"
@@ -5245,8 +5436,8 @@
             "color": "#72D6B8",
             "label": "FORT ROSS",
             "label_offset": [
-              -52,
-              18
+              -115,
+              22
             ],
             "delay_ms": 17180,
             "draw_duration_ms": 1000
@@ -5261,23 +5452,24 @@
             "delay_ms": 3240,
             "font_size": 15,
             "label_offset": [
-              110,
-              62
+              138,
+              48
             ],
             "anchor_pin": true
           },
           {
-            "lon": -101.5,
-            "lat": 41.5,
-            "text": "LOUISIANA \u2192 FRANCE (1800)",
+            "lon": -101.0,
+            "lat": 41.0,
+            "text": "LOUISIANA → FRANCE (1800)",
             "color": "#9CCBFF",
             "delay_ms": 9120,
-            "font_size": 17,
+            "font_size": 16,
             "label_offset": [
-              -120,
-              -48
+              -28,
+              -12
             ],
-            "anchor_pin": true
+            "anchor_pin": false,
+            "pill": true
           }
         ]
       },
@@ -5299,7 +5491,7 @@
         "zoom_from": 1.0,
         "zoom_to": 1.06,
         "pan_x": 16,
-        "label": "AI RECONSTRUCTION \u00b7 APR 1803",
+        "label": "AI RECONSTRUCTION · APR 1803",
         "sepia_grade": true
       },
       "sync_phrase": "the turning point"
@@ -5322,7 +5514,7 @@
         "scale": 540,
         "zoom_from": 1.0,
         "zoom_to": 1.12,
-        "region_label": "NEW ORLEANS TO PARIS \u00b7 1803",
+        "region_label": "NEW ORLEANS TO PARIS · 1803",
         "empires": [
           {
             "name": "France",
@@ -5360,7 +5552,41 @@
             "color": "#C99A3B",
             "label": "$10M OFFER",
             "curve_bend": -0.2,
-            "delay_ms": 400
+            "delay_ms": 400,
+            "label_offset": [
+              0,
+              -38
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "lon": -56.0,
+            "lat": 31.0,
+            "text": "NEW ORLEANS OFFER",
+            "color": "#F0C05A",
+            "delay_ms": 5460,
+            "font_size": 17,
+            "sync_phrase": "ten million",
+            "label_offset": [
+              -90,
+              95
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -20.0,
+            "lat": 32.0,
+            "text": "ALL OF LOUISIANA",
+            "color": "#72D6B8",
+            "delay_ms": 16600,
+            "font_size": 17,
+            "sync_phrase": "sell all",
+            "label_offset": [
+              75,
+              118
+            ],
+            "anchor_pin": true
           }
         ]
       },
@@ -5395,7 +5621,7 @@
           -8,
           -2
         ],
-        "region_label": "SAINT-DOMINGUE \u00b7 1803",
+        "region_label": "SAINT-DOMINGUE · 1803",
         "empires": [
           {
             "name": "Haiti",
@@ -5404,17 +5630,8 @@
             ],
             "color": "#C8322B",
             "opacity": 0.8,
-            "label": "HAITI",
-            "label_pos": [
-              -74.8,
-              15.8
-            ],
             "reveal_mode": "radial",
-            "delay_ms": 400,
-            "label_offset": [
-              -34,
-              42
-            ]
+            "delay_ms": 400
           },
           {
             "name": "France",
@@ -5444,7 +5661,11 @@
             "color": "#234FB5",
             "label": "FRENCH FLEET",
             "curve_bend": -0.2,
-            "delay_ms": 600
+            "delay_ms": 600,
+            "label_offset": [
+              0,
+              -42
+            ]
           }
         ],
         "cancel_stamps": [
@@ -5453,6 +5674,22 @@
             "lat": 19.0,
             "delay_ms": 4200,
             "size": 44
+          }
+        ],
+        "annotations": [
+          {
+            "lon": -72.5,
+            "lat": 19.0,
+            "text": "HAITI",
+            "color": "#F7F0E2",
+            "delay_ms": 400,
+            "font_size": 17,
+            "pill": true,
+            "anchor_pin": true,
+            "label_offset": [
+              -108,
+              96
+            ]
           }
         ]
       },
@@ -5476,7 +5713,7 @@
         "scale": 920,
         "zoom_from": 0.96,
         "zoom_to": 1.12,
-        "region_label": "LOUISIANA PURCHASE \u00b7 1803",
+        "region_label": "LOUISIANA PURCHASE · 1803",
         "empires": [
           {
             "name": "United States (1800)",
@@ -5641,12 +5878,14 @@
             ],
             "color": "#D99B1C",
             "opacity": 0.66,
-            "label": "UNITED STATES",
+            "label": "UNITED\nSTATES",
             "label_pos": [
-              -83.0,
-              36.5
+              -82.0,
+              36.8
             ],
-            "delay_ms": 0
+            "delay_ms": 0,
+            "label_size": 19,
+            "label_angle": -3
           },
           {
             "name": "Louisiana Purchase (1803)",
@@ -5864,14 +6103,16 @@
             "color": "#F0C05A",
             "border_color": "#FFF6DF",
             "opacity": 0.72,
-            "label": "LOUISIANA PURCHASE",
+            "label": "LOUISIANA\nPURCHASE",
             "label_pos": [
               -100.5,
-              42.0
+              41.8
             ],
             "reveal_mode": "wipe_west",
             "reveal_duration_ms": 1800,
-            "delay_ms": 400
+            "delay_ms": 400,
+            "label_size": 20,
+            "label_angle": -3
           }
         ],
         "buffer_zones": [],
@@ -5887,6 +6128,36 @@
             ],
             "delay_ms": 5820,
             "sync_phrase": "15 million"
+          }
+        ],
+        "annotations": [
+          {
+            "lon": -100.5,
+            "lat": 47.0,
+            "text": "800,000+ SQ MILES",
+            "color": "#F0C05A",
+            "delay_ms": 2560,
+            "font_size": 17,
+            "sync_phrase": "800",
+            "label_offset": [
+              -140,
+              -108
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -106.5,
+            "lat": 36.0,
+            "text": "WESTERN DOOR OPEN",
+            "color": "#72D6B8",
+            "delay_ms": 8600,
+            "font_size": 17,
+            "sync_phrase": "western door",
+            "label_offset": [
+              -140,
+              112
+            ],
+            "anchor_pin": true
           }
         ]
       },
@@ -5910,7 +6181,7 @@
         "scale": 1650,
         "zoom_from": 0.96,
         "zoom_to": 1.14,
-        "region_label": "FLORIDA \u00b7 1819",
+        "region_label": "FLORIDA · 1819",
         "empires": [
           {
             "name": "United States",
@@ -5994,6 +6265,22 @@
             "delay_ms": 2340,
             "draw_duration_ms": 950
           }
+        ],
+        "annotations": [
+          {
+            "lon": -84.0,
+            "lat": 32.5,
+            "text": "ADAMS-ONIS TREATY, 1819",
+            "color": "#F0C05A",
+            "delay_ms": 7300,
+            "font_size": 17,
+            "sync_phrase": "adams",
+            "label_offset": [
+              -190,
+              -110
+            ],
+            "anchor_pin": true
+          }
         ]
       },
       "sync_phrase": "years later washington"
@@ -6074,7 +6361,7 @@
           -4,
           -1
         ],
-        "region_label": "TEXAS, OREGON & MEXICO \u00b7 1848",
+        "region_label": "TEXAS, OREGON & MEXICO · 1848",
         "empires": [
           {
             "name": "United States",
@@ -6118,7 +6405,11 @@
             ],
             "color": "#D99B1C",
             "label": "TO SAN DIEGO",
-            "delay_ms": 1200
+            "delay_ms": 1200,
+            "label_offset": [
+              0,
+              -38
+            ]
           },
           {
             "points": [
@@ -6137,7 +6428,55 @@
             ],
             "color": "#C99A3B",
             "label": "SAN FRANCISCO",
-            "delay_ms": 2200
+            "delay_ms": 2200,
+            "label_offset": [
+              0,
+              -38
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "lon": -99.0,
+            "lat": 31.0,
+            "text": "TEXAS ANNEXED",
+            "color": "#F0C05A",
+            "delay_ms": 4760,
+            "font_size": 17,
+            "sync_phrase": "annexation",
+            "label_offset": [
+              120,
+              72
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -118.0,
+            "lat": 45.0,
+            "text": "OREGON BORDER",
+            "color": "#72D6B8",
+            "delay_ms": 8460,
+            "font_size": 17,
+            "sync_phrase": "oregon",
+            "label_offset": [
+              -95,
+              -92
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -108.0,
+            "lat": 27.0,
+            "text": "HALF OF MEXICO",
+            "color": "#E04B43",
+            "delay_ms": 13800,
+            "font_size": 17,
+            "sync_phrase": "half of",
+            "label_offset": [
+              -155,
+              88
+            ],
+            "anchor_pin": true
           }
         ]
       },
@@ -6161,7 +6500,7 @@
         "scale": 600,
         "zoom_from": 0.92,
         "zoom_to": 1.16,
-        "region_label": "ALASKA PURCHASE \u00b7 1867",
+        "region_label": "ALASKA PURCHASE · 1867",
         "empires": [
           {
             "name": "Russia",
@@ -6230,6 +6569,50 @@
             ],
             "delay_ms": 2200
           }
+        ],
+        "annotations": [
+          {
+            "lon": -165.0,
+            "lat": 65.0,
+            "text": "POST-CRIMEAN WAR",
+            "color": "#E04B43",
+            "delay_ms": 5120,
+            "font_size": 17,
+            "sync_phrase": "crimean",
+            "label_offset": [
+              -160,
+              -86
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -152.0,
+            "lat": 64.0,
+            "text": "~600,000 SQ MILES",
+            "color": "#F0C05A",
+            "delay_ms": 11900,
+            "font_size": 17,
+            "sync_phrase": "600",
+            "label_offset": [
+              175,
+              -108
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -146.0,
+            "lat": 58.0,
+            "text": "~2 CENTS AN ACRE",
+            "color": "#72D6B8",
+            "delay_ms": 19660,
+            "font_size": 17,
+            "sync_phrase": "cents",
+            "label_offset": [
+              190,
+              96
+            ],
+            "anchor_pin": true
+          }
         ]
       },
       "archival_inset": {
@@ -6285,21 +6668,24 @@
           {
             "text": "CALLED SEWARD'S FOLLY",
             "tier": "setup",
-            "delay_ms": 250,
-            "word_stagger_ms": 110
+            "delay_ms": 1060,
+            "word_stagger_ms": 110,
+            "sync_phrase": "purchase into"
           },
           {
             "text": "SENATE VOTED 37 TO 2",
             "tier": "highlight",
             "highlight_color": "mint",
-            "delay_ms": 1800,
-            "word_stagger_ms": 110
+            "delay_ms": 8400,
+            "word_stagger_ms": 110,
+            "sync_phrase": "senate ratified"
           },
           {
             "text": "NOT A JOKE.",
             "tier": "punchline",
-            "delay_ms": 3400,
-            "word_stagger_ms": 120
+            "delay_ms": 11420,
+            "word_stagger_ms": 120,
+            "sync_phrase": "plenty of"
           }
         ]
       },
@@ -6323,7 +6709,7 @@
         "scale": 920,
         "zoom_from": 1.0,
         "zoom_to": 1.12,
-        "region_label": "INDIGENOUS HOMELANDS \u00b7 1867",
+        "region_label": "INDIGENOUS HOMELANDS · 1867",
         "empires": [
           {
             "name": "United States",
@@ -6407,13 +6793,13 @@
       "end_ms": 785520,
       "sync_phrase": "decades of broken",
       "chapter": "Ch 3: Clearing the Continent",
-      "year": "1803\u20131867",
+      "year": "1803–1867",
       "transition": "slide_left",
       "map_pin_anchor": {
         "eyebrow": "PIN TO THE MAP",
-        "year": "1803\u20131867",
+        "year": "1803–1867",
         "takeaway": "CLEARING THE CONTINENT ENDED LAND-BORDER WARS",
-        "callback": "Every rival empire left \u2014 though the map was never empty before the treaties.",
+        "callback": "Every rival empire left — though the map was never empty before the treaties.",
         "sync_phrase": "decades of broken",
         "backdrop_map": {
           "center": [
@@ -6448,23 +6834,36 @@
       "split_contrast": {
         "vs_label": "VS",
         "left": {
-          "subheader": "IMPERIAL GERMANY \u00b7 1870",
+          "subheader": "IMPERIAL GERMANY · 1870",
           "header": "TWO-FRONT VISE",
           "accent": "#A62C22",
           "bullets": [
-            "France pressing from the west",
-            "Russia pressing from the east",
+            "70 years wedged between two rivals",
+            "France west, Russia pressing east",
             "Flat, open invasion corridors"
+          ],
+          "icon": "swords",
+          "bullet_delays_ms": [
+            4140,
+            7680,
+            8980
           ]
         },
         "right": {
-          "subheader": "UNITED STATES \u00b7 1870",
+          "subheader": "UNITED STATES · 1870",
           "header": "ZERO RIVAL BORDERS",
           "accent": "#D99B1C",
           "bullets": [
-            "Flanked by two deep oceans",
-            "No great power on its frontier",
+            "Zero land borders with a great power",
+            "Any invader faces an ocean crossing",
             "Now an unreachable factory floor"
+          ],
+          "icon": "shield",
+          "panel_delay_ms": 10920,
+          "bullet_delays_ms": [
+            11780,
+            18580,
+            21660
           ]
         }
       },
@@ -6482,7 +6881,7 @@
         "chapter_index": 5,
         "chapter_label": "CHAPTER 4 OF 6",
         "title": "Industrial Trap",
-        "year_range": "1939 \u2013 1945",
+        "year_range": "1939 – 1945",
         "chapters": [
           {
             "title": "Six-Layer Fortress",
@@ -6533,7 +6932,7 @@
         "scale": 420,
         "zoom_from": 1.0,
         "zoom_to": 1.12,
-        "region_label": "WORLD MAP \u00b7 1939",
+        "region_label": "WORLD MAP · 1939",
         "empires": [
           {
             "name": "Germany",
@@ -6567,31 +6966,46 @@
         "radar_pings": [],
         "annotations": [
           {
-            "lon": -96.0,
+            "lon": -86.0,
             "lat": 42.0,
             "text": "< 200,000 TROOPS",
             "color": "#F0C05A",
             "delay_ms": 2440,
-            "font_size": 22,
-            "sync_phrase": "fewer than"
+            "font_size": 18,
+            "sync_phrase": "fewer than",
+            "label_offset": [
+              190,
+              -108
+            ],
+            "anchor_pin": true
           },
           {
-            "lon": -96.0,
-            "lat": 35.5,
+            "lon": -86.0,
+            "lat": 37.5,
             "text": "SHORT ON TANKS & AA",
             "color": "#E04B43",
             "delay_ms": 5540,
-            "font_size": 20,
-            "sync_phrase": "modern tanks"
+            "font_size": 18,
+            "sync_phrase": "modern tanks",
+            "label_offset": [
+              200,
+              -12
+            ],
+            "anchor_pin": true
           },
           {
-            "lon": -96.0,
-            "lat": 29.0,
+            "lon": -86.0,
+            "lat": 33.0,
             "text": "HORSE CAVALRY",
             "color": "#F7F0E2",
             "delay_ms": 9400,
-            "font_size": 20,
-            "sync_phrase": "horse cavalry"
+            "font_size": 18,
+            "sync_phrase": "horse cavalry",
+            "label_offset": [
+              185,
+              84
+            ],
+            "anchor_pin": true
           }
         ]
       },
@@ -6702,7 +7116,7 @@
           {
             "lon": -96.0,
             "lat": 48.0,
-            "text": "SEDANS \u2192 BOMBERS",
+            "text": "SEDANS → BOMBERS",
             "color": "#F0C05A",
             "delay_ms": 18920,
             "font_size": 22,
@@ -6728,7 +7142,7 @@
         "zoom_from": 1.0,
         "zoom_to": 1.06,
         "pan_x": 14,
-        "label": "AI RECONSTRUCTION \u00b7 AUTUMN 1940",
+        "label": "AI RECONSTRUCTION · AUTUMN 1940",
         "sepia_grade": true
       },
       "sync_phrase": "admiral isoroku yamamoto"
@@ -6751,7 +7165,7 @@
         "scale": 480,
         "zoom_from": 0.96,
         "zoom_to": 1.14,
-        "region_label": "TOKYO TO DETROIT \u00b7 1940",
+        "region_label": "TOKYO TO DETROIT · 1940",
         "empires": [
           {
             "name": "Japan",
@@ -6789,32 +7203,42 @@
             "color": "#C8322B",
             "label": "6-12 MONTHS",
             "curve_bend": -0.22,
-            "delay_ms": 500
-          }
-        ],
-        "radar_pings": [
-          {
-            "lon": -83.05,
-            "lat": 42.33,
-            "label": "DETROIT",
-            "color": "#C99A3B",
+            "delay_ms": 500,
             "label_offset": [
               0,
-              -28
+              -44
+            ]
+          }
+        ],
+        "radar_pings": [],
+        "annotations": [
+          {
+            "lon": 146.0,
+            "lat": 41.0,
+            "text": "AUTUMN 1940 BRIEFING",
+            "color": "#F0C05A",
+            "delay_ms": 4540,
+            "font_size": 17,
+            "sync_phrase": "autumn",
+            "label_offset": [
+              125,
+              -110
             ],
-            "delay_ms": 0
+            "anchor_pin": true
           },
           {
-            "lon": -95.36,
-            "lat": 29.76,
-            "label": "TEXAS OIL",
-            "color": "#C8322B",
+            "lon": -162.0,
+            "lat": 20.0,
+            "text": "YEAR 2-3: NO CONFIDENCE",
+            "color": "#E04B43",
+            "delay_ms": 19760,
+            "font_size": 17,
+            "sync_phrase": "second or",
             "label_offset": [
-              16,
-              26
+              -105,
+              118
             ],
-            "delay_ms": 1360,
-            "sync_phrase": "texas oil"
+            "anchor_pin": true
           }
         ]
       },
@@ -6872,21 +7296,24 @@
           {
             "text": "SLEEPING GIANT QUOTE",
             "tier": "setup",
-            "delay_ms": 200,
-            "word_stagger_ms": 110
+            "delay_ms": 0,
+            "word_stagger_ms": 110,
+            "sync_phrase": "later generations"
           },
           {
             "text": "WRITTEN FOR A 1970 FILM",
             "tier": "highlight",
             "highlight_color": "gold",
-            "delay_ms": 1800,
-            "word_stagger_ms": 110
+            "delay_ms": 14760,
+            "word_stagger_ms": 110,
+            "sync_phrase": "wrote that"
           },
           {
             "text": "REAL WARNING: 1940.",
             "tier": "punchline",
-            "delay_ms": 3800,
-            "word_stagger_ms": 120
+            "delay_ms": 19120,
+            "word_stagger_ms": 120,
+            "sync_phrase": "warned"
           }
         ]
       },
@@ -6897,7 +7324,7 @@
       "type": "map",
       "category": "map",
       "start_ms": 911100,
-      "end_ms": 919400,
+      "end_ms": 920780,
       "chapter": "Ch 4: The Industrial Trap",
       "year": "1941",
       "headline": "PEARL HARBOR TRIGGERS RETOOL",
@@ -6914,7 +7341,7 @@
           10,
           2
         ],
-        "region_label": "DEC 7, 1941 \u00b7 MOBILIZATION",
+        "region_label": "DEC 7, 1941 · MOBILIZATION",
         "empires": [
           {
             "name": "United States",
@@ -6935,29 +7362,20 @@
               45,
               -24
             ],
-            "delay_ms": 300
+            "delay_ms": 920,
+            "sync_phrase": "struck hawaii"
           },
           {
-            "lon": -83.55,
-            "lat": 42.24,
-            "label": "WILLOW RUN",
+            "lon": -83.05,
+            "lat": 42.33,
+            "label": "DETROIT",
             "color": "#C99A3B",
             "label_offset": [
               0,
-              -28
+              -34
             ],
-            "delay_ms": 1600
-          },
-          {
-            "lon": -122.35,
-            "lat": 37.94,
-            "label": "RICHMOND",
-            "color": "#C99A3B",
-            "label_offset": [
-              -22,
-              26
-            ],
-            "delay_ms": 2200
+            "delay_ms": 8300,
+            "sync_phrase": "detroit"
           }
         ],
         "arrows": [
@@ -6979,7 +7397,12 @@
             "color": "#C8322B",
             "label": "DEC 7, 1941",
             "curve_bend": -0.2,
-            "delay_ms": 400
+            "delay_ms": 1980,
+            "label_offset": [
+              0,
+              -44
+            ],
+            "sync_phrase": "december 7"
           }
         ]
       },
@@ -6989,7 +7412,7 @@
       "id": "s45_ch4_arsenal_board",
       "type": "parchment_board",
       "category": "rob_board",
-      "start_ms": 919400,
+      "start_ms": 920780,
       "end_ms": 942020,
       "chapter": "Ch 4: The Industrial Trap",
       "year": "1942",
@@ -7007,7 +7430,7 @@
             "title": "Willow Run",
             "subtitle": "Auto lines build bombers",
             "flourish": "arrow_next",
-            "trigger_ms": 919800
+            "trigger_ms": 921100
           },
           {
             "prop": "props/cargo_ship.png",
@@ -7027,7 +7450,7 @@
           }
         ]
       },
-      "sync_phrase": "detroit stopped turning"
+      "sync_phrase": "passenger cars"
     },
     {
       "id": "s46_recon_peary_1942",
@@ -7045,7 +7468,7 @@
         "zoom_from": 1.0,
         "zoom_to": 1.06,
         "pan_y": -14,
-        "label": "AI RECONSTRUCTION \u00b7 NOV 1942",
+        "label": "AI RECONSTRUCTION · NOV 1942",
         "sepia_grade": true
       },
       "sync_phrase": "just past midnight"
@@ -7068,7 +7491,7 @@
         "scale": 1950,
         "zoom_from": 1.0,
         "zoom_to": 1.15,
-        "region_label": "RICHMOND, CA \u00b7 NOV 1942",
+        "region_label": "RICHMOND, CA · NOV 1942",
         "empires": [
           {
             "name": "United States",
@@ -7149,7 +7572,7 @@
         "scale": 430,
         "zoom_from": 0.96,
         "zoom_to": 1.14,
-        "region_label": "GLOBAL CONVOY OUTPUT \u00b7 1945",
+        "region_label": "GLOBAL CONVOY OUTPUT · 1945",
         "empires": [
           {
             "name": "United States",
@@ -7189,7 +7612,7 @@
             "curve_bend": -0.2,
             "label_offset": [
               0,
-              -28
+              -46
             ],
             "delay_ms": 11900,
             "draw_duration_ms": 1000,
@@ -7215,7 +7638,7 @@
             "curve_bend": 0.16,
             "label_offset": [
               0,
-              -28
+              -46
             ],
             "delay_ms": 30080,
             "draw_duration_ms": 1000
@@ -7228,8 +7651,7 @@
             "radius_px": 220,
             "color": "#D99B1C",
             "opacity": 0.34,
-            "delay_ms": 22340,
-            "label": "300K AIRCRAFT"
+            "delay_ms": 22340
           }
         ],
         "pan_to": [
@@ -7238,13 +7660,46 @@
         ],
         "annotations": [
           {
-            "lon": -96,
-            "lat": 30.0,
-            "text": "90K TANKS \u00b7 2M TRUCKS",
+            "lon": -98.0,
+            "lat": 43.0,
+            "text": "~300,000 AIRCRAFT",
             "color": "#F0C05A",
+            "delay_ms": 22340,
+            "font_size": 18,
+            "sync_phrase": "300",
+            "label_offset": [
+              -145,
+              -90
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -96.0,
+            "lat": 36.5,
+            "text": "~90,000 TANKS",
+            "color": "#E04B43",
             "delay_ms": 25140,
-            "font_size": 19,
-            "sync_phrase": "90 000 tanks"
+            "font_size": 18,
+            "sync_phrase": "90",
+            "label_offset": [
+              -155,
+              8
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -94.0,
+            "lat": 30.0,
+            "text": "2M+ TRUCKS",
+            "color": "#72D6B8",
+            "delay_ms": 27560,
+            "font_size": 18,
+            "sync_phrase": "2 million",
+            "label_offset": [
+              -145,
+              96
+            ],
+            "anchor_pin": true
           }
         ],
         "camera_keyframes": [
@@ -7332,9 +7787,15 @@
           "header": "UNDER BOMBARDMENT",
           "accent": "#A62C22",
           "bullets": [
-            "Skilled engineering under fire",
-            "Fuel and rail lines shattered",
-            "Cities burning day and night"
+            "Fine machines under constant fire",
+            "Cities bombed day and night",
+            "Fuel and rail networks shattered"
+          ],
+          "icon": "factory",
+          "bullet_delays_ms": [
+            520,
+            2240,
+            3580
           ]
         },
         "right": {
@@ -7342,9 +7803,16 @@
           "header": "OCEAN OF STEEL",
           "accent": "#D99B1C",
           "bullets": [
-            "Zero enemy bombers overhead",
-            "~300,000 planes, ~90,000 tanks",
+            "Ocean of steel across a continent",
+            "Zero enemy bombers within range",
             "Outbuilt U-boat sinkings fast"
+          ],
+          "icon": "shield",
+          "panel_delay_ms": 4700,
+          "bullet_delays_ms": [
+            5560,
+            7100,
+            8240
           ]
         }
       },
@@ -7374,7 +7842,7 @@
         "scale": 850,
         "zoom_from": 0.96,
         "zoom_to": 1.18,
-        "region_label": "EASTERN FRONT \u00b7 1945",
+        "region_label": "EASTERN FRONT · 1945",
         "empires": [
           {
             "name": "Soviet Union",
@@ -7425,8 +7893,8 @@
             "label": "STALINGRAD TO BERLIN",
             "curve_bend": -0.15,
             "label_offset": [
-              0,
-              34
+              10,
+              62
             ],
             "delay_ms": 9320,
             "draw_duration_ms": 1100,
@@ -7451,8 +7919,8 @@
             "label": "LEND-LEASE ARCTIC",
             "curve_bend": -0.18,
             "label_offset": [
-              0,
-              -26
+              -24,
+              -44
             ],
             "delay_ms": 18600,
             "draw_duration_ms": 1000,
@@ -7466,8 +7934,8 @@
             "label": "BERLIN",
             "color": "#C8322B",
             "label_offset": [
-              -22,
-              -28
+              -54,
+              -46
             ],
             "delay_ms": 10560,
             "sync_phrase": "berlin"
@@ -7533,7 +8001,7 @@
         "chapter_index": 6,
         "chapter_label": "CHAPTER 5 OF 6",
         "title": "Global Perimeter",
-        "year_range": "1914 \u2013 1962",
+        "year_range": "1914 – 1962",
         "chapters": [
           {
             "title": "Six-Layer Fortress",
@@ -7584,7 +8052,7 @@
         "scale": 290,
         "zoom_from": 0.96,
         "zoom_to": 1.18,
-        "region_label": "GLOBAL CHOKEPOINTS \u00b7 1949",
+        "region_label": "GLOBAL CHOKEPOINTS · 1949",
         "empires": [
           {
             "name": "United States",
@@ -7736,7 +8204,7 @@
           -2,
           6
         ],
-        "region_label": "PANAMA CANAL \u00b7 1914",
+        "region_label": "PANAMA CANAL · 1914",
         "empires": [
           {
             "name": "Panama",
@@ -7828,8 +8296,8 @@
             "color": "#C8322B",
             "label": "CAPE HORN ~13,000 MI",
             "label_offset": [
-              128,
-              18
+              155,
+              42
             ],
             "delay_ms": 10400,
             "draw_duration_ms": 1200
@@ -7898,8 +8366,8 @@
             "color": "#4AC6FF",
             "label": "PANAMA ~5,200 MI",
             "label_offset": [
-              -148,
-              -14
+              -215,
+              24
             ],
             "delay_ms": 17160,
             "draw_duration_ms": 1050,
@@ -7934,6 +8402,22 @@
             "scale": 340.0,
             "zoom": 1.08
           }
+        ],
+        "annotations": [
+          {
+            "lon": -79.5,
+            "lat": 9.1,
+            "text": "51-MILE CANAL CUT",
+            "color": "#F0C05A",
+            "delay_ms": 6500,
+            "font_size": 17,
+            "sync_phrase": "51",
+            "label_offset": [
+              185,
+              -120
+            ],
+            "anchor_pin": true
+          }
         ]
       },
       "archival_inset": {
@@ -7967,7 +8451,7 @@
           -3,
           -2
         ],
-        "region_label": "NORTH ATLANTIC \u00b7 1962",
+        "region_label": "NORTH ATLANTIC · 1962",
         "empires": [
           {
             "name": "Greenland",
@@ -8016,8 +8500,8 @@
             "color": "#4AC6FF",
             "label": "SOSUS HYDROPHONES",
             "label_offset": [
-              0,
-              -28
+              110,
+              56
             ],
             "delay_ms": 16520,
             "draw_duration_ms": 1100,
@@ -8073,8 +8557,8 @@
             "color": "#C8322B",
             "label": "FOXTROT SUBS",
             "label_offset": [
-              -52,
-              -22
+              -145,
+              -36
             ],
             "delay_ms": 37260,
             "draw_duration_ms": 1200
@@ -8121,8 +8605,8 @@
             "label": "MURMANSK",
             "color": "#C8322B",
             "label_offset": [
-              -22,
-              -26
+              -32,
+              -44
             ],
             "delay_ms": 9540
           },
@@ -8178,21 +8662,21 @@
           {
             "at_ms": 14500,
             "center": [
-              26,
-              2
+              24,
+              -4
             ],
-            "scale": 440
+            "scale": 385
           },
           {
             "at_ms": 24420,
             "center": [
-              22,
-              4
+              21,
+              -2
             ],
-            "scale": 460
+            "scale": 395
           }
         ],
-        "region_label": "SUEZ CANAL \u00b7 1956",
+        "region_label": "SUEZ CANAL · 1956",
         "empires": [
           {
             "name": "Egypt",
@@ -8221,11 +8705,11 @@
           {
             "lon": 32.5,
             "lat": 30.0,
-            "label": "SUEZ \u00b7 1956",
+            "label": "SUEZ · 1956",
             "color": "#C8322B",
             "label_offset": [
-              -24,
-              -28
+              -64,
+              -56
             ],
             "delay_ms": 6420,
             "sync_phrase": "suez canal"
@@ -8290,8 +8774,8 @@
             "color": "#C8322B",
             "label": "CAPE OF GOOD HOPE DETOUR",
             "label_offset": [
-              -10,
-              44
+              -150,
+              52
             ],
             "delay_ms": 10460,
             "draw_duration_ms": 1200
@@ -8321,7 +8805,7 @@
           2,
           -0.5
         ],
-        "region_label": "PERSIAN GULF \u00b7 HORMUZ",
+        "region_label": "PERSIAN GULF · HORMUZ",
         "empires": [
           {
             "name": "Iran",
@@ -8350,8 +8834,8 @@
             "label": "STRAIT OF HORMUZ",
             "color": "#C99A3B",
             "label_offset": [
-              20,
-              -34
+              32,
+              -48
             ],
             "delay_ms": 1480,
             "sync_phrase": "strait of hormuz"
@@ -8384,8 +8868,8 @@
             "color": "#F0C05A",
             "label": "GULF OIL FLOW",
             "label_offset": [
-              10,
-              32
+              -70,
+              58
             ],
             "delay_ms": 2200,
             "draw_duration_ms": 1000
@@ -8435,7 +8919,7 @@
             "scale": 680
           }
         ],
-        "region_label": "STRAIT OF MALACCA \u00b7 EAST ASIA",
+        "region_label": "STRAIT OF MALACCA · EAST ASIA",
         "empires": [
           {
             "name": "Malacca",
@@ -8504,8 +8988,8 @@
             "color": "#4AC6FF",
             "label": "ENERGY TO EAST ASIA",
             "label_offset": [
-              105,
-              18
+              155,
+              28
             ],
             "delay_ms": 2000,
             "draw_duration_ms": 1100
@@ -8513,13 +8997,18 @@
         ],
         "annotations": [
           {
-            "lon": 115.0,
-            "lat": 32.0,
-            "text": "NATO 1949 \u00b7 US-JAPAN 1951",
+            "lon": 112.0,
+            "lat": 30.0,
+            "text": "NATO 1949 · US-JAPAN 1951",
             "color": "#F0C05A",
             "delay_ms": 6840,
             "font_size": 19,
-            "sync_phrase": "nato in"
+            "sync_phrase": "nato in",
+            "label_offset": [
+              -165,
+              -24
+            ],
+            "anchor_pin": true
           }
         ]
       }
@@ -8582,7 +9071,7 @@
         "eyebrow": "PIN TO THE MAP",
         "year": "1956",
         "takeaway": "FIVE CHOKEPOINTS HOLD THE FIGHT FAR OFFSHORE",
-        "callback": "Panama, GIUK, Suez, Hormuz, and Malacca \u2014 effective, expensive, and never free.",
+        "callback": "Panama, GIUK, Suez, Hormuz, and Malacca — effective, expensive, and never free.",
         "sync_phrase": "how do you",
         "backdrop_map": {
           "center": [
@@ -8617,7 +9106,7 @@
         "chapter_index": 7,
         "chapter_label": "CHAPTER 6 OF 6",
         "title": "The Dollar Shield",
-        "year_range": "1838 \u2013 1971",
+        "year_range": "1838 – 1971",
         "chapters": [
           {
             "title": "Six-Layer Fortress",
@@ -8672,7 +9161,7 @@
           -14,
           2
         ],
-        "region_label": "NEW HAMPSHIRE \u00b7 JULY 1944",
+        "region_label": "NEW HAMPSHIRE · JULY 1944",
         "empires": [
           {
             "name": "United States",
@@ -8733,7 +9222,7 @@
         "zoom_from": 1.0,
         "zoom_to": 1.06,
         "pan_x": -12,
-        "label": "AI RECONSTRUCTION \u00b7 JULY 1944",
+        "label": "AI RECONSTRUCTION · JULY 1944",
         "sepia_grade": true
       },
       "sync_phrase": "at the mount"
@@ -8756,7 +9245,7 @@
         "scale": 1650,
         "zoom_from": 1.0,
         "zoom_to": 1.15,
-        "region_label": "MOUNT WASHINGTON HOTEL \u00b7 1944",
+        "region_label": "MOUNT WASHINGTON HOTEL · 1944",
         "empires": [
           {
             "name": "United States",
@@ -8805,31 +9294,33 @@
           "header": "THE BANCOR",
           "accent": "#234FB5",
           "bullets": [
-            "Neutral international currency",
-            "No single nation steers trade",
-            "Backed by an indebted Britain"
+            "Proposed by deeply indebted Britain",
+            "Neutral international currency unit",
+            "No single nation steers global trade"
           ],
           "bullet_delays_ms": [
+            4920,
             7640,
-            10380,
-            3640
-          ]
+            10380
+          ],
+          "icon": "bank"
         },
         "right": {
           "subheader": "HARRY DEXTER WHITE (US)",
           "header": "THE U.S. DOLLAR",
           "accent": "#D99B1C",
           "bullets": [
+            "Backed by the U.S. Treasury",
             "IMF & World Bank anchored to USD",
-            "Convertible at $35 per ounce",
-            "Backed by intact US gold vaults"
+            "Post-war trade anchored to USD"
           ],
           "panel_delay_ms": 13760,
           "bullet_delays_ms": [
+            15740,
             20600,
-            24540,
-            17400
-          ]
+            24040
+          ],
+          "icon": "bank"
         }
       },
       "sync_phrase": "two economists stood"
@@ -8908,7 +9399,7 @@
         "scale": 310,
         "zoom_from": 0.96,
         "zoom_to": 1.12,
-        "region_label": "POST-GOLD SYSTEM \u00b7 1971",
+        "region_label": "POST-GOLD SYSTEM · 1971",
         "empires": [
           {
             "name": "United States",
@@ -8935,8 +9426,8 @@
             "label": "TREASURIES",
             "curve_bend": -0.2,
             "label_offset": [
-              0,
-              -30
+              -18,
+              -54
             ],
             "delay_ms": 7060,
             "draw_duration_ms": 1000
@@ -8956,8 +9447,8 @@
             "label": "OIL",
             "curve_bend": 0.16,
             "label_offset": [
-              0,
-              28
+              20,
+              44
             ],
             "delay_ms": 12540,
             "draw_duration_ms": 1000
@@ -8977,8 +9468,8 @@
             "label": "TRADE",
             "curve_bend": -0.2,
             "label_offset": [
-              0,
-              -30
+              26,
+              -58
             ],
             "delay_ms": 17320,
             "draw_duration_ms": 1000
@@ -9009,7 +9500,11 @@
             "color": "#F0C05A",
             "delay_ms": 25740,
             "font_size": 19,
-            "sync_phrase": "trade deficits"
+            "sync_phrase": "trade deficits",
+            "label_offset": [
+              -42,
+              42
+            ]
           },
           {
             "lon": 60.0,
@@ -9062,7 +9557,7 @@
       "chapter": "Ch 6: The Dollar Shield",
       "year": "1838",
       "headline": "BACK TO SPRINGFIELD, 1838",
-      "transition": "cross_dissolve",
+      "transition": "slide_left",
       "map": {
         "center": [
           -89.65,
@@ -9071,7 +9566,7 @@
         "scale": 1450,
         "zoom_from": 0.9,
         "zoom_to": 1.18,
-        "region_label": "SPRINGFIELD, ILLINOIS \u00b7 1838",
+        "region_label": "SPRINGFIELD, ILLINOIS · 1838",
         "empires": [
           {
             "name": "United States",
@@ -9114,7 +9609,7 @@
         "zoom_from": 1.0,
         "zoom_to": 1.06,
         "pan_x": 10,
-        "label": "AI RECONSTRUCTION \u00b7 JAN 1838",
+        "label": "AI RECONSTRUCTION · JAN 1838",
         "sepia_grade": true
       },
       "sync_phrase": "on january 27"
@@ -9137,7 +9632,7 @@
         "scale": 1350,
         "zoom_from": 1.0,
         "zoom_to": 1.12,
-        "region_label": "OHIO & BLUE RIDGE \u00b7 1838",
+        "region_label": "OHIO & BLUE RIDGE · 1838",
         "empires": [
           {
             "name": "United States",
@@ -9218,8 +9713,8 @@
               39.1
             ],
             "label_offset": [
-              -65,
-              -28
+              48,
+              42
             ],
             "width": 4.2,
             "delay_ms": 16580,
@@ -9234,8 +9729,8 @@
             "label": "LINCOLN, 1838",
             "color": "#C99A3B",
             "label_offset": [
-              -20,
-              -28
+              -68,
+              -44
             ],
             "delay_ms": 0
           },
@@ -9325,7 +9820,7 @@
         "scale": 1050,
         "zoom_from": 1.0,
         "zoom_to": 1.14,
-        "region_label": "CIVIL WAR \u00b7 1861",
+        "region_label": "CIVIL WAR · 1861",
         "empires": [
           {
             "name": "United States",
@@ -9355,7 +9850,12 @@
             "color": "#C8322B",
             "label": "620K-750K DEAD",
             "curve_bend": 0.08,
-            "delay_ms": 600
+            "delay_ms": 14500,
+            "label_offset": [
+              0,
+              -58
+            ],
+            "sync_phrase": "600"
           }
         ],
         "buffer_zones": [
@@ -9388,19 +9888,78 @@
             ],
             "color": "#A62C22",
             "opacity": 0.56,
-            "delay_ms": 1100
+            "delay_ms": 10820
           }
         ],
         "pan_to": [
           -2.5,
           -1
+        ],
+        "camera_keyframes": [
+          {
+            "at_ms": 0,
+            "center": [
+              -90,
+              36.5
+            ],
+            "scale": 1050.0,
+            "zoom": 1.0
+          },
+          {
+            "at_ms": 10820,
+            "center": [
+              -91.1,
+              36.1
+            ],
+            "scale": 1050.0,
+            "zoom": 1.06
+          },
+          {
+            "at_ms": 24360,
+            "center": [
+              -92.5,
+              35.5
+            ],
+            "scale": 1050.0,
+            "zoom": 1.14
+          }
+        ],
+        "annotations": [
+          {
+            "lon": -84.0,
+            "lat": 41.5,
+            "text": "NO FOREIGN INVADER",
+            "color": "#7CD4FF",
+            "delay_ms": 6300,
+            "font_size": 17,
+            "sync_phrase": "arrive from",
+            "label_offset": [
+              0,
+              -145
+            ],
+            "anchor_pin": true
+          },
+          {
+            "lon": -88.0,
+            "lat": 32.0,
+            "text": "UP TO 750K DEAD",
+            "color": "#F0C05A",
+            "delay_ms": 18940,
+            "font_size": 17,
+            "sync_phrase": "750",
+            "label_offset": [
+              0,
+              125
+            ],
+            "anchor_pin": true
+          }
         ]
       },
       "rule_stamp": {
         "text": "1861 FRACTURE",
         "subtext": "INTERNAL COLLAPSE",
         "position": "top_right",
-        "delay_ms": 3800
+        "delay_ms": 10820
       },
       "sync_phrase": "years later america"
     },
@@ -9412,11 +9971,11 @@
       "end_ms": 1435360,
       "sync_phrase": "it the rivers",
       "chapter": "Ch 6: The Dollar Shield",
-      "year": "1838\u20131861",
+      "year": "1838–1861",
       "transition": "slide_left",
       "map_pin_anchor": {
         "eyebrow": "PIN TO THE MAP",
-        "year": "1838\u20131861",
+        "year": "1838–1861",
         "takeaway": "ONLY FRACTURE FROM WITHIN CAN CRACK THE MAP",
         "callback": "Lincoln's 1838 warning held: oceans stop armies, never civil division.",
         "sync_phrase": "it the rivers",
@@ -9446,9 +10005,9 @@
       "type": "map",
       "category": "map",
       "start_ms": 1435360,
-      "end_ms": 1462900,
+      "end_ms": 1466660,
       "chapter": "Ch 6: The Dollar Shield",
-      "year": "1945\u2013TODAY",
+      "year": "1945–TODAY",
       "headline": "SIX OVERLAPPING ADVANTAGES",
       "transition": "blur_focus",
       "map": {
@@ -9700,7 +10259,7 @@
             "zoom": 0.96
           },
           {
-            "at_ms": 27540,
+            "at_ms": 31300,
             "center": [
               -52,
               37
@@ -9722,7 +10281,7 @@
       "id": "s64_ch6_closing_cutaway",
       "type": "rob_cutaway",
       "category": "rob_board",
-      "start_ms": 1462900,
+      "start_ms": 1466660,
       "end_ms": 1472627,
       "chapter": "Ch 6: The Dollar Shield",
       "year": "TODAY",
@@ -9762,25 +10321,28 @@
           {
             "text": "THE MAP GUARDS THE SHORE",
             "tier": "setup",
-            "delay_ms": 3860,
-            "word_stagger_ms": 120
+            "delay_ms": 100,
+            "word_stagger_ms": 120,
+            "sync_phrase": "the map keeps"
           },
           {
             "text": "EVERYTHING AFTER THAT",
             "tier": "highlight",
             "highlight_color": "gold",
-            "delay_ms": 6820,
-            "word_stagger_ms": 120
+            "delay_ms": 3060,
+            "word_stagger_ms": 120,
+            "sync_phrase": "everything after"
           },
           {
             "text": "HAPPENS INSIDE.",
             "tier": "punchline",
-            "delay_ms": 8720,
-            "word_stagger_ms": 110
+            "delay_ms": 4540,
+            "word_stagger_ms": 110,
+            "sync_phrase": "happens inside"
           }
         ]
       },
-      "sync_phrase": "none of it"
+      "sync_phrase": "the map keeps"
     }
   ],
   "naked_voice_pauses": [],

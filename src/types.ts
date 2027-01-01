@@ -153,6 +153,8 @@ export interface EmpireFill {
   label_pos?: [number, number];
   label_offset?: [number, number];
   label_angle?: number;
+  label_size?: number;
+  exclude_alaska?: boolean;
   delay_ms?: number;
   reveal_ms?: number;
   /** Animated conquest/expansion wipe mode */
@@ -500,6 +502,7 @@ export interface ParchmentBoardConfig {
 export interface SplitContrastPanel {
   header: string;
   subheader?: string;
+  icon?: 'shield' | 'factory' | 'bank' | 'globe' | 'river' | 'swords';
   body?: string;
   bullets?: string[];
   bullet_delays_ms?: number[];

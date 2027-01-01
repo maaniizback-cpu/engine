@@ -27,6 +27,8 @@ interface AnimatedMapSceneProps {
   durationInFrames: number;
   /** Optional static camera freeze when used blurred behind RobHostOverlay */
   freezeProgress?: number;
+  /** Suppress internal bottom-left region footer when hoisted into MainDoc HUD */
+  hideRegionLabel?: boolean;
 }
 
 interface CountryFeature {
@@ -213,6 +215,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
   config,
   durationInFrames,
   freezeProgress,
+  hideRegionLabel,
 }) => {
   const rawFrame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -230,9 +233,9 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
   const zoomFrom = config.zoom_from ?? 1.0;
   const rawZoomTo = config.zoom_to ?? 1.055;
   const panDelta = config.pan_to ?? [0, 0];
-  // Enforce per-second minimum continuous drift on every AnimatedMapScene > 4s
+  // Enforce per-second minimum continuous drift on EVERY AnimatedMapScene (> 15 frames)
   const durSec = durationInFrames / Math.max(1, fps);
-  const minZoomDelta = Math.max(0.055, Math.min(0.22, durSec * 0.0045));
+  const minZoomDelta = Math.max(0.045, Math.min(0.22, durSec * 0.0045));
   const zoomDir = rawZoomTo < zoomFrom ? -1 : 1;
   const hasKeyframes = Boolean(
     config.camera_keyframes && config.camera_keyframes.length >= 2
@@ -240,7 +243,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
   const zoomTo =
     typeof freezeProgress !== 'number' &&
     !hasKeyframes &&
-    durationInFrames > fps * 4 &&
+    durationInFrames > 15 &&
     Math.abs(rawZoomTo - zoomFrom) < minZoomDelta
       ? zoomFrom + zoomDir * minZoomDelta
       : rawZoomTo;
@@ -286,6 +289,8 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
         }
       }
     }
+    // Continuous subtle micro-drift across keyframed maps so the final 3-6s never freeze
+    effectiveScale *= 1 + 0.025 * linearProgress;
     currentZoom = effectiveScale / Math.max(1, baseScale);
   }
 
@@ -299,6 +304,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
         delayMs: number;
         revealMode: EmpireRevealMode;
         revealDurationMs: number;
+        excludeAlaska: boolean;
       }
     >();
     (config.empires ?? []).forEach((emp: EmpireFill) => {
@@ -311,6 +317,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
           delayMs: dMs,
           revealMode: emp.reveal_mode ?? (dMs > 0 ? 'radial' : 'fade'),
           revealDurationMs: emp.reveal_duration_ms ?? 800,
+          excludeAlaska: Boolean(emp.exclude_alaska),
         });
       });
     });
@@ -325,7 +332,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
     return s;
   }, [config.buffer_zones]);
 
-  const { countryPaths, projection, reliefBounds } = useMemo(() => {
+  const { countryPaths, contiguousUsPath, projection, reliefBounds } = useMemo(() => {
     const proj = geoMercator()
       .center([centerLon, centerLat])
       .scale(effectiveScale)
@@ -338,6 +345,10 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
       d: string;
       bounds: [[number, number], [number, number]];
     }> = [];
+    let lower48: {
+      d: string;
+      bounds: [[number, number], [number, number]];
+    } | null = null;
     countriesGeo.forEach((f, idx) => {
       const geoObj = f as unknown as GeoPermissibleObjects;
       const d = pathGen(geoObj);
@@ -346,6 +357,28 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
       const bounds = pathGen.bounds(geoObj);
       paths.push({ key: `${f.id ?? idx}-${name}`, name, d, bounds });
     });
+    const usFeat = countriesGeo.find(
+      (f) => (f.properties?.name ?? '').toLowerCase() === 'united states of america'
+    );
+    if (usFeat && usFeat.geometry.type === 'MultiPolygon') {
+      const kept = usFeat.geometry.coordinates.filter((poly) => {
+        const first = poly?.[0]?.[0];
+        if (!first) return false;
+        const [lon, lat] = first;
+        return lon > -130 && lat < 50 && lat > 24;
+      });
+      if (kept.length > 0) {
+        const filteredFeature = {
+          type: 'Feature',
+          properties: usFeat.properties,
+          geometry: { type: 'MultiPolygon', coordinates: kept },
+        } as unknown as GeoPermissibleObjects;
+        const fd = pathGen(filteredFeature);
+        if (fd) {
+          lower48 = { d: fd, bounds: pathGen.bounds(filteredFeature) };
+        }
+      }
+    }
 
     // Exact Web Mercator bounding box aligned 1:1 with d3.geoMercator()
     const tl = proj([-180, 85.05112878]) ?? [0, 0];
@@ -357,7 +390,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
       h: Math.max(1, br[1] - tl[1]),
     };
 
-    return { countryPaths: paths, projection: proj, reliefBounds: bounds };
+    return { countryPaths: paths, contiguousUsPath: lower48, projection: proj, reliefBounds: bounds };
   }, [effectiveScale, centerLon, centerLat]);
 
   const hatchOffset = (rawFrame * 1.15) % 24;
@@ -369,9 +402,13 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
   // Precompute active empire reveal clip geometry (both Natural Earth countries and custom land-clipped polygons)
   const empireReveals = [
     ...countryPaths
-      .map((c, idx) => {
-        const emp = empireLookup.get(c.name);
+      .map((rawC, idx) => {
+        const emp = empireLookup.get(rawC.name);
         if (!emp) return null;
+        const c =
+          emp.excludeAlaska && rawC.name === 'united states of america' && contiguousUsPath
+            ? { ...rawC, d: contiguousUsPath.d, bounds: contiguousUsPath.bounds }
+            : rawC;
         const dFrame = Math.round((emp.delayMs / 1000) * fps);
         const durFrames = Math.max(6, Math.round((emp.revealDurationMs / 1000) * fps));
         const prog = interpolate(rawFrame, [dFrame, dFrame + durFrames], [0, 1], {
@@ -1235,7 +1272,11 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
             return null;
           }
           const [elox, eloy] = emp.label_offset ?? [0, 0];
-          const estHalfW = emp.label.length * 10.5;
+          const fs = emp.label_size ?? 24;
+          const lines = emp.label.toUpperCase().split('\n');
+          const maxChars = Math.max(...lines.map((l) => l.length));
+          const estHalfW = maxChars * (fs * 0.44);
+          const lineH = fs * 1.15;
           const [lx, ly] = clampLabelPos(pt[0] + elox, pt[1] + eloy, estHalfW, 24);
           const offDist = Math.hypot(lx - pt[0], ly - pt[1]);
           const dFrame = Math.round(((emp.reveal_ms ?? emp.delay_ms ?? 0) / 1000) * fps);
@@ -1249,6 +1290,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
             extrapolateRight: 'clamp',
           });
           const lblTy = interpolate(lblSpring, [0, 1], [8, 0]);
+          const firstY = ly + lblTy - ((lines.length - 1) * lineH) / 2;
           return (
             <g key={`lbl-${idx}`} opacity={lblOp}>
               {offDist > 26 && (
@@ -1273,12 +1315,13 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
               )}
               <text
                 x={lx}
-                y={ly + lblTy}
+                y={firstY}
                 textAnchor="middle"
+                dominantBaseline="middle"
                 fill="rgba(247, 240, 226, 0.96)"
                 fontFamily={FONTS.display}
                 fontWeight={700}
-                fontSize={24}
+                fontSize={fs}
                 letterSpacing="0.16em"
                 transform={`rotate(${emp.label_angle ?? -4}, ${lx}, ${ly + lblTy})`}
                 style={{
@@ -1287,7 +1330,17 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
                   strokeWidth: 7,
                 }}
               >
-                {emp.label.toUpperCase()}
+                {lines.length === 1
+                  ? lines[0]
+                  : lines.map((line, li) => (
+                      <tspan
+                        key={li}
+                        x={lx}
+                        dy={li === 0 ? 0 : lineH}
+                      >
+                        {line}
+                      </tspan>
+                    ))}
               </text>
             </g>
           );
@@ -1728,7 +1781,7 @@ export const AnimatedMapScene: React.FC<AnimatedMapSceneProps> = ({
       />
 
       {/* Editorial cartographic region caption (NO dark box, clean tick + shadowed text) */}
-      {config.region_label && (
+      {!hideRegionLabel && config.region_label && (
         <div
           style={{
             position: 'absolute',

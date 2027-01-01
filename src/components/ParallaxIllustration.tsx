@@ -22,20 +22,23 @@ export const ParallaxIllustration: React.FC<ParallaxIllustrationProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const zoomFrom = config.zoom_from ?? 1.0;
-  const zoomTo = config.zoom_to ?? 1.06;
+  const rawZoomTo = config.zoom_to ?? 1.06;
+  const zoomTo =
+    Math.abs(rawZoomTo - zoomFrom) < 0.055 ? zoomFrom + 0.06 : rawZoomTo;
   const panX = config.pan_x ?? 0;
   const panY = config.pan_y ?? 0;
 
-  const progress = interpolate(
+  const linProgress = interpolate(
     frame,
     [0, Math.max(2, durationInFrames - 1)],
     [0, 1],
     {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
-      easing: Easing.inOut(Easing.sin),
     }
   );
+  // 75% linear + 25% sine so Ken Burns motion never stalls near start or end
+  const progress = 0.75 * linProgress + 0.25 * Easing.inOut(Easing.sin)(linProgress);
 
   const scale = interpolate(progress, [0, 1], [zoomFrom, zoomTo]);
   const tx = interpolate(progress, [0, 1], [-panX * 0.5, panX * 0.5]);

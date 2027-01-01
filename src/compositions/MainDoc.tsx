@@ -25,7 +25,7 @@ import { RobHostOverlay } from '../components/RobHostOverlay';
 import { RuleStampBadge } from '../components/RuleStampBadge';
 import { SplitContrast } from '../components/SplitContrast';
 import { YearBadge } from '../components/YearBadge';
-import { COLORS } from '../styles/theme';
+import { COLORS, FONTS } from '../styles/theme';
 import {
   LipSyncData,
   TimelineScene,
@@ -202,6 +202,7 @@ const SceneContent: React.FC<{
             id={scene.id}
             config={scene.map}
             durationInFrames={totalDur}
+            hideRegionLabel
           />
         ) : (
           <AbsoluteFill style={{ backgroundColor: COLORS.oceanBase }} />
@@ -250,7 +251,10 @@ const SceneContent: React.FC<{
       case 'split_contrast':
       case 'mini_skit':
         return scene.split_contrast ? (
-          <SplitContrast config={scene.split_contrast} />
+          <SplitContrast
+            config={scene.split_contrast}
+            durationInFrames={totalDur}
+          />
         ) : (
           <AbsoluteFill style={{ backgroundColor: COLORS.slateBg }} />
         );
@@ -283,6 +287,7 @@ const SceneContent: React.FC<{
                   config={scene.map}
                   durationInFrames={totalDur}
                   freezeProgress={0.5}
+                  hideRegionLabel
                 />
               </AbsoluteFill>
             )}
@@ -296,7 +301,12 @@ const SceneContent: React.FC<{
   return (
     <AbsoluteFill>
       {renderBase()}
-      {scene.archival_inset && <ArchivalInset config={scene.archival_inset} />}
+      {scene.archival_inset && (
+        <ArchivalInset
+          config={scene.archival_inset}
+          durationInFrames={totalDur}
+        />
+      )}
       {scene.type !== 'dossier' && scene.dossier && (
         <DossierCard config={scene.dossier} />
       )}
@@ -527,6 +537,62 @@ export const MainDoc: React.FC<MainDocProps> = ({ timeline, rmsData, lipSync }) 
     return op;
   }, [displayHeadline, activeSpan, activeIdx, spans, frame]);
 
+  const displayRegionLabel = useMemo(() => {
+    if (activeScene?.type !== 'map') return undefined;
+    const rl = activeScene.map?.region_label?.trim();
+    return rl || undefined;
+  }, [activeScene]);
+
+  const regionLabelOpacity = useMemo(() => {
+    if (!displayRegionLabel || !activeSpan) return 1;
+    let op = 1;
+    const curRl = displayRegionLabel.toLowerCase();
+    const prevSp = activeIdx > 0 ? spans[activeIdx - 1] : undefined;
+    const nextSp = activeIdx < spans.length - 1 ? spans[activeIdx + 1] : undefined;
+
+    if (activeSpan.prevOverlap > 0) {
+      const prevRl =
+        prevSp?.scene.type === 'map'
+          ? (prevSp.scene.map?.region_label ?? '').trim().toLowerCase()
+          : '';
+      if (prevRl !== curRl) {
+        const mid = activeSpan.startFrame + Math.floor(activeSpan.prevOverlap / 2);
+        const end = activeSpan.startFrame + activeSpan.prevOverlap;
+        if (frame < end) {
+          op = Math.min(
+            op,
+            interpolate(frame, [mid, Math.max(mid + 1, end)], [0, 1], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            })
+          );
+        }
+      }
+    }
+
+    if (activeSpan.overlap > 0) {
+      const nextRl =
+        nextSp?.scene.type === 'map'
+          ? (nextSp.scene.map?.region_label ?? '').trim().toLowerCase()
+          : '';
+      if (nextRl !== curRl) {
+        const outStart = activeSpan.startFrame + activeSpan.baseDuration;
+        const mid = outStart + Math.floor(activeSpan.overlap / 2);
+        if (frame >= outStart) {
+          op = Math.min(
+            op,
+            interpolate(frame, [outStart, Math.max(outStart + 1, mid)], [1, 0], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            })
+          );
+        }
+      }
+    }
+
+    return op;
+  }, [displayRegionLabel, activeSpan, activeIdx, spans, frame]);
+
   const isBoardCompact = activeScene?.type === 'parchment_board';
 
   return (
@@ -575,6 +641,42 @@ export const MainDoc: React.FC<MainDocProps> = ({ timeline, rmsData, lipSync }) 
             compact={isBoardCompact}
           />
         </div>
+        {displayRegionLabel && (
+          <div
+            style={{
+              position: 'absolute',
+              left: 96,
+              bottom: 58,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              opacity: regionLabelOpacity,
+              pointerEvents: 'none',
+            }}
+          >
+            <div
+              style={{
+                width: 3,
+                height: 20,
+                backgroundColor: COLORS.brass,
+                boxShadow: '0 2px 6px rgba(0,0,0,0.75)',
+              }}
+            />
+            <div
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: 17,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                color: 'rgba(247, 240, 226, 0.9)',
+                textShadow:
+                  '0 2px 10px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.95)',
+              }}
+            >
+              {displayRegionLabel}
+            </div>
+          </div>
+        )}
       </AbsoluteFill>
 
       <FilmGrainOverlay opacity={0.028} />

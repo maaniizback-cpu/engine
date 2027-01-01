@@ -5,9 +5,13 @@ import { ArchivalInsetConfig } from '../types';
 
 interface ArchivalInsetProps {
   config: ArchivalInsetConfig;
+  durationInFrames?: number;
 }
 
-export const ArchivalInset: React.FC<ArchivalInsetProps> = ({ config }) => {
+export const ArchivalInset: React.FC<ArchivalInsetProps> = ({
+  config,
+  durationInFrames,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -30,6 +34,12 @@ export const ArchivalInset: React.FC<ArchivalInsetProps> = ({ config }) => {
   });
 
   if (frame < delayFrames) return null;
+
+  const photoEnd = Math.max(delayFrames + 30, (durationInFrames ?? 300) - 1);
+  const photoScale = interpolate(frame, [delayFrames, photoEnd], [1.0, 1.055], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
   return (
     <div
@@ -98,6 +108,8 @@ export const ArchivalInset: React.FC<ArchivalInsetProps> = ({ config }) => {
               objectFit: 'cover',
               objectPosition: `50% ${config.focalY ?? 50}%`,
               display: 'block',
+              transform: `scale(${photoScale.toFixed(4)})`,
+              transformOrigin: 'center center',
               filter: 'sepia(0.12) contrast(1.04)',
             }}
           />

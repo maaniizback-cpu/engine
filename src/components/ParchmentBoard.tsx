@@ -163,6 +163,7 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
   config,
   sceneStartMs,
   sceneStartFrame,
+  durationInFrames,
   rmsData,
   lipSync,
   speechEndMs,
@@ -241,6 +242,20 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
     return Math.round((localDelayMs / 1000) * fps);
   });
 
+  // Subtle continuous canvas scale drift (1.00 -> 1.025) while keeping grounded RobRig strictly locked at 0px drift
+  const canvasScale = interpolate(
+    frame,
+    [0, Math.max(2, durationInFrames - 1)],
+    [1.0, 1.025],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+  );
+
+  // Active-card emphasis: highlight the latest spoken item
+  let activeItemIdx = -1;
+  for (let i = 0; i < itemTriggerFrames.length; i++) {
+    if (frame >= itemTriggerFrames[i]) activeItemIdx = i;
+  }
+
   const isDynamicRow = !isFourGrid && (items.length === 2 || items.length === 3);
   const dynamicXPcts =
     items.length === 2
@@ -292,6 +307,13 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
         overflow: 'hidden',
       }}
     >
+      {/* Smoothly drifting parchment canvas wrapper (RobRig sits OUTSIDE so feet stay 0px locked) */}
+      <AbsoluteFill
+        style={{
+          transform: `scale(${canvasScale.toFixed(4)})`,
+          transformOrigin: 'center center',
+        }}
+      >
       {/* Subtle tactile paper grain */}
       <svg
         viewBox="0 0 1920 1080"
@@ -527,6 +549,8 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
                 }
               );
               const accent = item.accent_color ?? accentDefault;
+              const isActive = idx === activeItemIdx && activeItemIdx >= 0;
+              const focusLift = isActive ? 1.028 : 1.0;
 
               return (
                 <div
@@ -538,17 +562,28 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
                           left: `${dynamicXPcts[idx].toFixed(2)}%`,
                           top: '50%',
                           width: items.length === 3 ? 372 : 420,
-                          transform: `translate(-50%, calc(-50% + ${ty.toFixed(1)}px)) scale(${scale.toFixed(3)})`,
+                          transform: `translate(-50%, calc(-50% + ${ty.toFixed(1)}px)) scale(${(scale * focusLift).toFixed(3)})`,
                         }
                       : {
-                          transform: `translateY(${ty.toFixed(1)}px) scale(${scale.toFixed(3)})`,
+                          transform: `translateY(${ty.toFixed(1)}px) scale(${(scale * focusLift).toFixed(3)})`,
                         }),
-                    opacity: op,
+                    opacity: isActive ? op : op * 0.88,
                     transformOrigin: 'center center',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
                     textAlign: 'center',
+                    borderRadius: 10,
+                    padding: '12px 14px',
+                    border: isActive
+                      ? '1.5px solid rgba(201, 154, 59, 0.55)'
+                      : '1.5px solid transparent',
+                    backgroundColor: isActive
+                      ? 'rgba(255, 250, 238, 0.42)'
+                      : 'transparent',
+                    boxShadow: isActive
+                      ? '0 10px 28px rgba(140, 102, 34, 0.16)'
+                      : 'none',
                   }}
                 >
                   <div
@@ -658,6 +693,7 @@ export const ParchmentBoard: React.FC<ParchmentBoardProps> = ({
           </div>
         </div>
       </div>
+      </AbsoluteFill>
 
       {/* Planted Grounded RobRig — EXACT baseline, 0 px vertical drift */}
       {hasRob && (

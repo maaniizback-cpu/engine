@@ -170,6 +170,20 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
   const hasProps = Boolean(config.props && config.props.length > 0);
   const hasPortrait = Boolean(config.portrait);
 
+  // Subtle continuous background drift beneath blur while keeping RobRig strictly 0px locked
+  const bgScale = interpolate(
+    frame,
+    [0, Math.max(2, durationInFrames - 1)],
+    [1.07, 1.115],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+  );
+  const bgTx = interpolate(
+    frame,
+    [0, Math.max(2, durationInFrames - 1)],
+    [0, -14],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+  );
+
   return (
     <AbsoluteFill
       style={{ backgroundColor: COLORS.oceanBase, overflow: 'hidden' }}
@@ -178,7 +192,7 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
       <AbsoluteFill
         style={{
           filter: 'blur(14px) brightness(0.56)',
-          transform: 'scale(1.07)',
+          transform: `scale(${bgScale.toFixed(4)}) translateX(${bgTx.toFixed(1)}px)`,
         }}
       >
         {config.backdrop_type === 'image' && config.backdrop_image ? (
@@ -192,6 +206,7 @@ export const RobHostOverlay: React.FC<RobHostOverlayProps> = ({
             config={config.backdrop_map}
             durationInFrames={durationInFrames}
             freezeProgress={0.55}
+            hideRegionLabel
           />
         ) : (
           <AbsoluteFill style={{ backgroundColor: COLORS.oceanBase }} />
